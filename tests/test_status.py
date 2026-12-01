@@ -131,3 +131,21 @@ def test_evaluation_dates():
     # Sessions after today are never evaluated.
     assert evaluation_dates("daily", sess, D(2026, 12, 2)) == [D(2026, 12, 1), D(2026, 12, 2)]
     assert evaluation_dates("daily", pd.DatetimeIndex([]), today) == []
+
+
+def test_error_does_not_advance_last_evaluated(hyp):
+    h = hyp(persistence_sessions=2)
+    s = step(h, HypState(), Evaluation(D(2026, 12, 1), True))
+    s = step(h, s, Evaluation(D(2026, 12, 5), None, message="acm stale"))
+    assert s.status == Status.error and s.message == "acm stale"
+    assert s.last_evaluated == D(2026, 12, 1)
+    # Late data for Dec 2 arrives after the error: still evaluated.
+    s = step(h, s, Evaluation(D(2026, 12, 2), True))
+    assert s.status == Status.killed and s.last_evaluated == D(2026, 12, 2)
+    assert s.last_good_status is None
+
+
+def test_error_on_killed_stays_killed(hyp):
+    h = hyp(persistence_sessions=1)
+    s = replay(h, evs(D(2026, 12, 1), "BE"), TODAY)
+    assert s.status == Status.killed

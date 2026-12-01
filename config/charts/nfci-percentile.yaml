@@ -1,0 +1,10 @@
+id: nfci-percentile
+title: "Chicago Fed NFCI: level and percentile"
+template: level_percentile
+indicators: [nfci]
+params:
+  windows: {full sample: null, post-2009: 2009-01-01, post-2015: 2015-01-01}
+  start: 2005-01-01
+  sign_note: "Sign: positive = tighter than average, negative = looser (Chicago Fed). Higher percentile = tighter."
+notes: "Public proxy for Bloomberg financial conditions."
+visibility: public

@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "run_time": "2026-12-01T09:50:14+00:00",
+ "run_time": "2026-12-01T11:24:51+00:00",
  "indicators": [
   {
    "id": "acm_tp10",
@@ -15,12 +15,19 @@
    "status": "ok",
    "stale": false,
    "age_days": 6,
-   "error": null
+   "error": null,
+   "change_1w": -0.0809098477970247,
+   "change_1w_from": "2026-11-18",
+   "change_1m": -0.06503858204012636,
+   "change_1m_from": "2026-10-23",
+   "percentile_full": 31.322349482452378,
+   "history_start": "1961-06-14",
+   "decimals": 2
   },
   {
    "id": "btc_fee_p50",
    "name": "Bitcoin block median feerate (daily median of block averages)",
-   "value": 1.5,
+   "value": 2.0,
    "date": "2026-11-30",
    "units": "sat/vB",
    "frequency": "daily",
@@ -30,7 +37,14 @@
    "status": "ok",
    "stale": false,
    "age_days": 1,
-   "error": null
+   "error": null,
+   "change_1w": 1.0,
+   "change_1w_from": "2026-11-23",
+   "change_1m": 0.5,
+   "change_1m_from": "2026-10-30",
+   "percentile_full": 45.07299270072993,
+   "history_start": "2023-12-01",
+   "decimals": 1
   },
   {
    "id": "btc_usd",
@@ -45,7 +59,14 @@
    "status": "ok",
    "stale": false,
    "age_days": 1,
-   "error": null
+   "error": null,
+   "change_1w": -1933.0,
+   "change_1w_from": "2026-11-23",
+   "change_1m": -17545.0,
+   "change_1m_from": "2026-10-30",
+   "percentile_full": 58.585428206220705,
+   "history_start": "2010-07-19",
+   "decimals": 0
   },
   {
    "id": "dgs10",
@@ -60,7 +81,14 @@
    "status": "ok",
    "stale": false,
    "age_days": 4,
-   "error": null
+   "error": null,
+   "change_1w": 0.020000000000000462,
+   "change_1w_from": "2026-11-20",
+   "change_1m": -0.04999999999999982,
+   "change_1m_from": "2026-10-27",
+   "percentile_full": 45.70970328789094,
+   "history_start": "1962-01-02",
+   "decimals": 2
   },
   {
    "id": "dgs2",
@@ -75,7 +103,14 @@
    "status": "ok",
    "stale": false,
    "age_days": 4,
-   "error": null
+   "error": null,
+   "change_1w": 0.0600000000000005,
+   "change_1w_from": "2026-11-20",
+   "change_1m": -0.009999999999999787,
+   "change_1m_from": "2026-10-27",
+   "percentile_full": 51.002456613043826,
+   "history_start": "1976-06-01",
+   "decimals": 2
   },
   {
    "id": "kw_tp10",
@@ -90,7 +125,14 @@
    "status": "ok",
    "stale": false,
    "age_days": 11,
-   "error": null
+   "error": null,
+   "change_1w": -0.09760000000000002,
+   "change_1w_from": "2026-11-13",
+   "change_1m": -0.10759999999999992,
+   "change_1m_from": "2026-10-20",
+   "percentile_full": 57.178540399652476,
+   "history_start": "1990-01-02",
+   "decimals": 2
   },
   {
    "id": "nfci",
@@ -105,7 +147,14 @@
    "status": "ok",
    "stale": false,
    "age_days": 11,
-   "error": null
+   "error": null,
+   "change_1w": 0.006000000000000005,
+   "change_1w_from": "2026-11-13",
+   "change_1m": 0.02999999999999997,
+   "change_1m_from": "2026-10-16",
+   "percentile_full": 44.890260631001375,
+   "history_start": "1971-01-08",
+   "decimals": 2
   },
   {
    "id": "t10yie",
@@ -120,7 +169,14 @@
    "status": "ok",
    "stale": false,
    "age_days": 1,
-   "error": null
+   "error": null,
+   "change_1w": 0.020000000000000018,
+   "change_1w_from": "2026-11-23",
+   "change_1m": -0.18999999999999995,
+   "change_1m_from": "2026-10-30",
+   "percentile_full": 42.267179401437886,
+   "history_start": "2003-01-02",
+   "decimals": 2
   },
   {
    "id": "ust_10s2s",
@@ -135,7 +191,14 @@
    "status": "ok",
    "stale": false,
    "age_days": 4,
-   "error": null
+   "error": null,
+   "change_1w": -0.040000000000000036,
+   "change_1w_from": "2026-11-20",
+   "change_1m": -0.040000000000000036,
+   "change_1m_from": "2026-10-27",
+   "percentile_full": 28.07670972343292,
+   "history_start": "1976-06-01",
+   "decimals": 2
   }
  ]
 }

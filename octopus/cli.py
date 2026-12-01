@@ -10,11 +10,19 @@ from pathlib import Path
 from octopus.config import ConfigError, load_config
 
 
-def cmd_validate(args: argparse.Namespace) -> int:
+def _export_roots(specs: list[str] | None) -> dict[str, Path]:
     roots = {}
-    for spec in args.export or []:
+    for spec in specs or []:
         name, _, path = spec.partition("=")
-        roots[name] = Path(path)
+        if Path(path).is_dir():
+            roots[name] = Path(path)
+        else:
+            logging.getLogger(__name__).warning("export checkout %s missing; skipped", name)
+    return roots
+
+
+def cmd_validate(args: argparse.Namespace) -> int:
+    roots = _export_roots(args.export)
     try:
         reg = load_config(args.config, roots)
     except ConfigError as e:
@@ -62,6 +70,8 @@ def cmd_run(args: argparse.Namespace) -> int:
     reg = load_config(args.config)
     store = Store(args.public_root, args.vault_root)
     today = dt.date.fromisoformat(args.today) if args.today else dt.datetime.now(dt.UTC).date()
+    if args.export:
+        reg = load_config(args.config, _export_roots(args.export))
     summary = run_all(
         reg, store, today, reports_dir=args.vault_reports, observations_dir=args.observations
     )
@@ -76,6 +86,26 @@ def cmd_site(args: argparse.Namespace) -> int:
     reg = load_config(args.config)
     counts = build_site(args.public_root, args.dist, reg)
     print(f"site built in {args.dist}: {counts}")
+    return 0
+
+
+def cmd_check_public(args: argparse.Namespace) -> int:
+    from octopus.publish import find_public_leaks
+
+    reg = load_config(args.config)
+    problems = []
+    for root in args.paths:
+        problems += find_public_leaks(root, reg)
+    for p in problems:
+        print(f"LEAK: {p}", file=sys.stderr)
+    print(f"checked {len(args.paths)} tree(s): {len(problems)} problems")
+    return 1 if problems else 0
+
+
+def cmd_notify(args: argparse.Namespace) -> int:
+    from octopus.notify import post_summary
+
+    print(f"discord: {post_summary(args.api_dir)}")
     return 0
 
 
@@ -101,7 +131,14 @@ def build_parser() -> argparse.ArgumentParser:
     add_roots(r)
     r.add_argument("--vault-reports", type=Path, help="default: <vault-root>/../reports")
     r.add_argument("--observations", type=Path, help="default: <vault-root>/../observations")
+    r.add_argument("--export", action="append", help="repo=path to a research repo checkout")
     r.set_defaults(fn=cmd_run)
+    cp = sub.add_parser("check-public", help="fail if any vault content is in these trees")
+    cp.add_argument("paths", nargs="+", type=Path)
+    cp.set_defaults(fn=cmd_check_public)
+    n = sub.add_parser("notify", help="post a Discord summary if DISCORD_WEBHOOK_URL is set")
+    n.add_argument("--api-dir", default="out/public/api", type=Path)
+    n.set_defaults(fn=cmd_notify)
     s = sub.add_parser("site", help="build the static site from the public tree")
     s.add_argument("--public-root", default="out/public", type=Path)
     s.add_argument("--dist", default="site/dist", type=Path)

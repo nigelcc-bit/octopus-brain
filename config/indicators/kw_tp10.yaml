@@ -1,0 +1,9 @@
+id: kw_tp10
+name: Kim-Wright 10-Year Term Premium
+source: fred
+source_id: THREEFYTP10
+tier: 1
+visibility: public
+frequency: daily
+units: percent
+notes: "Kim-Wright (Federal Reserve Board) 3-factor model term premium, 10y. The spec suggests FRED id THREEFYTP10; unverified from this build session (FRED unreachable). The first live run checks the id resolves."

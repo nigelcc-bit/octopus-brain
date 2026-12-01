@@ -1,0 +1,9 @@
+id: btc_usd
+name: Bitcoin price (USD, daily close)
+source: crypto_public
+source_id: BTC-USD
+tier: 1
+visibility: public
+frequency: daily
+units: USD
+notes: "Free public endpoint, no key. Endpoint chosen and documented in sources/README.md."

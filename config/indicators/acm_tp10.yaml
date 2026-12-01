@@ -1,0 +1,9 @@
+id: acm_tp10
+name: ACM 10-Year Term Premium (NY Fed)
+source: nyfed_acm
+source_id: ACMTP10
+tier: 1
+visibility: public
+frequency: daily
+units: percent
+notes: "Adrian-Crump-Moench term premium file published by the NY Fed. Column name ACMTP10 is unverified from this build session (newyorkfed.org unreachable); the fetcher fails loudly if the column is absent."

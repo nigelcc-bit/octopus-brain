@@ -1,0 +1,10 @@
+id: ust_10s2s
+name: 10y minus 2y Treasury spread (derived)
+source: derived
+tier: 2
+visibility: public
+frequency: daily
+units: percentage points
+derived_from: [dgs10, dgs2]
+derive_fn: spread
+notes: "Rebuilt from DGS10 and DGS2 on common dates."

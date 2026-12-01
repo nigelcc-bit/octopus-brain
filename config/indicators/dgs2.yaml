@@ -1,0 +1,9 @@
+id: dgs2
+name: 2-Year Treasury Constant Maturity Rate
+source: fred
+source_id: DGS2
+tier: 1
+visibility: public
+frequency: daily
+units: percent
+notes: "Federal Reserve H.15 via FRED. Series id to be re-verified on the first live run."

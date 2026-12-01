@@ -1,0 +1,9 @@
+id: spx
+name: S&P 500 Index (FRED)
+source: fred
+source_id: SP500
+tier: 1
+visibility: public
+frequency: daily
+units: index
+notes: "S&P Dow Jones Indices via FRED. FRED's SP500 history may be limited to roughly 10 years; the analogue chart checks the first available date at run time and falls back to the vault version if 2017-12-31 is not covered."

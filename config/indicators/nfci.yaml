@@ -1,0 +1,9 @@
+id: nfci
+name: Chicago Fed National Financial Conditions Index
+source: fred
+source_id: NFCI
+tier: 1
+visibility: public
+frequency: weekly
+units: index (standard deviations)
+notes: "Sign convention per Chicago Fed: positive = tighter than average, negative = looser than average. To be re-confirmed against the FRED series notes on the first live run. Public proxy for Bloomberg financial conditions, which uses the opposite sign (negative = tighter)."

@@ -221,3 +221,12 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# octopus-brain
+.cache/
+out/
+vault_out/
+site/node_modules/
+site/dist/
+site/public/api/
+site/public/charts/

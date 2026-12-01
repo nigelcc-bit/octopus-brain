@@ -1,0 +1,16 @@
+id: S4-T3
+study_repo: useless-data
+study_path: studies/11-2026-fed-path-vs-term-premium
+frozen_commit: 596af1d
+frozen_date: 2026-11-20
+claim: "2026 10y move is path/real-rate driven, not a term-premium blowout (front-end linkage trigger)"
+indicators: [dgs10, dgs2]
+test: rolling_r2_below
+params: {level: 0.43, window: 60}
+threshold_direction: breach_if_true
+persistence_sessions: 5
+cadence: daily
+review_by: 2027-03-31
+evaluate_from: 2027-01-01
+visibility: public
+notes: "Trigger: rolling R^2 of daily dDGS10 on dDGS2 below 0.43, evaluated from 2027-01-01. Window of 60 sessions is a build-time choice (see DECISIONS.md); confirm against the study NOTE. Claim wording is a placeholder pending the export."

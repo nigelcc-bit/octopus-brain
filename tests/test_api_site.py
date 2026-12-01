@@ -230,3 +230,92 @@ def test_pre_registered_card_has_no_posthoc_badge():
     }
     assert "posthoc" not in hypothesis_card(h)
     assert "posthoc" in hypothesis_card({**h, "pre_registered": False})
+
+
+# ---------- v1.1 polish ----------
+
+
+def test_api_distance_and_indicator_stats(built):
+    _, store, _, _, _ = built
+    hs = {h["id"]: h for h in api(store, "hypotheses.json")["hypotheses"]}
+    t1 = hs["S4-T1"]["distance"]
+    assert [t["label"] for t in t1["terms"]] == ["T10YIE", "DGS10 vs 5 sessions earlier"]
+    be = t1["terms"][0]
+    # Recorded fixture: T10YIE 2.15 on 2026-11-30 -> gap -0.34, raw (unrounded) in JSON.
+    assert be["value"] == 2.15 and be["as_of"] == "2026-11-30"
+    assert be["gap_bp"] == pytest.approx(-34.0)
+    # Pending hypotheses still carry distance terms from the latest values.
+    assert hs["S4-T2"]["status"] == "pending"
+    acm = hs["S4-T2"]["distance"]["terms"][0]
+    assert acm["value"] == pytest.approx(0.6109925067598736)  # not rounded to 0.61
+    ind = {i["id"]: i for i in api(store, "indicators/latest.json")["indicators"]}
+    d = ind["dgs10"]
+    # Fixture: DGS10 4.94 (2026-11-27); 1w ref 2026-11-20 = 4.92; 1m ref 2026-10-27 = 4.99
+    assert d["change_1w_from"] == "2026-11-20" and d["change_1m_from"] == "2026-10-27"
+    assert d["change_1w"] == pytest.approx(0.02) and d["change_1m"] == pytest.approx(-0.05)
+    assert 0 <= d["percentile_full"] <= 100 and d["decimals"] == 2
+
+
+def test_change_since_and_percentile_hand_checked():
+    from octopus.api import change_since, percentile_full
+
+    s = pd.Series(
+        [1.0, 2.0, 3.0, 2.5],
+        index=pd.to_datetime(["2026-10-01", "2026-11-01", "2026-11-24", "2026-12-01"]),
+    )
+    w = change_since(s, pd.DateOffset(weeks=1))
+    assert (w["from_date"], w["change"]) == ("2026-11-24", -0.5)
+    m = change_since(s, pd.DateOffset(months=1))
+    assert (m["from_date"], m["change"]) == ("2026-11-01", 0.5)
+    assert change_since(s, pd.DateOffset(years=1))["change"] is None
+    assert percentile_full(s) == 75.0  # 1.0, 2.0, 2.5 <= 2.5 of 4
+
+
+def test_cards_labels_and_distance(built):
+    _, _, _, dist, _ = built
+    index = (dist / "index.html").read_text()
+    assert "status since" in index and "last evaluated" in index
+    assert "last change" not in index and "last look" not in index
+    assert index.count('class="distance"') == 3
+    assert "−34 bp" in index  # T10YIE gap, display minus
+    assert "warm-up: 0/20 daily changes since 2027-01-01" in index
+    assert 'class="gauge"' in index
+
+
+def test_indicator_table_columns_and_formatting(built):
+    _, _, _, dist, _ = built
+    index = (dist / "index.html").read_text()
+    for col in ("<th>1w</th>", "<th>1m</th>", "pctile</th>", "<th>6m</th>"):
+        assert col in index
+    assert ">4.94%<" in index  # DGS10, 2 dp percent
+    assert ">0.61%<" in index  # ACM TP10
+    assert index.count('<svg class="spark"') >= 7
+    # Sparklines and gauges are static SVG: the only script is the SW registration.
+    assert index.count("<script") == 1 and 'src="app.js"' in index
+
+
+def test_chart_thumbnails_use_panel_1(built):
+    _, _, _, dist, _ = built
+    index = (dist / "index.html").read_text()
+    assert 'class="thumbs"' in index and '<ul class="list">' not in index
+    assert 'src="charts/nfci-percentile/panel_1.png"' in index  # two-panel chart
+    assert 'src="charts/s4-t1-breakeven/chart.png"' in index  # single-panel chart
+    assert 'href="charts/s4-t1-breakeven.html"' in index
+
+
+def test_ordinal():
+    from octopus.site import ordinal
+
+    assert [ordinal(n) for n in (1, 2, 3, 4, 11, 12, 13, 21, 22, 23, 101)] == [
+        "1st",
+        "2nd",
+        "3rd",
+        "4th",
+        "11th",
+        "12th",
+        "13th",
+        "21st",
+        "22nd",
+        "23rd",
+        "101st",
+    ]

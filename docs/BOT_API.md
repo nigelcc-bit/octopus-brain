@@ -64,7 +64,21 @@ Dates are `YYYY-MM-DD`. `run_time` is an ISO 8601 UTC timestamp.
       "study_repo": "useless-data",
       "study_path": "studies/11-2026-fed-path-vs-term-premium",
       "study_url": "https://github.com/nigelcc-bit/useless-data/tree/main/studies/11-2026-fed-path-vs-term-premium",
-      "charts": ["s4-t1-breakeven"]
+      "charts": ["s4-t1-breakeven"],
+      "distance": {
+        "as_of": "2026-11-30",
+        "trigger_requires": "all",
+        "inverted": false,
+        "terms": [
+          {"label": "T10YIE", "indicator": "t10yie", "units": "percent", "value": 2.15,
+           "as_of": "2026-11-30", "threshold": 2.49, "trigger_if": ">=",
+           "gap": -0.34, "gap_bp": -34.0, "triggered": false, "gauge_span": 1.0, "note": ""},
+          {"label": "DGS10 vs 5 sessions earlier", "indicator": "dgs10", "units": "percent",
+           "value": 4.94, "as_of": "2026-11-27", "threshold": 5.04, "trigger_if": ">",
+           "gap": -0.10, "gap_bp": -10.0, "triggered": false, "gauge_span": 0.25,
+           "note": "rising = above its level 5 sessions earlier"}
+        ]
+      }
     }
   ]
 }
@@ -83,6 +97,27 @@ Dates are `YYYY-MM-DD`. `run_time` is an ISO 8601 UTC timestamp.
 
 `pre_registered` is false for monitoring triggers written after the study results (shown as a "post-hoc trigger" badge). `since` is the date the status last changed. `last_value` is the rule's headline number: the breakeven for S4-T1, the smallest margin above the thresholds for S4-T2, and the 2027 year-to-date R² for S4-T3 (null until 20 daily changes exist).
 
+### `distance`: how far each input is from its trigger
+
+`distance` is present for **every** hypothesis, including `pending` ones. It is computed from the latest available data on each run and describes that data; it is not an evaluation. Status still comes only from evaluations at the hypothesis's cadence.
+
+| field | meaning |
+|---|---|
+| `as_of` | latest `as_of` among the terms |
+| `trigger_requires` | `"all"`: the rule triggers only when every term triggers on the same session |
+| `inverted` | true for `breach_if_false` hypotheses (the breach is the rule *not* holding) |
+| `terms[].label` | short display label |
+| `terms[].indicator` | input indicator id, or null for a derived rule quantity (e.g. R²) |
+| `terms[].units` | units of `value`, `threshold` and `gap` |
+| `terms[].value` | latest value: each input's **own** latest observation (inputs can lag differently). Null if unavailable or in warm-up. |
+| `terms[].threshold` | trigger level. For "rising" terms, it is the input's value `rising_lookback` sessions earlier. |
+| `terms[].trigger_if` | `>=`, `>` or `<`: the comparison of `value` with `threshold` that triggers |
+| `terms[].gap` | `value - threshold`, raw and unrounded. The sign is relative to the threshold, so read it with `trigger_if`. |
+| `terms[].gap_bp` | `gap × 100` when `units` is `percent` or `percentage points`, else null |
+| `terms[].triggered` | whether this term's own comparison holds now (null if not computable) |
+| `terms[].gauge_span` | the site gauge's half-width, in `units` |
+| `terms[].note` | context, e.g. `"warm-up: 4/20 daily changes since 2027-01-01"` |
+
 ## `api/indicators/latest.json`
 
 ```json
@@ -93,10 +128,16 @@ Dates are `YYYY-MM-DD`. `run_time` is an ISO 8601 UTC timestamp.
     {"id": "dgs10", "name": "10-Year Treasury Constant Maturity Rate", "value": 4.94,
      "date": "2026-11-27", "units": "percent", "frequency": "daily", "source": "fred",
      "source_id": "DGS10", "tier": 1, "status": "ok", "stale": false, "age_days": 4,
-     "error": null}
+     "error": null, "change_1w": 0.02, "change_1w_from": "2026-11-20",
+     "change_1m": -0.05, "change_1m_from": "2026-10-27", "percentile_full": 91.2,
+     "history_start": "1962-01-02", "decimals": 2}
   ]
 }
 ```
+
+- `change_1w` and `change_1m` are the latest value minus the last observation on or before (latest date minus 1 week or 1 calendar month). They are raw, in the indicator's units. `*_from` gives the reference date. Null if history is too short.
+- `percentile_full` is the share (0 to 100) of all stored observations that are <= the latest value, since `history_start`. Stored history can be shorter than the provider's full history.
+- `decimals` is the display precision the site uses. Values in the JSON are never rounded.
 
 - `status` is one of `ok`, `stale`, `failed` or `empty`.
 - `stale` is true whenever `status` is not `ok`.

@@ -1,0 +1,166 @@
+name: daily
+
+# fetch -> validate -> derive -> evaluate (at each hypothesis's cadence) -> render
+# -> publish (data branch, octopus-vault, GitHub Pages)
+
+on:
+  schedule:
+    - cron: "30 22 * * 1-5" # weekdays 22:30 UTC
+  workflow_dispatch:
+
+# Never overlap: a second trigger waits for the running one.
+concurrency:
+  group: daily
+  cancel-in-progress: false
+
+permissions: {}
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write # push the public `data` branch of this repo only
+    steps:
+      - name: Checkout code (main)
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Checkout public data branch into out/public
+        run: |
+          set -euo pipefail
+          git config --global user.name "octopus-brain[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git ls-remote --exit-code --heads origin data >/dev/null 2>&1; then
+            git fetch --depth=1 origin data:refs/remotes/origin/data
+            git worktree add -B data out/public origin/data
+          else
+            echo "data branch does not exist yet; creating it"
+            git worktree add --detach out/public
+            git -C out/public checkout --orphan data
+            git -C out/public rm -rf --quiet . || true
+          fi
+          # Chart PNGs are rebuilt every run and shipped via Pages; keep them out of history.
+          printf 'charts/\n' > out/public/.gitignore
+
+      - name: Checkout octopus-vault (private) into vault/
+        uses: actions/checkout@v4
+        with:
+          repository: nigelcc-bit/octopus-vault
+          token: ${{ secrets.VAULT_TOKEN }}
+          path: vault
+          fetch-depth: 1
+
+      # Read-only checkouts of the research repos' exports/ folders.
+      # v1: the repos have no exports/ yet, and a missing token or folder is not fatal.
+      - name: Checkout useless-data exports
+        uses: actions/checkout@v4
+        continue-on-error: true
+        with:
+          repository: nigelcc-bit/useless-data
+          token: ${{ secrets.RESEARCH_READ_TOKEN }}
+          path: research/useless-data
+          sparse-checkout: exports
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Checkout fed-watchers exports
+        uses: actions/checkout@v4
+        continue-on-error: true
+        with:
+          repository: nigelcc-bit/fed-watchers
+          token: ${{ secrets.RESEARCH_READ_TOKEN }}
+          path: research/fed-watchers
+          sparse-checkout: exports
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Checkout cipher-lab exports
+        uses: actions/checkout@v4
+        continue-on-error: true
+        with:
+          repository: nigelcc-bit/cipher-lab
+          token: ${{ secrets.RESEARCH_READ_TOKEN }}
+          path: research/cipher-lab
+          sparse-checkout: exports
+          persist-credentials: false
+          fetch-depth: 1
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install
+        run: pip install -e .
+
+      - name: Run (fetch, validate, derive, evaluate, render, report)
+        env:
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+          MASSIVE_API_KEY: ${{ secrets.MASSIVE_API_KEY }}
+        run: |
+          set -euo pipefail
+          mkdir -p vault/data
+          printf 'charts/\n' > vault/data/.gitignore
+          python -m octopus.cli run \
+            --public-root out/public \
+            --vault-root vault/data \
+            --export useless-data=research/useless-data \
+            --export fed-watchers=research/fed-watchers \
+            --export cipher-lab=research/cipher-lab
+
+      - name: Build site
+        run: python -m octopus.cli site --public-root out/public --dist site/dist
+
+      - name: Guard - no vault content in public outputs
+        run: python -m octopus.cli check-public out/public site/dist
+
+      - name: Push public data branch
+        run: |
+          set -euo pipefail
+          cd out/public
+          git add -A
+          if git diff --cached --quiet; then
+            echo "no public data changes"
+          else
+            git commit -q -m "data: run $(date -u +%Y-%m-%dT%H:%MZ)"
+            git push origin HEAD:data
+          fi
+
+      - name: Push vault
+        run: |
+          set -euo pipefail
+          cd vault
+          git add -A data reports
+          if git diff --cached --quiet; then
+            echo "no vault changes"
+          else
+            git commit -q -m "octopus-brain run $(date -u +%Y-%m-%dT%H:%MZ)"
+            git push origin HEAD
+          fi
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site/dist
+
+      - name: Discord summary (skipped if DISCORD_WEBHOOK_URL is not set)
+        if: always()
+        continue-on-error: true
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+        run: python -m octopus.cli notify --api-dir out/public/api
+
+  deploy:
+    needs: run
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

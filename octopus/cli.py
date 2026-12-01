@@ -52,6 +52,22 @@ def cmd_fetch(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_run(args: argparse.Namespace) -> int:
+    """fetch -> validate -> derive -> evaluate -> render, then write run outputs."""
+    import datetime as dt
+
+    from octopus.runner import run_all
+    from octopus.store import Store
+
+    reg = load_config(args.config)
+    store = Store(args.public_root, args.vault_root)
+    today = dt.date.fromisoformat(args.today) if args.today else dt.datetime.now(dt.UTC).date()
+    summary = run_all(reg, store, today)
+    for line in summary["lines"]:
+        print(line)
+    return 0
+
+
 def add_roots(p: argparse.ArgumentParser) -> None:
     p.add_argument("--public-root", default="out/public", type=Path)
     p.add_argument("--vault-root", default="out/vault", type=Path)
@@ -70,6 +86,9 @@ def build_parser() -> argparse.ArgumentParser:
     add_roots(f)
     f.add_argument("--only", help="comma-separated indicator ids")
     f.set_defaults(fn=cmd_fetch)
+    r = sub.add_parser("run", help="full daily run: fetch, evaluate, render, publish files")
+    add_roots(r)
+    r.set_defaults(fn=cmd_run)
     return p
 
 

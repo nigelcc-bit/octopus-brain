@@ -11,7 +11,7 @@ Statuses:
              is frozen in ``frozen_status``.
 - error:     latest evaluation could not be computed (missing or stale data). The
              last good status is kept in ``last_good_status`` but is NOT shown as
-             current.
+             current. An error clears at the next successful evaluation.
 
 Errors neither extend nor reset the breach streak: a missing look is not evidence.
 """
@@ -110,20 +110,23 @@ def step(h: Hypothesis, state: HypState, ev: Evaluation) -> HypState:
         return state
     if h.evaluate_from and ev.date < h.evaluate_from:
         return state
-    if state.last_evaluated is not None and ev.date <= state.last_evaluated:
-        raise ValueError(f"{h.id}: evaluation {ev.date} not after {state.last_evaluated}")
-    if state.status == Status.killed:
-        return replace(state, last_evaluated=ev.date, last_value=ev.value)
     if ev.breach is None:
+        # Errors are dated by the run, not by data. They do not advance
+        # last_evaluated, so data sessions that arrive late are still evaluated.
+        if state.status == Status.killed:
+            return state
         good = state.last_good_status if state.status == Status.error else state.status
         return _with_status(
             state,
             Status.error,
             ev.date,
-            last_evaluated=ev.date,
             last_good_status=good,
             message=ev.message or "data missing or stale",
         )
+    if state.last_evaluated is not None and ev.date <= state.last_evaluated:
+        raise ValueError(f"{h.id}: evaluation {ev.date} not after {state.last_evaluated}")
+    if state.status == Status.killed:
+        return replace(state, last_evaluated=ev.date, last_value=ev.value)
     if ev.breach:
         streak = state.streak + 1
         new = Status.killed if streak >= h.persistence_sessions else Status.weakening

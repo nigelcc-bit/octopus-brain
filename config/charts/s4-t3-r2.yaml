@@ -1,0 +1,12 @@
+id: s4-t3-r2
+title: "S4-T3: rolling R² of daily ΔDGS10 on ΔDGS2"
+template: spread_threshold
+indicators: [dgs10, dgs2]
+params:
+  start: 2025-01-01
+  plot: value
+  value_label: "60-session rolling R² (ΔDGS10 on ΔDGS2)"
+  levels: {value: 0.43}
+notes: "Breach = R² below 0.43. Evaluated from 2027-01-01 only; earlier shading is context."
+hypotheses: [S4-T3]
+visibility: public

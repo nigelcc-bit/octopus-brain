@@ -1,0 +1,13 @@
+id: s4-t1-breakeven
+title: "S4-T1: 10y breakeven vs 2.49% while the 10y yield rises"
+template: spread_threshold
+indicators: [t10yie, dgs10]
+params:
+  start: 2025-01-01
+  plot: indicators
+  series: [t10yie]
+  levels: {t10yie: 2.49}
+  secondary: dgs10
+notes: "Breach = T10YIE >= 2.49% and DGS10 above its level 5 sessions earlier. Killed after 5 consecutive daily breaches."
+hypotheses: [S4-T1]
+visibility: public

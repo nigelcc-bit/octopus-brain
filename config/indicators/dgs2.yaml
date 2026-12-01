@@ -6,4 +6,4 @@ tier: 1
 visibility: public
 frequency: daily
 units: percent
-notes: "Federal Reserve H.15 via FRED. Series id to be re-verified on the first live run."
+notes: "Federal Reserve H.15 via FRED (DGS2). Public Domain: Citation Requested. Checked 2026-12-01."

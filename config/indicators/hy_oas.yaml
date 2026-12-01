@@ -3,7 +3,7 @@ name: ICE BofA US High Yield Index Option-Adjusted Spread
 source: fred
 source_id: BAMLH0A0HYM2
 tier: 1
-visibility: public
+visibility: vault
 frequency: daily
 units: percent
-notes: "ICE Data Indices copyright. FRED may restrict the history available for ICE BofA series; the history actually returned is recorded in data/meta on each run. Republication of derived charts with attribution is assumed acceptable; see sources/README.md."
+notes: "VAULT ONLY: FRED marks this series 'Copyrighted: Pre-Approval Required'; the ICE notice says Top Level Data is for internal use only and may not be published. Since April 2026 FRED serves only 3 years of observations (first obs 2023-12-01 on 2026-12-01). The vault accumulates history from the first run onward."

@@ -1,0 +1,9 @@
+id: spx_massive
+name: S&P 500 Index (Massive)
+source: massive
+source_id: "I:SPX"
+tier: 1
+visibility: vault
+frequency: daily
+units: index
+notes: "Licensed market data. Vault only. Ticker format unverified from this build session (massive.com unreachable)."

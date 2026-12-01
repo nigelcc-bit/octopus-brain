@@ -1,0 +1,15 @@
+id: S4-T1
+study_repo: useless-data
+study_path: studies/11-2026-fed-path-vs-term-premium
+frozen_commit: 596af1d
+frozen_date: 2026-11-20
+claim: "2026 10y move is path/real-rate driven, not a term-premium blowout"
+indicators: [t10yie, dgs10]
+test: breakeven_rising_with_yield
+params: {level: 2.49, rising_lookback: 5}
+threshold_direction: breach_if_true
+persistence_sessions: 5
+cadence: daily
+review_by: 2027-03-31
+visibility: public
+notes: "Trigger: T10YIE >= 2.49% while DGS10 is rising (DGS10 above its level 5 sessions earlier). Seed copy until useless-data exports it."

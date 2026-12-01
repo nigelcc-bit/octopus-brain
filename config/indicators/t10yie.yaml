@@ -1,0 +1,9 @@
+id: t10yie
+name: 10-Year Breakeven Inflation Rate
+source: fred
+source_id: T10YIE
+tier: 1
+visibility: public
+frequency: daily
+units: percent
+notes: "FRED-computed 10y nominal minus 10y TIPS yield. Series id to be re-verified on the first live run."

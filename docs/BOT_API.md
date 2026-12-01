@@ -137,5 +137,5 @@ BASE = "https://nigelcc-bit.github.io/octopus-brain/api/"
 changes = requests.get(BASE + "changes/today.json", timeout=10).json()["changes"]
 for c in changes:
     if c["type"] == "status_transition":
-        print(f'{c["id"]}: {c["from"]} -> {c["to"]} ({c["on"]})')
+        print(f"{c['id']}: {c['from']} -> {c['to']} ({c['on']})")
 ```

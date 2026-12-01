@@ -23,7 +23,9 @@ RT = "2026-12-01T22:30:00+00:00"
 
 
 def S(vals):
-    return pd.Series([float(v) for v in vals], index=pd.bdate_range("2026-01-05", periods=len(vals)))
+    return pd.Series(
+        [float(v) for v in vals], index=pd.bdate_range("2026-01-05", periods=len(vals))
+    )
 
 
 # ---------- new extremes (hand-checked) ----------
@@ -32,8 +34,16 @@ def S(vals):
 def test_new_extremes():
     # Prior history 1..5, new obs [6] -> new all-history high of 6 vs 5.
     ev = new_extremes(S([1, 2, 3, 4, 5, 6]), 1)
-    assert ev == [{"kind": "new_high", "window": "all_history", "date": "2026-01-12",
-                   "value": 6.0, "previous_extreme": 5.0, "history_start": "2026-01-05"}]
+    assert ev == [
+        {
+            "kind": "new_high",
+            "window": "all_history",
+            "date": "2026-01-12",
+            "value": 6.0,
+            "previous_extreme": 5.0,
+            "history_start": "2026-01-05",
+        }
+    ]
     # New obs [0.5, 3]: low 0.5 beats prior min 1; high 3 does not beat 5.
     ev = new_extremes(S([1, 2, 5, 0.5, 3]), 2)
     assert [(x["kind"], x["value"]) for x in ev] == [("new_low", 0.5)]
@@ -85,7 +95,8 @@ def test_api_files_public_only(built):
     assert [x["id"] for x in h["hypotheses"]] == ["S4-T1", "S4-T2", "S4-T3"]
     s4t1 = h["hypotheses"][0]
     assert s4t1["status"] == "intact" and s4t1["study_url"].endswith(
-        "useless-data/tree/main/studies/11-2026-fed-path-vs-term-premium")
+        "useless-data/tree/main/studies/11-2026-fed-path-vs-term-premium"
+    )
     assert s4t1["charts"] == ["s4-t1-breakeven"]
     ind = {i["id"]: i for i in api(store, "indicators/latest.json")["indicators"]}
     assert "spx" not in ind and "hy_oas" not in ind and "spx_massive" not in ind
@@ -112,8 +123,13 @@ def test_site_pages(built):
     # Cards come before charts (mobile first).
     assert index.index('class="cards"') < index.index("Charts</h2>")
     assert "Data problems this run: btc_fee_p50, btc_usd" in index
-    for c in ("s4-t1-breakeven", "s4-t2-term-premium", "s4-t3-r2", "nfci-percentile",
-              "s4-checklist"):
+    for c in (
+        "s4-t1-breakeven",
+        "s4-t2-term-premium",
+        "s4-t3-r2",
+        "nfci-percentile",
+        "s4-checklist",
+    ):
         page = (dist / "charts" / f"{c}.html").read_text()
         assert "as of" in page
         assert (dist / "charts" / c / "chart.png").exists()
@@ -149,7 +165,10 @@ def test_vault_report(built):
     assert res["report"] == store.vault_root.parent / "reports" / "latest.md"
     assert "![spx-2018-analogue](charts/spx-2018-analogue/chart.png)" in md
     assert (res["report"].parent / "charts/hy-oas-percentile/chart.png").exists()
-    assert "Net leverage" in md and "../observations/2026/11/2026-11-27-pb-net-leverage/image.png" in md
+    assert (
+        "Net leverage" in md
+        and "../observations/2026/11/2026-11-27-pb-net-leverage/image.png" in md
+    )
     assert "| spx | vault |" in md
 
 

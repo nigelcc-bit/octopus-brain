@@ -1,0 +1,8 @@
+id: hy-oas-percentile
+title: "US High Yield OAS: level and percentile"
+template: level_percentile
+indicators: [hy_oas]
+params:
+  windows: {full sample: null, post-2009: 2009-01-01, post-2015: 2015-01-01}
+notes: "ICE BofA via FRED, internal use only. FRED serves 3 years of history; windows before the first stored date are marked."
+visibility: vault

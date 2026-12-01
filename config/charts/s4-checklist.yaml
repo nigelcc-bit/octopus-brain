@@ -1,0 +1,16 @@
+id: s4-checklist
+title: "Study 4 triggers: weekly checklist"
+template: checklist_scorecard
+indicators: [t10yie, dgs10, acm_tp10, kw_tp10, dgs2]
+params:
+  rows: 12
+  row_freq: W-FRI
+  signals:
+    - {label: "T10YIE >= 2.49", indicator: t10yie, fn: at_or_above, params: {level: 2.49}}
+    - {label: "DGS10 rising (5d)", indicator: dgs10, fn: rising, params: {lookback: 5}}
+    - {label: "ACM TP10 >= 1.22", indicator: acm_tp10, fn: at_or_above, params: {level: 1.22}}
+    - {label: "KW TP10 >= 1.49", indicator: kw_tp10, fn: at_or_above, params: {level: 1.49}}
+    - {label: "R² < 0.43", indicator: "hyp:S4-T3", fn: below, params: {level: 0.43}}
+notes: "Each dot is the rule's value on the last session on or before the row date. Not the hypothesis status: persistence and cadence are ignored here."
+hypotheses: [S4-T3]
+visibility: public

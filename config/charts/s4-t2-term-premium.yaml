@@ -1,0 +1,12 @@
+id: s4-t2-term-premium
+title: "S4-T2: ACM and Kim-Wright 10y term premia vs triggers"
+template: spread_threshold
+indicators: [acm_tp10, kw_tp10]
+params:
+  start: 2025-01-01
+  plot: indicators
+  series: [acm_tp10, kw_tp10]
+  levels: {acm_tp10: 1.22, kw_tp10: 1.49}
+notes: "Breach = ACM TP10 >= 1.22% AND KW TP10 >= 1.49% on the same session. KW publishes with a lag of ~2 weeks."
+hypotheses: [S4-T2]
+visibility: public

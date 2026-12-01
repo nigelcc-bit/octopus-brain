@@ -1,0 +1,1 @@
+{"ticker":"I:SPX","queryCount":2,"resultsCount":2,"status":"OK","request_id":"fixture-1","results":[{"o":100.0,"h":101.0,"l":99.0,"c":100.5,"t":1767243600000},{"o":100.5,"h":102.0,"l":100.0,"c":101.5,"t":1767330000000}],"next_url":"https://api.massive.com/v2/aggs/ticker/I:SPX/range/1/day/1767330000000/2026-01-05?cursor=Zml4dHVyZQ"}

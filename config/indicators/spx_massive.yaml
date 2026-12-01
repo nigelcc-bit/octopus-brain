@@ -6,4 +6,4 @@ tier: 1
 visibility: vault
 frequency: daily
 units: index
-notes: "Licensed market data. Vault only. Ticker format unverified from this build session (massive.com unreachable)."
+notes: "Licensed market data, vault only. Massive indices aggregates; ticker format I:SPX per Massive docs (sample uses I:NDX). Indices history starts 2023-02-14 per docs, so this cannot serve the 2017-2019 analogue; kept as a vault cross-check of FRED SP500."

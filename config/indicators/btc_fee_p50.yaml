@@ -1,0 +1,11 @@
+id: btc_fee_p50
+name: Bitcoin block median feerate (daily median of block averages)
+source: crypto_public
+source_id: fee_rates
+tier: 1
+visibility: public
+frequency: daily
+units: sat/vB
+source_params: {endpoint: fee_rates, field: avgFee_50}
+jump_sigmas: 10
+notes: "mempool.space /api/v1/mining/blocks/fee-rates/:timePeriod, field avgFee_50, median per UTC day. For periods longer than 1w the API returns averaged percentiles. Units are not stated in the API docs; mempool reports feerates in sat/vB."

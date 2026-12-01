@@ -6,4 +6,6 @@ tier: 1
 visibility: public
 frequency: daily
 units: percent
-notes: "Adrian-Crump-Moench term premium file published by the NY Fed. Column name ACMTP10 is unverified from this build session (newyorkfed.org unreachable); the fetcher fails loudly if the column is absent."
+max_age_days: 12
+source_params: {sheet: "ACM Daily"}
+notes: "NY Fed ACMTermPremium.xls, sheet 'ACM Daily', column ACMTP10 (checked 2026-12-01; last obs 2026-11-25, daily since 1961-06-14). Cite: Adrian, Crump and Moench (2013), Federal Reserve Bank of New York."

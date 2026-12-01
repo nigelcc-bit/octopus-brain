@@ -29,6 +29,35 @@ def cmd_validate(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_fetch(args: argparse.Namespace) -> int:
+    import datetime as dt
+
+    from octopus.pipeline import run_fetch
+    from octopus.publish import assert_public_tree_clean, write_fetch_meta
+    from octopus.store import Store
+
+    reg = load_config(args.config)
+    store = Store(args.public_root, args.vault_root)
+    today = dt.date.fromisoformat(args.today) if args.today else dt.datetime.now(dt.UTC).date()
+    only = set(args.only.split(",")) if args.only else None
+    _, runs = run_fetch(reg, store, today, only=only)
+    run_time = dt.datetime.now(dt.UTC).isoformat(timespec="seconds")
+    write_fetch_meta(store, reg, runs, run_time)
+    assert_public_tree_clean(store.public_root, reg)
+    for r in runs.values():
+        print(
+            f"{r.id:14s} {r.status:7s} n={r.n:<6d} last={r.last_date} new={r.new_obs:<5d} "
+            f"jumps={len(r.jumps)} {r.error or ''}"
+        )
+    return 0
+
+
+def add_roots(p: argparse.ArgumentParser) -> None:
+    p.add_argument("--public-root", default="out/public", type=Path)
+    p.add_argument("--vault-root", default="out/vault", type=Path)
+    p.add_argument("--today", help="override run date (YYYY-MM-DD)")
+
+
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="octopus")
     p.add_argument("--config", default="config", type=Path)
@@ -37,6 +66,10 @@ def build_parser() -> argparse.ArgumentParser:
     v = sub.add_parser("validate", help="validate config and exports")
     v.add_argument("--export", action="append", help="repo=path to a research repo checkout")
     v.set_defaults(fn=cmd_validate)
+    f = sub.add_parser("fetch", help="fetch, validate and derive all indicators")
+    add_roots(f)
+    f.add_argument("--only", help="comma-separated indicator ids")
+    f.set_defaults(fn=cmd_fetch)
     return p
 
 
@@ -46,6 +79,8 @@ def main(argv: list[str] | None = None) -> int:
         level=logging.DEBUG if args.verbose else logging.INFO,
         format="%(levelname)s %(name)s: %(message)s",
     )
+    # urllib3 logs full request URLs (including query-string keys) at DEBUG.
+    logging.getLogger("urllib3").setLevel(logging.WARNING)
     return args.fn(args)
 
 

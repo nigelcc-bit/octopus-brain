@@ -6,4 +6,6 @@ tier: 1
 visibility: public
 frequency: daily
 units: USD
-notes: "Free public endpoint, no key. Endpoint chosen and documented in sources/README.md."
+source_params: {endpoint: historical_price, currency: USD}
+jump_sigmas: 8
+notes: "mempool.space /api/v1/historical-price?currency=USD, last observation of each UTC day. No key. Current UTC day excluded (incomplete)."

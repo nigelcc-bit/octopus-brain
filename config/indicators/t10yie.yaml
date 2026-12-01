@@ -6,4 +6,4 @@ tier: 1
 visibility: public
 frequency: daily
 units: percent
-notes: "FRED-computed 10y nominal minus 10y TIPS yield. Series id to be re-verified on the first live run."
+notes: "FRED T10YIE, 10-Year Breakeven Inflation Rate (Federal Reserve Bank of St. Louis). Copyrighted: Citation Required. Daily since 2003-01-02. Checked 2026-12-01."

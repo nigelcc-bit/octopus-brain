@@ -48,6 +48,8 @@ def crypto_fixture(ind, since=None, today=None):
         s = crypto_public.parse_price(
             json.loads((FIX / "mempool" / "historical_price_usd.json").read_text())
         )
+    if today:  # the live fetcher drops the incomplete current UTC day
+        s = s[s.index < pd.Timestamp(today)]
     return s[s.index >= pd.Timestamp(since)] if since else s
 
 

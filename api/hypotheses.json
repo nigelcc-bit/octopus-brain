@@ -1,0 +1,115 @@
+{
+ "schema_version": 1,
+ "run_time": "2026-12-01T09:50:14+00:00",
+ "hypotheses": [
+  {
+   "id": "S4-T1",
+   "claim": "Breakevens are not driving the 10y higher: T10YIE stays below 2.49% while DGS10 rises",
+   "status": "intact",
+   "since": "2026-11-23",
+   "streak": 0,
+   "persistence_sessions": 5,
+   "last_evaluated": "2026-11-27",
+   "last_value": 2.15,
+   "frozen_status": null,
+   "last_good_status": null,
+   "message": "",
+   "cadence": "daily",
+   "test": "breakeven_rising_with_yield",
+   "params": {
+    "level": 2.49,
+    "rising_lookback": 5
+   },
+   "threshold_direction": "breach_if_true",
+   "indicators": [
+    "t10yie",
+    "dgs10"
+   ],
+   "frozen_commit": "596af1d",
+   "frozen_date": "2026-11-20",
+   "evaluate_from": null,
+   "pre_registered": false,
+   "review_by": "2027-03-31",
+   "study_repo": "useless-data",
+   "study_path": "studies/11-2026-fed-path-vs-term-premium",
+   "study_url": "https://github.com/nigelcc-bit/useless-data/tree/main/studies/11-2026-fed-path-vs-term-premium",
+   "charts": [
+    "s4-t1-breakeven"
+   ]
+  },
+  {
+   "id": "S4-T2",
+   "claim": "No term-premium blowout: ACM TP10 stays below 1.22% or KW TP10 stays below 1.49%",
+   "status": "pending",
+   "since": null,
+   "streak": 0,
+   "persistence_sessions": 5,
+   "last_evaluated": null,
+   "last_value": null,
+   "frozen_status": null,
+   "last_good_status": null,
+   "message": "",
+   "cadence": "daily",
+   "test": "all_at_or_above",
+   "params": {
+    "levels": [
+     1.22,
+     1.49
+    ]
+   },
+   "threshold_direction": "breach_if_true",
+   "indicators": [
+    "acm_tp10",
+    "kw_tp10"
+   ],
+   "frozen_commit": "596af1d",
+   "frozen_date": "2026-11-20",
+   "evaluate_from": null,
+   "pre_registered": false,
+   "review_by": "2027-03-31",
+   "study_repo": "useless-data",
+   "study_path": "studies/11-2026-fed-path-vs-term-premium",
+   "study_url": "https://github.com/nigelcc-bit/useless-data/tree/main/studies/11-2026-fed-path-vs-term-premium",
+   "charts": [
+    "s4-t2-term-premium"
+   ]
+  },
+  {
+   "id": "S4-T3",
+   "claim": "The long end stays coupled to the 2y: 2027 YTD R^2 of dDGS10 on dDGS2 stays at or above 0.43",
+   "status": "pending",
+   "since": null,
+   "streak": 0,
+   "persistence_sessions": 5,
+   "last_evaluated": null,
+   "last_value": null,
+   "frozen_status": null,
+   "last_good_status": null,
+   "message": "",
+   "cadence": "daily",
+   "test": "expanding_r2_below",
+   "params": {
+    "level": 0.43,
+    "start": "2027-01-01",
+    "min_obs": 20
+   },
+   "threshold_direction": "breach_if_true",
+   "indicators": [
+    "dgs10",
+    "dgs2"
+   ],
+   "frozen_commit": "596af1d",
+   "frozen_date": "2026-11-20",
+   "evaluate_from": "2027-01-01",
+   "pre_registered": false,
+   "review_by": "2027-03-31",
+   "study_repo": "useless-data",
+   "study_path": "studies/11-2026-fed-path-vs-term-premium",
+   "study_url": "https://github.com/nigelcc-bit/useless-data/tree/main/studies/11-2026-fed-path-vs-term-premium",
+   "charts": [
+    "s4-checklist",
+    "s4-t3-r2"
+   ]
+  }
+ ]
+}

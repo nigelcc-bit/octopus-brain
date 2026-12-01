@@ -1,0 +1,32 @@
+{
+ "S4-T1": {
+  "status": "intact",
+  "streak": 0,
+  "since": "2026-11-23",
+  "last_evaluated": "2026-11-27",
+  "last_value": 2.15,
+  "frozen_status": null,
+  "last_good_status": null,
+  "message": ""
+ },
+ "S4-T2": {
+  "status": "pending",
+  "streak": 0,
+  "since": null,
+  "last_evaluated": null,
+  "last_value": null,
+  "frozen_status": null,
+  "last_good_status": null,
+  "message": ""
+ },
+ "S4-T3": {
+  "status": "pending",
+  "streak": 0,
+  "since": null,
+  "last_evaluated": null,
+  "last_value": null,
+  "frozen_status": null,
+  "last_good_status": null,
+  "message": ""
+ }
+}

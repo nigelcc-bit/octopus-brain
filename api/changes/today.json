@@ -1,0 +1,662 @@
+{
+ "schema_version": 1,
+ "run_time": "2026-12-01T09:50:14+00:00",
+ "changes": [
+  {
+   "type": "status_transition",
+   "id": "S4-T1",
+   "from": "pending",
+   "to": "intact",
+   "on": "2026-11-23",
+   "message": ""
+  },
+  {
+   "type": "jump_flagged",
+   "id": "acm_tp10",
+   "date": "1961-10-31",
+   "value": 0.30021113263194543,
+   "change": 0.23047209169076455,
+   "sigmas": 7.04
+  },
+  {
+   "type": "jump_flagged",
+   "id": "acm_tp10",
+   "date": "1961-11-30",
+   "value": 0.07918352393219186,
+   "change": 0.4374978474384319,
+   "sigmas": 6.77
+  },
+  {
+   "type": "jump_flagged",
+   "id": "acm_tp10",
+   "date": "1963-09-20",
+   "value": 0.356904616215481,
+   "change": 0.1368924929712927,
+   "sigmas": 6.07
+  },
+  {
+   "type": "jump_flagged",
+   "id": "acm_tp10",
+   "date": "1964-07-09",
+   "value": 0.201690445455609,
+   "change": 0.0497101128697226,
+   "sigmas": 6.21
+  },
+  {
+   "type": "jump_flagged",
+   "id": "acm_tp10",
+   "date": "1964-07-22",
+   "value": 0.22873295345289835,
+   "change": -0.12093191555798466,
+   "sigmas": 8.74
+  },
+  {
+   "type": "jump_flagged",
+   "id": "acm_tp10",
+   "date": "1965-02-02",
+   "value": 0.02938478700623648,
+   "change": -0.2538305296153123,
+   "sigmas": 10.36
+  },
+  {
+   "type": "jump_flagged",
+   "id": "acm_tp10",
+   "date": "1965-09-17",
+   "value": 0.2822569642504904,
+   "change": 0.26749868349272,
+   "sigmas": 24.35
+  },
+  {
+   "type": "jump_flagged",
+   "id": "acm_tp10",
+   "date": "1967-05-16",
+   "value": 0.5278566935136091,
+   "change": 0.1600559809953097,
+   "sigmas": 6.18
+  },
+  {
+   "type": "jump_flagged",
+   "id": "acm_tp10",
+   "date": "1967-08-17",
+   "value": 0.7285099221499616,
+   "change": 0.19257835282351188,
+   "sigmas": 6.31
+  },
+  {
+   "type": "jump_flagged",
+   "id": "acm_tp10",
+   "date": "1968-06-20",
+   "value": 1.4264840349667107,
+   "change": 0.7790766695291875,
+   "sigmas": 24.44
+  },
+  {
+   "type": "jump_flagged",
+   "id": "acm_tp10",
+   "date": "1968-08-12",
+   "value": 0.7199271883210479,
+   "change": -0.9828173994717746,
+   "sigmas": 6.89
+  },
+  {
+   "type": "jump_flagged",
+   "id": "acm_tp10",
+   "date": "1968-11-18",
+   "value": 0.7090854257372898,
+   "change": -0.1508732379471347,
+   "sigmas": 7.25
+  },
+  {
+   "type": "jump_flagged",
+   "id": "acm_tp10",
+   "date": "1969-02-28",
+   "value": 0.6312205687534007,
+   "change": -0.2526875879777961,
+   "sigmas": 8.42
+  },
+  {
+   "type": "jump_flagged",
+   "id": "acm_tp10",
+   "date": "1969-10-01",
+   "value": 0.1327415996443504,
+   "change": -0.7162943971034812,
+   "sigmas": 8.53
+  },
+  {
+   "type": "jump_flagged",
+   "id": "acm_tp10",
+   "date": "1971-08-18",
+   "value": 1.5369884610987752,
+   "change": 0.3650757561651119,
+   "sigmas": 7.51
+  },
+  {
+   "type": "jump_flagged",
+   "id": "acm_tp10",
+   "date": "1974-05-21",
+   "value": 1.2032788197623123,
+   "change": 0.404125851118887,
+   "sigmas": 8.56
+  },
+  {
+   "type": "jump_flagged",
+   "id": "acm_tp10",
+   "date": "1978-11-01",
+   "value": 1.5723734920166352,
+   "change": -0.23851447761561495,
+   "sigmas": 10.33
+  },
+  {
+   "type": "jump_flagged",
+   "id": "acm_tp10",
+   "date": "1987-10-20",
+   "value": 3.3642306861368203,
+   "change": -0.5230982828297712,
+   "sigmas": 7.35
+  },
+  {
+   "type": "jump_flagged",
+   "id": "acm_tp10",
+   "date": "1998-10-08",
+   "value": 0.9183471388658075,
+   "change": 0.24986156135719595,
+   "sigmas": 6.12
+  },
+  {
+   "type": "jump_flagged",
+   "id": "acm_tp10",
+   "date": "2001-09-13",
+   "value": 1.9484026635778728,
+   "change": 0.24380255720591437,
+   "sigmas": 6.75
+  },
+  {
+   "type": "jump_flagged",
+   "id": "acm_tp10",
+   "date": "2016-11-09",
+   "value": -0.03617693442957082,
+   "change": 0.2210399695737617,
+   "sigmas": 7.1
+  },
+  {
+   "type": "jump_flagged",
+   "id": "acm_tp10",
+   "date": "2020-03-17",
+   "value": -1.0294824737670545,
+   "change": 0.41440651602417544,
+   "sigmas": 6.23
+  },
+  {
+   "type": "jump_flagged",
+   "id": "acm_tp10",
+   "date": "2023-06-29",
+   "value": -0.7010656028844036,
+   "change": 0.2636489137623843,
+   "sigmas": 6.45
+  },
+  {
+   "type": "jump_flagged",
+   "id": "btc_fee_p50",
+   "date": "2024-04-20",
+   "value": 849.0,
+   "change": 782.0,
+   "sigmas": 45.42
+  },
+  {
+   "type": "jump_flagged",
+   "id": "btc_fee_p50",
+   "date": "2024-08-22",
+   "value": 44.5,
+   "change": 40.5,
+   "sigmas": 29.64
+  },
+  {
+   "type": "jump_flagged",
+   "id": "btc_usd",
+   "date": "2011-02-07",
+   "value": 0.8968,
+   "change": 0.41690000000000005,
+   "sigmas": 9.94
+  },
+  {
+   "type": "jump_flagged",
+   "id": "btc_usd",
+   "date": "2011-05-02",
+   "value": 3.03311,
+   "change": 1.4020100000000002,
+   "sigmas": 10.74
+  },
+  {
+   "type": "jump_flagged",
+   "id": "btc_usd",
+   "date": "2011-05-16",
+   "value": 6.98701,
+   "change": 3.12111,
+   "sigmas": 11.45
+  },
+  {
+   "type": "jump_flagged",
+   "id": "btc_usd",
+   "date": "2011-06-06",
+   "value": 16.7,
+   "change": 8.299999999999999,
+   "sigmas": 14.41
+  },
+  {
+   "type": "jump_flagged",
+   "id": "btc_usd",
+   "date": "2013-03-11",
+   "value": 46.0,
+   "change": 11.5,
+   "sigmas": 9.35
+  },
+  {
+   "type": "jump_flagged",
+   "id": "btc_usd",
+   "date": "2013-03-25",
+   "value": 71.93,
+   "change": 24.53000000000001,
+   "sigmas": 13.08
+  },
+  {
+   "type": "jump_flagged",
+   "id": "btc_usd",
+   "date": "2013-04-08",
+   "value": 162.301,
+   "change": 69.27099999999999,
+   "sigmas": 15.66
+  },
+  {
+   "type": "jump_flagged",
+   "id": "btc_usd",
+   "date": "2013-11-28",
+   "value": 994.9,
+   "change": 394.9,
+   "sigmas": 10.9
+  },
+  {
+   "type": "jump_flagged",
+   "id": "btc_usd",
+   "date": "2017-01-12",
+   "value": 783.0,
+   "change": -350.20000000000005,
+   "sigmas": 8.36
+  },
+  {
+   "type": "jump_flagged",
+   "id": "btc_usd",
+   "date": "2017-12-07",
+   "value": 13733.4,
+   "change": 3960.2999999999993,
+   "sigmas": 10.72
+  },
+  {
+   "type": "jump_flagged",
+   "id": "dgs10",
+   "date": "1964-11-23",
+   "value": 4.18,
+   "change": 0.04999999999999982,
+   "sigmas": 6.85
+  },
+  {
+   "type": "jump_flagged",
+   "id": "dgs10",
+   "date": "1965-12-06",
+   "value": 4.61,
+   "change": 0.09000000000000075,
+   "sigmas": 7.52
+  },
+  {
+   "type": "jump_flagged",
+   "id": "dgs10",
+   "date": "1968-12-02",
+   "value": 5.89,
+   "change": 0.10999999999999943,
+   "sigmas": 6.4
+  },
+  {
+   "type": "jump_flagged",
+   "id": "dgs10",
+   "date": "1970-11-20",
+   "value": 6.48,
+   "change": -0.23999999999999932,
+   "sigmas": 6.2
+  },
+  {
+   "type": "jump_flagged",
+   "id": "dgs10",
+   "date": "1978-01-09",
+   "value": 8.01,
+   "change": 0.16000000000000014,
+   "sigmas": 7.13
+  },
+  {
+   "type": "jump_flagged",
+   "id": "dgs10",
+   "date": "1978-11-01",
+   "value": 8.66,
+   "change": -0.3000000000000007,
+   "sigmas": 7.67
+  },
+  {
+   "type": "jump_flagged",
+   "id": "dgs10",
+   "date": "1979-10-09",
+   "value": 9.93,
+   "change": 0.33000000000000007,
+   "sigmas": 7.85
+  },
+  {
+   "type": "jump_flagged",
+   "id": "dgs10",
+   "date": "1987-10-20",
+   "value": 9.4,
+   "change": -0.75,
+   "sigmas": 9.63
+  },
+  {
+   "type": "jump_flagged",
+   "id": "dgs10",
+   "date": "1994-04-04",
+   "value": 7.16,
+   "change": 0.39000000000000057,
+   "sigmas": 6.35
+  },
+  {
+   "type": "jump_flagged",
+   "id": "dgs10",
+   "date": "2016-11-09",
+   "value": 2.07,
+   "change": 0.18999999999999995,
+   "sigmas": 6.18
+  },
+  {
+   "type": "jump_flagged",
+   "id": "dgs2",
+   "date": "1977-09-09",
+   "value": 6.76,
+   "change": 0.21999999999999975,
+   "sigmas": 6.4
+  },
+  {
+   "type": "jump_flagged",
+   "id": "dgs2",
+   "date": "1978-01-09",
+   "value": 7.58,
+   "change": 0.2999999999999998,
+   "sigmas": 9.59
+  },
+  {
+   "type": "jump_flagged",
+   "id": "dgs2",
+   "date": "1978-04-19",
+   "value": 7.77,
+   "change": 0.14999999999999947,
+   "sigmas": 7.09
+  },
+  {
+   "type": "jump_flagged",
+   "id": "dgs2",
+   "date": "1979-10-09",
+   "value": 11.12,
+   "change": 0.7299999999999986,
+   "sigmas": 12.05
+  },
+  {
+   "type": "jump_flagged",
+   "id": "dgs2",
+   "date": "1987-10-20",
+   "value": 8.09,
+   "change": -0.8399999999999999,
+   "sigmas": 10.47
+  },
+  {
+   "type": "jump_flagged",
+   "id": "dgs2",
+   "date": "1994-04-04",
+   "value": 5.57,
+   "change": 0.3600000000000003,
+   "sigmas": 7.19
+  },
+  {
+   "type": "jump_flagged",
+   "id": "dgs2",
+   "date": "1996-02-20",
+   "value": 5.18,
+   "change": 0.27999999999999936,
+   "sigmas": 7.7
+  },
+  {
+   "type": "jump_flagged",
+   "id": "dgs2",
+   "date": "2001-09-13",
+   "value": 2.99,
+   "change": -0.5399999999999996,
+   "sigmas": 8.8
+  },
+  {
+   "type": "jump_flagged",
+   "id": "dgs2",
+   "date": "2009-06-05",
+   "value": 1.32,
+   "change": 0.3600000000000001,
+   "sigmas": 7.22
+  },
+  {
+   "type": "jump_flagged",
+   "id": "dgs2",
+   "date": "2018-05-29",
+   "value": 2.32,
+   "change": -0.16000000000000014,
+   "sigmas": 7.13
+  },
+  {
+   "type": "jump_flagged",
+   "id": "dgs2",
+   "date": "2020-02-28",
+   "value": 0.86,
+   "change": -0.2500000000000001,
+   "sigmas": 7.52
+  },
+  {
+   "type": "jump_flagged",
+   "id": "dgs2",
+   "date": "2023-03-13",
+   "value": 4.03,
+   "change": -0.5699999999999994,
+   "sigmas": 6.8
+  },
+  {
+   "type": "jump_flagged",
+   "id": "kw_tp10",
+   "date": "1994-04-04",
+   "value": 2.2088,
+   "change": 0.14700000000000024,
+   "sigmas": 6.21
+  },
+  {
+   "type": "jump_flagged",
+   "id": "kw_tp10",
+   "date": "1998-10-08",
+   "value": 0.7761,
+   "change": 0.11750000000000005,
+   "sigmas": 6.04
+  },
+  {
+   "type": "jump_flagged",
+   "id": "kw_tp10",
+   "date": "2016-11-09",
+   "value": 0.0633,
+   "change": 0.0765,
+   "sigmas": 6.24
+  },
+  {
+   "type": "jump_flagged",
+   "id": "kw_tp10",
+   "date": "2018-05-29",
+   "value": 0.2376,
+   "change": -0.07599999999999998,
+   "sigmas": 6.16
+  },
+  {
+   "type": "jump_flagged",
+   "id": "kw_tp10",
+   "date": "2021-02-25",
+   "value": -0.1743,
+   "change": 0.07719999999999999,
+   "sigmas": 6.77
+  },
+  {
+   "type": "jump_flagged",
+   "id": "nfci",
+   "date": "2007-07-20",
+   "value": -0.381,
+   "change": 0.07,
+   "sigmas": 6.76
+  },
+  {
+   "type": "jump_flagged",
+   "id": "nfci",
+   "date": "2007-07-27",
+   "value": -0.287,
+   "change": 0.09400000000000003,
+   "sigmas": 6.97
+  },
+  {
+   "type": "jump_flagged",
+   "id": "nfci",
+   "date": "2007-08-03",
+   "value": -0.175,
+   "change": 0.11199999999999999,
+   "sigmas": 6.29
+  },
+  {
+   "type": "jump_flagged",
+   "id": "nfci",
+   "date": "2020-02-21",
+   "value": -0.428,
+   "change": 0.10100000000000003,
+   "sigmas": 7.54
+  },
+  {
+   "type": "jump_flagged",
+   "id": "nfci",
+   "date": "2020-02-28",
+   "value": -0.29,
+   "change": 0.138,
+   "sigmas": 7.32
+  },
+  {
+   "type": "jump_flagged",
+   "id": "nfci",
+   "date": "2020-03-06",
+   "value": -0.13,
+   "change": 0.15999999999999998,
+   "sigmas": 6.18
+  },
+  {
+   "type": "jump_flagged",
+   "id": "t10yie",
+   "date": "2008-09-19",
+   "value": 1.93,
+   "change": 0.32999999999999985,
+   "sigmas": 7.95
+  },
+  {
+   "type": "jump_flagged",
+   "id": "t10yie",
+   "date": "2012-09-14",
+   "value": 2.64,
+   "change": 0.16999999999999993,
+   "sigmas": 6.03
+  },
+  {
+   "type": "jump_flagged",
+   "id": "t10yie",
+   "date": "2013-04-18",
+   "value": 2.27,
+   "change": -0.10000000000000009,
+   "sigmas": 6.16
+  },
+  {
+   "type": "jump_flagged",
+   "id": "t10yie",
+   "date": "2014-01-23",
+   "value": 2.13,
+   "change": -0.1200000000000001,
+   "sigmas": 7.19
+  },
+  {
+   "type": "jump_flagged",
+   "id": "t10yie",
+   "date": "2020-02-28",
+   "value": 1.41,
+   "change": -0.1200000000000001,
+   "sigmas": 6.09
+  },
+  {
+   "type": "jump_flagged",
+   "id": "t10yie",
+   "date": "2020-03-09",
+   "value": 0.99,
+   "change": -0.32000000000000006,
+   "sigmas": 11.59
+  },
+  {
+   "type": "jump_flagged",
+   "id": "t10yie",
+   "date": "2024-08-02",
+   "value": 2.04,
+   "change": -0.16000000000000014,
+   "sigmas": 7.25
+  },
+  {
+   "type": "jump_flagged",
+   "id": "ust_10s2s",
+   "date": "1978-11-01",
+   "value": -0.7799999999999994,
+   "change": -0.25,
+   "sigmas": 7.08
+  },
+  {
+   "type": "jump_flagged",
+   "id": "ust_10s2s",
+   "date": "1979-10-09",
+   "value": -1.1899999999999995,
+   "change": -0.3999999999999986,
+   "sigmas": 8.74
+  },
+  {
+   "type": "jump_flagged",
+   "id": "ust_10s2s",
+   "date": "1998-10-08",
+   "value": 0.45999999999999996,
+   "change": 0.2400000000000002,
+   "sigmas": 8.11
+  },
+  {
+   "type": "jump_flagged",
+   "id": "ust_10s2s",
+   "date": "2001-09-13",
+   "value": 1.6499999999999995,
+   "change": 0.3399999999999994,
+   "sigmas": 10.81
+  },
+  {
+   "type": "jump_flagged",
+   "id": "ust_10s2s",
+   "date": "2016-11-09",
+   "value": 1.17,
+   "change": 0.16000000000000014,
+   "sigmas": 7.03
+  },
+  {
+   "type": "jump_flagged",
+   "id": "ust_10s2s",
+   "date": "2023-03-13",
+   "value": -0.4800000000000004,
+   "change": 0.41999999999999904,
+   "sigmas": 8.13
+  }
+ ]
+}

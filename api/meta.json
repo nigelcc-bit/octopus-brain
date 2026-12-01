@@ -1,0 +1,14 @@
+{
+ "schema_version": 1,
+ "run_time": "2026-12-01T09:50:14+00:00",
+ "site": "https://nigelcc-bit.github.io/octopus-brain/",
+ "failed_sources": [],
+ "stale_sources": [],
+ "failed_charts": [],
+ "counts": {
+  "indicators": 9,
+  "hypotheses": 3,
+  "charts": 5
+ },
+ "config_warnings": 0
+}

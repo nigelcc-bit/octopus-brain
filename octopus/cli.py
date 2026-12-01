@@ -62,9 +62,20 @@ def cmd_run(args: argparse.Namespace) -> int:
     reg = load_config(args.config)
     store = Store(args.public_root, args.vault_root)
     today = dt.date.fromisoformat(args.today) if args.today else dt.datetime.now(dt.UTC).date()
-    summary = run_all(reg, store, today)
+    summary = run_all(
+        reg, store, today, reports_dir=args.vault_reports, observations_dir=args.observations
+    )
     for line in summary["lines"]:
         print(line)
+    return 0
+
+
+def cmd_site(args: argparse.Namespace) -> int:
+    from octopus.site import build_site
+
+    reg = load_config(args.config)
+    counts = build_site(args.public_root, args.dist, reg)
+    print(f"site built in {args.dist}: {counts}")
     return 0
 
 
@@ -88,7 +99,13 @@ def build_parser() -> argparse.ArgumentParser:
     f.set_defaults(fn=cmd_fetch)
     r = sub.add_parser("run", help="full daily run: fetch, evaluate, render, publish files")
     add_roots(r)
+    r.add_argument("--vault-reports", type=Path, help="default: <vault-root>/../reports")
+    r.add_argument("--observations", type=Path, help="default: <vault-root>/../observations")
     r.set_defaults(fn=cmd_run)
+    s = sub.add_parser("site", help="build the static site from the public tree")
+    s.add_argument("--public-root", default="out/public", type=Path)
+    s.add_argument("--dist", default="site/dist", type=Path)
+    s.set_defaults(fn=cmd_site)
     return p
 
 

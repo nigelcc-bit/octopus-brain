@@ -1,0 +1,238 @@
+"""Static site build (vanilla HTML/CSS/JS, no framework).
+
+Input: the public output tree only (api/, charts/, meta/). It never reads the
+vault root. Output: a directory ready for GitHub Pages:
+
+  index.html                 hypothesis cards (status, last change, study link), then charts
+  charts/<id>.html           one page per public chart (+ PNGs, data.json)
+  indicators/<id>.html       one page per public indicator
+  api/...                    the bot JSON (copied from the public tree)
+  manifest.webmanifest, sw.js, icons, style.css, app.js
+
+All links are relative so the site works under /octopus-brain/ on Pages.
+"""
+
+from __future__ import annotations
+
+import html
+import json
+import shutil
+from pathlib import Path
+from typing import Any
+
+from octopus.config import Registry
+from octopus.publish import assert_public_tree_clean
+from octopus.schema import Visibility
+
+STATIC = Path(__file__).resolve().parents[1] / "site" / "static"
+TITLE = "Octopus Brain"
+STATUS_LABEL = {
+    "intact": "Intact",
+    "weakening": "Weakening",
+    "killed": "Killed",
+    "expired": "Expired",
+    "error": "Error",
+    "pending": "Pending",
+}
+
+e = html.escape
+
+
+def _page(title: str, body: str, depth: int = 0, run_time: str = "") -> str:
+    up = "../" * depth
+    return f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0f1117">
+<title>{e(title)} | {TITLE}</title>
+<link rel="manifest" href="{up}manifest.webmanifest">
+<link rel="icon" href="{up}icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{up}icon-192.png">
+<link rel="stylesheet" href="{up}style.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="{up}index.html">{TITLE}</a>
+<span class="run">run {e(run_time)}</span></header>
+<main>
+{body}
+</main>
+<footer class="foot">Public data only. Studies live in the research repos; this site records
+what happened after each claim was frozen. <a href="{up}api/meta.json">api/meta.json</a></footer>
+<script src="{up}app.js" defer></script>
+</body>
+</html>
+"""
+
+
+def _badge(status: str) -> str:
+    return f'<span class="badge s-{e(status)}">{e(STATUS_LABEL.get(status, status))}</span>'
+
+
+def _stale_flag(stale: bool, text: str = "STALE") -> str:
+    return f' <span class="stale">{e(text)}</span>' if stale else ""
+
+
+def hypothesis_card(h: dict[str, Any], depth: int = 0) -> str:
+    up = "../" * depth
+    charts = "".join(
+        f'<a class="chip" href="{up}charts/{e(c)}.html">{e(c)}</a>' for c in h["charts"]
+    )
+    streak = (
+        f'<div class="kv"><span>streak</span><b>{h["streak"]}/{h["persistence_sessions"]}</b></div>'
+        if h["status"] in ("weakening", "killed")
+        else ""
+    )
+    lv = "n/a" if h["last_value"] is None else f"{h['last_value']:.4g}"
+    msg = f'<p class="msg">{e(h["message"])}</p>' if h["message"] else ""
+    frozen = (
+        f'<div class="kv"><span>frozen at</span><b>{e(h["frozen_status"])}</b></div>'
+        if h.get("frozen_status")
+        else ""
+    )
+    starts = (
+        f'<div class="kv"><span>evaluated from</span><b>{e(h["evaluate_from"])}</b></div>'
+        if h.get("evaluate_from") and h["status"] == "pending"
+        else ""
+    )
+    return f"""<article class="card st-{e(h["status"])}" id="{e(h["id"])}">
+<div class="card-head"><h2>{e(h["id"])}</h2>{_badge(h["status"])}</div>
+<p class="claim">{e(h["claim"])}</p>
+<div class="kv"><span>last change</span><b>{e(h["since"] or "none yet")}</b></div>
+<div class="kv"><span>last look</span><b>{e(h["last_evaluated"] or "none yet")}</b></div>
+<div class="kv"><span>last value</span><b>{e(lv)}</b></div>
+{streak}{frozen}{starts}
+<div class="kv"><span>review by</span><b>{e(h["review_by"])}</b></div>
+{msg}
+<div class="links"><a href="{e(h["study_url"])}" rel="noopener">study @ \
+{e(h["frozen_commit"])}</a>{charts}</div>
+</article>"""
+
+
+def _chart_figure(cid: str, rec_files: list[str], alt: str, depth: int) -> str:
+    up = "../" * depth
+    panels = sorted(f for f in rec_files if f.startswith("panel_") and f.endswith(".png"))
+    base = f"{up}charts/{e(cid)}"
+    if panels:
+        imgs = "".join(
+            f'<img src="{base}/{p}" alt="{e(alt)} panel {i}" loading="lazy" width="800" '
+            f'height="700">'
+            for i, p in enumerate(panels, 1)
+        )
+        return f'<div class="panels">{imgs}</div>'
+    return (
+        f'<img class="chart" src="{base}/chart.png" alt="{e(alt)}" loading="lazy" '
+        f'width="1600" height="700">'
+    )
+
+
+def build_site(public_root: Path, dist: Path, reg: Registry) -> dict[str, int]:
+    public_root, dist = Path(public_root), Path(dist)
+    api = public_root / "api"
+    hyps = json.loads((api / "hypotheses.json").read_text())
+    inds = json.loads((api / "indicators/latest.json").read_text())
+    meta = json.loads((api / "meta.json").read_text())
+    rt = meta["run_time"]
+    if dist.exists():
+        shutil.rmtree(dist)
+    dist.mkdir(parents=True)
+
+    # Static assets and API
+    for f in STATIC.iterdir():
+        if f.is_file():
+            shutil.copy2(f, dist / f.name)
+    shutil.copytree(api, dist / "api")
+
+    ind_by_id = {i["id"]: i for i in inds["indicators"]}
+    pub_charts = sorted(
+        (c for c in reg.charts.values() if c.visibility == Visibility.public), key=lambda c: c.id
+    )
+    stale_banner = ""
+    if meta["failed_sources"] or meta["stale_sources"]:
+        stale_banner = (
+            '<div class="banner">Data problems this run: '
+            + e(", ".join(meta["failed_sources"] + meta["stale_sources"]))
+            + "</div>"
+        )
+
+    # Charts
+    chart_cards = []
+    (dist / "charts").mkdir()
+    for c in pub_charts:
+        src = public_root / "charts" / c.id
+        data_p = src / "data.json"
+        if not data_p.exists():
+            chart_cards.append(
+                f'<li><span class="muted">{e(c.title or c.id)}: not rendered this run</span></li>'
+            )
+            continue
+        shutil.copytree(src, dist / "charts" / c.id)
+        data = json.loads(data_p.read_text())
+        files = [p.name for p in src.iterdir()]
+        stale_ids = data.get("stale", [])
+        hyp_cards = "".join(
+            hypothesis_card(h, depth=1) for h in hyps["hypotheses"] if h["id"] in c.hypotheses
+        )
+        srcs = "".join(
+            f'<li><a href="../indicators/{e(i)}.html">{e(ind_by_id[i]["name"])}</a>: '
+            f"{e(ind_by_id[i]['source'])} {e(ind_by_id[i]['source_id'] or '')}, as of "
+            f"{e(ind_by_id[i]['date'] or 'n/a')}{_stale_flag(i in stale_ids)}</li>"
+            for i in c.indicators
+            if i in ind_by_id
+        )
+        caption = " ".join(x for x in (data.get("sign_note", ""), data.get("caption", "")) if x)
+        body = f"""<h1>{e(c.title or c.id)}</h1>
+{_stale_flag(bool(stale_ids), "Some inputs are stale: see sources below")}
+<section class="cards">{hyp_cards}</section>
+<figure>{_chart_figure(c.id, files, c.title or c.id, 1)}
+<figcaption>{e(c.notes)} {e(caption)}</figcaption></figure>
+<h3>As of and sources</h3><ul class="sources">{srcs}</ul>
+<p class="muted">{e(data.get("footer", ""))}</p>
+<p><a href="{e(c.id)}/data.json">plotted data (JSON)</a></p>"""
+        (dist / "charts" / f"{c.id}.html").write_text(_page(c.title or c.id, body, 1, rt))
+        chart_cards.append(
+            f'<li><a href="charts/{e(c.id)}.html">{e(c.title or c.id)}</a>'
+            f"{_stale_flag(bool(stale_ids))}</li>"
+        )
+
+    # Indicators
+    (dist / "indicators").mkdir()
+    ind_rows = []
+    for i in inds["indicators"]:
+        ireg = reg.indicators[i["id"]]
+        val = "n/a" if i["value"] is None else f"{i['value']:.6g}"
+        body = f"""<h1>{e(i["name"])}</h1>
+<div class="card st-{"error" if i["stale"] else "intact"}">
+<div class="kv"><span>latest</span><b>{e(val)} {e(i["units"])}</b></div>
+<div class="kv"><span>as of</span><b>{e(i["date"] or "n/a")}</b>{_stale_flag(i["stale"])}</div>
+<div class="kv"><span>status</span><b>{e(i["status"])}</b></div>
+<div class="kv"><span>source</span><b>{e(i["source"])} {e(i["source_id"] or "")}</b></div>
+<div class="kv"><span>tier</span><b>{i["tier"]}</b></div>
+<div class="kv"><span>frequency</span><b>{e(i["frequency"])}</b></div>
+{f'<p class="msg">{e(i["error"])}</p>' if i["error"] else ""}
+</div>
+<p class="muted">{e(ireg.notes)}</p>"""
+        (dist / "indicators" / f"{i['id']}.html").write_text(_page(i["name"], body, 1, rt))
+        ind_rows.append(
+            f'<tr><td><a href="indicators/{e(i["id"])}.html">{e(i["id"])}</a></td>'
+            f"<td>{e(val)}</td><td>{e(i['date'] or 'n/a')}{_stale_flag(i['stale'])}</td>"
+            f"<td>{e(i['source'])}</td><td>{i['tier']}</td></tr>"
+        )
+
+    # Home: cards first (mobile first), then charts, then indicators
+    cards = "".join(hypothesis_card(h) for h in hyps["hypotheses"])
+    home = f"""{stale_banner}
+<section class="cards">{cards}</section>
+<h2 class="sec">Charts</h2><ul class="list">{"".join(chart_cards)}</ul>
+<h2 class="sec">Indicators</h2>
+<div class="tablewrap"><table><thead><tr><th>id</th><th>latest</th><th>as of</th>
+<th>source</th><th>tier</th></tr></thead><tbody>{"".join(ind_rows)}</tbody></table></div>"""
+    (dist / "index.html").write_text(_page("Hypotheses", home, 0, rt))
+    (dist / ".nojekyll").write_text("")
+    assert_public_tree_clean(dist, reg)
+    return {
+        "hypotheses": len(hyps["hypotheses"]),
+        "charts": len(pub_charts),
+        "indicators": len(inds["indicators"]),
+    }

@@ -30,6 +30,7 @@ Each file must validate against the pydantic models in `octopus/schema.py` (`Ind
 - `indicators` must exist, either in `octopus-brain/config/indicators` or in an export.
 - `visibility: public` hypotheses may only use public indicators.
 - `review_by` is required. After that date the status freezes as `expired`.
+- Set `pre_registered: false` when a trigger was written after the study's results were known. It defaults to `true`. Post-hoc triggers get a "post-hoc trigger" badge on the site.
 
 ## Example
 
@@ -39,7 +40,7 @@ study_repo: useless-data
 study_path: studies/11-2026-fed-path-vs-term-premium
 frozen_commit: 596af1d
 frozen_date: 2026-11-20
-claim: "2026 10y move is path/real-rate driven, not a term-premium blowout"
+claim: "Breakevens are not driving the 10y higher: T10YIE stays below 2.49% while DGS10 rises"
 indicators: [t10yie, dgs10]
 test: breakeven_rising_with_yield
 params: {level: 2.49, rising_lookback: 5}
@@ -48,6 +49,7 @@ persistence_sessions: 5
 cadence: daily
 review_by: 2027-03-31
 visibility: public
+pre_registered: false
 ```
 
 ## Copy-paste prompt for each research repo

@@ -41,7 +41,7 @@ Dates are `YYYY-MM-DD`. `run_time` is an ISO 8601 UTC timestamp.
   "hypotheses": [
     {
       "id": "S4-T1",
-      "claim": "2026 10y move is path/real-rate driven, not a term-premium blowout",
+      "claim": "Breakevens are not driving the 10y higher: T10YIE stays below 2.49% while DGS10 rises",
       "status": "intact",
       "since": "2026-11-23",
       "streak": 0,
@@ -59,6 +59,7 @@ Dates are `YYYY-MM-DD`. `run_time` is an ISO 8601 UTC timestamp.
       "frozen_commit": "596af1d",
       "frozen_date": "2026-11-20",
       "evaluate_from": null,
+      "pre_registered": false,
       "review_by": "2027-03-31",
       "study_repo": "useless-data",
       "study_path": "studies/11-2026-fed-path-vs-term-premium",
@@ -80,7 +81,7 @@ Dates are `YYYY-MM-DD`. `run_time` is an ISO 8601 UTC timestamp.
 | `expired` | `review_by` has passed. `frozen_status` holds the status at expiry. |
 | `error` | The latest evaluation failed because data is missing or stale. `last_good_status` holds the previous status, and `message` says why. |
 
-`since` is the date the status last changed. `last_value` is the rule's headline number: the breakeven for S4-T1, the smallest margin above the thresholds for S4-T2, and R² for S4-T3.
+`pre_registered` is false for monitoring triggers written after the study results (shown as a "post-hoc trigger" badge). `since` is the date the status last changed. `last_value` is the rule's headline number: the breakeven for S4-T1, the smallest margin above the thresholds for S4-T2, and the 2027 year-to-date R² for S4-T3 (null until 20 daily changes exist).
 
 ## `api/indicators/latest.json`
 

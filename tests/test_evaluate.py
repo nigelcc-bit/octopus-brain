@@ -153,5 +153,62 @@ def test_s4_rules_on_recorded_fixtures(hid):
         assert out.loc["2026-11-20", "value"] == pytest.approx(-0.6012, abs=1e-4)
         assert not out.loc["2026-11-20", "breach"]
     else:
-        v = out["value"].dropna()
-        assert 0 <= v.min() and v.max() <= 1 and not out["breach"].dropna().any()
+        # Fixtures end in Nov 2026: every session is warm-up for the 2027 expanding window.
+        assert out["warmup"].all()
+        assert out["value"].isna().all() and out["breach"].isna().all()
+
+
+def test_expanding_r2_stays_pending_through_warmup(tmp_path):
+    """S4-T3 shape: pending before evaluate_from and before min_obs changes, then evaluated."""
+    import numpy as np
+
+    from octopus.config import Registry as R
+
+    a = Indicator.model_validate(
+        dict(
+            id="y",
+            name="Y",
+            source="fred",
+            source_id="Y",
+            tier=1,
+            visibility="public",
+            frequency="daily",
+            units="x",
+        )
+    )
+    b = a.model_copy(update={"id": "x", "source_id": "X"})
+    h = Hypothesis.model_validate(
+        dict(
+            id="T3",
+            study_repo="r",
+            study_path="p",
+            frozen_commit="abcdef1",
+            frozen_date=D(2026, 11, 20),
+            claim="c",
+            indicators=["y", "x"],
+            test="expanding_r2_below",
+            params={"level": 0.43, "start": "2027-01-01", "min_obs": 5},
+            threshold_direction="breach_if_true",
+            persistence_sessions=2,
+            cadence="daily",
+            review_by=D(2027, 3, 31),
+            evaluate_from=D(2027, 1, 1),
+            visibility="public",
+            pre_registered=False,
+        )
+    )
+    reg = R(indicators={"y": a, "x": b}, hypotheses={"T3": h})
+    idx = pd.bdate_range("2026-12-01", "2027-01-15")
+    rng = np.random.default_rng(0)
+    x = pd.Series(np.cumsum(rng.normal(size=len(idx))), index=idx)
+    y = x * 2 + rng.normal(scale=0.01, size=len(idx))  # tightly coupled: R^2 ~ 1
+    store = Store(tmp_path / "p", tmp_path / "v")
+    ser = {"y": y, "x": x}
+    ok = {"y": True, "x": True}
+    # 2027-01-07: changes dated Jan 1, 4, 5, 6, 7 -> 5 obs -> first evaluation.
+    st, _ = run_evaluate(reg, store, ser, ok, D(2027, 1, 6), "r1")
+    assert st["T3"].status == Status.pending and st["T3"].last_evaluated is None
+    st, _ = run_evaluate(reg, store, ser, ok, D(2027, 1, 7), "r2")
+    assert st["T3"].status == Status.intact and st["T3"].last_evaluated == D(2027, 1, 7)
+    assert st["T3"].last_value > 0.99
+    assert load_history(store, "public")["eval_date"].tolist() == ["2027-01-07"]

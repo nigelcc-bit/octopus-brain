@@ -67,6 +67,19 @@ def render(ctx: RenderContext) -> RenderResult:
         v = v[v.index >= start]
         ax.plot(v.index, v.to_numpy(), color=C1, lw=1.8, label=p.get("value_label", "value"))
         data["series"]["value"] = series_json(v)
+        if v.empty:
+            ax.text(
+                0.5,
+                0.8,
+                "no evaluable value yet",
+                transform=ax.transAxes,
+                ha="center",
+                va="center",
+                color=MUTED,
+                fontsize=14,
+            )
+            ax.set_xlim(start, max(last, start + pd.Timedelta(days=30)))
+            ax.set_ylim(0, 1)
     else:
         for i, sid in enumerate(p.get("series", [c.indicators[0]])):
             s = ctx.series[sid]
@@ -137,6 +150,16 @@ def render(ctx: RenderContext) -> RenderResult:
         badge = f"{hid}: {status.upper()}"
         if st.streak:
             badge += f"  ({st.streak}/{h.persistence_sessions})"
+        if h is not None and not h.pre_registered:
+            fig.text(
+                0.99,
+                0.875,
+                "post-hoc trigger (not pre-registered)",
+                ha="right",
+                va="top",
+                fontsize=10,
+                color=STATUS_COLORS["weakening"],
+            )
         fig.text(
             0.99,
             0.955,
@@ -149,6 +172,7 @@ def render(ctx: RenderContext) -> RenderResult:
             bbox=dict(boxstyle="round,pad=0.4", fc=STATUS_COLORS.get(status, MUTED), ec="none"),
         )
     data["status"] = status
+    data["pre_registered"] = None if h is None else h.pre_registered
     title = c.title or (h.claim if h else ctx.indicators[c.indicators[0]].name)
     sub = c.notes or (h.notes if h else "")
     header(fig, title, sub)

@@ -79,6 +79,9 @@ def evaluations_for(
     dates = evaluation_dates(h.cadence, sessions, today)
     if state.last_evaluated:
         dates = [d for d in dates if d > state.last_evaluated]
+    if "warmup" in out.columns:
+        warm = out["warmup"].fillna(False).astype(bool)
+        dates = [d for d in dates if not warm.loc[pd.Timestamp(d)]]
     evs = []
     for d in dates:
         row = out.loc[pd.Timestamp(d)]

@@ -146,6 +146,9 @@ class Hypothesis(_Base):
     visibility: Visibility
     # Optional: do not evaluate before this date (status stays "pending").
     evaluate_from: dt.date | None = None
+    # False for monitoring triggers written after the study's results were known.
+    # Shown as a "post-hoc trigger" badge on cards and exported in the bot API.
+    pre_registered: bool = True
     notes: str = ""
 
     @field_validator("frozen_commit")

@@ -6,4 +6,5 @@ tier: 1
 visibility: public
 frequency: daily
 units: percent
-notes: "Kim-Wright (Federal Reserve Board) 3-factor model term premium, 10y. The spec suggests FRED id THREEFYTP10; unverified from this build session (FRED unreachable). The first live run checks the id resolves."
+max_age_days: 21
+notes: "FRED THREEFYTP10, 'Term Premium on a 10 Year Zero Coupon Bond' (Kim and Wright 2005, Federal Reserve Board). Public Domain: Citation Requested. Daily since 1990-01-02. Published with a lag (last obs 2026-11-20 when checked on 2026-12-01), hence max_age_days 21."

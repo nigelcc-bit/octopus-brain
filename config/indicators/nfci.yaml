@@ -6,4 +6,5 @@ tier: 1
 visibility: public
 frequency: weekly
 units: index (standard deviations)
-notes: "Sign convention per Chicago Fed: positive = tighter than average, negative = looser than average. To be re-confirmed against the FRED series notes on the first live run. Public proxy for Bloomberg financial conditions, which uses the opposite sign (negative = tighter)."
+max_age_days: 16
+notes: "FRED series notes (checked 2026-12-01): 'Positive values of the NFCI indicate financial conditions that are tighter than average, while negative values indicate financial conditions that are looser than average.' Copyrighted: Citation Required (Federal Reserve Bank of Chicago). Weekly, Friday-dated. Public proxy for Bloomberg US financial conditions; the Bloomberg sign convention is not verified here."

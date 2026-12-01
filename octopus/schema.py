@@ -46,6 +46,14 @@ class Frequency(StrEnum):
     quarterly = "quarterly"
 
 
+DEFAULT_MAX_AGE_DAYS = {
+    Frequency.daily: 7,
+    Frequency.weekly: 14,
+    Frequency.monthly: 45,
+    Frequency.quarterly: 120,
+}
+
+
 class Cadence(StrEnum):
     daily = "daily"
     weekly = "weekly"
@@ -83,8 +91,17 @@ class Indicator(_Base):
     derive_fn: str | None = None
     # Free-text notes: licence limits, history limits, sign conventions.
     notes: str = ""
-    # Optional source-specific options (e.g. ACM column name, crypto field).
+    # Optional source-specific options (e.g. ACM sheet, crypto endpoint/field).
     source_params: dict[str, Any] = Field(default_factory=dict)
+    # Max calendar days between today and the last observation before the
+    # series is flagged stale. Defaults by frequency (see DEFAULT_MAX_AGE_DAYS).
+    max_age_days: int | None = Field(default=None, ge=1)
+    # Rolling standard deviations above which a one-period move is flagged.
+    jump_sigmas: float = Field(default=6.0, gt=0)
+
+    @property
+    def stale_after_days(self) -> int:
+        return self.max_age_days or DEFAULT_MAX_AGE_DAYS[self.frequency]
 
     @model_validator(mode="after")
     def _rules(self) -> Indicator:

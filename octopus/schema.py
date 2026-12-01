@@ -98,6 +98,10 @@ class Indicator(_Base):
     max_age_days: int | None = Field(default=None, ge=1)
     # Rolling standard deviations above which a one-period move is flagged.
     jump_sigmas: float = Field(default=6.0, gt=0)
+    # Display only (site and charts). JSON always carries raw, unrounded values.
+    decimals: int = Field(default=2, ge=0, le=8)
+    # Overrides the suffix derived from ``units`` (see octopus.fmt). "" = bare number.
+    display_suffix: str | None = None
 
     @property
     def stale_after_days(self) -> int:

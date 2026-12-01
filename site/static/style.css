@@ -51,3 +51,24 @@ img.chart, .panels img { width: 100%; height: auto; display: block; border-radiu
 table { border-collapse: collapse; width: 100%; font-size: 14px; }
 th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); white-space: nowrap; }
 th { color: var(--muted); font-weight: 600; }
+/* v1.1: distance to trigger, thumbnails, sparklines */
+.distance { margin-top: 10px; border-top: 1px solid var(--line); padding-top: 8px; }
+.dist-head { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .04em; margin-bottom: 4px; }
+.dist { padding: 6px 0; border-bottom: 1px dashed var(--line); }
+.dist:last-child { border-bottom: 0; }
+.dist-top { display: flex; justify-content: space-between; gap: 8px; font-size: 14px; }
+.dist-top span { color: var(--muted); }
+.dist-meta { font-size: 12.5px; color: var(--muted); margin: 2px 0 4px; }
+.dist-meta b { color: var(--text); }
+.dist.hit .dist-top b { color: var(--bad); }
+.dist-note { font-size: 12px; color: var(--muted); margin-top: 2px; }
+svg.gauge { display: block; width: 100%; height: 14px; }
+svg.spark { width: 120px; height: 28px; display: block; }
+td.num { font-variant-numeric: tabular-nums; text-align: right; }
+.thumbs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+@media (min-width: 700px) { .thumbs { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 1100px) { .thumbs { grid-template-columns: repeat(5, 1fr); } }
+.thumb { display: flex; flex-direction: column; gap: 6px; background: var(--panel); border: 1px solid var(--line);
+  border-radius: 10px; padding: 8px; text-decoration: none; color: var(--text); font-size: 13px; }
+.thumb img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; object-position: left top; border-radius: 6px; }
+.thumb.missing { justify-content: center; min-height: 90px; }

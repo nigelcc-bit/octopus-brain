@@ -16,6 +16,7 @@ from typing import Any
 import pandas as pd
 
 from octopus.config import Registry
+from octopus.distance import compute_distance
 from octopus.publish import write_json
 from octopus.schema import Visibility
 from octopus.store import Store
@@ -29,7 +30,9 @@ def _pub(objs: dict) -> list:
     return [o for o in objs.values() if o.visibility == Visibility.public]
 
 
-def hypotheses_payload(reg: Registry, states: dict, run_time: str) -> dict[str, Any]:
+def hypotheses_payload(
+    reg: Registry, states: dict, run_time: str, series: dict | None = None
+) -> dict[str, Any]:
     charts_by_h: dict[str, list[str]] = {}
     for c in _pub(reg.charts):
         for hid in c.hypotheses:
@@ -65,15 +68,49 @@ def hypotheses_payload(reg: Registry, states: dict, run_time: str) -> dict[str, 
                 "study_path": h.study_path,
                 "study_url": h.study_url,
                 "charts": charts_by_h.get(h.id, []),
+                "distance": compute_distance(h, series or {}, reg.indicators),
             }
         )
     return {"schema_version": SCHEMA_VERSION, "run_time": run_time, "hypotheses": items}
 
 
-def indicators_payload(reg: Registry, runs: dict, run_time: str) -> dict[str, Any]:
+def change_since(s: pd.Series | None, offset: pd.DateOffset) -> dict[str, Any]:
+    """Latest value minus the last observation on or before (latest date - offset)."""
+    out: dict[str, Any] = {"change": None, "from_date": None, "from_value": None}
+    if s is None:
+        return out
+    s = s.dropna()
+    if len(s) < 2:
+        return out
+    ref = s[s.index <= s.index[-1] - offset]
+    if ref.empty:
+        return out
+    out.update(
+        change=float(s.iloc[-1] - ref.iloc[-1]),
+        from_date=ref.index[-1].date().isoformat(),
+        from_value=float(ref.iloc[-1]),
+    )
+    return out
+
+
+def percentile_full(s: pd.Series | None) -> float | None:
+    """Share (0-100) of all stored observations <= the latest value."""
+    if s is None or s.dropna().empty:
+        return None
+    s = s.dropna()
+    return float((s <= s.iloc[-1]).mean() * 100.0)
+
+
+def indicators_payload(
+    reg: Registry, runs: dict, run_time: str, series: dict | None = None
+) -> dict[str, Any]:
+    series = series or {}
     items = []
     for i in sorted(_pub(reg.indicators), key=lambda x: x.id):
         r = runs.get(i.id)
+        s = series.get(i.id)
+        c1w = change_since(s, pd.DateOffset(weeks=1))
+        c1m = change_since(s, pd.DateOffset(months=1))
         items.append(
             {
                 "id": i.id,
@@ -89,6 +126,13 @@ def indicators_payload(reg: Registry, runs: dict, run_time: str) -> dict[str, An
                 "stale": (r.status != "ok") if r else True,
                 "age_days": r.age_days if r else None,
                 "error": r.error if r else "not run",
+                "change_1w": c1w["change"],
+                "change_1w_from": c1w["from_date"],
+                "change_1m": c1m["change"],
+                "change_1m_from": c1m["from_date"],
+                "percentile_full": percentile_full(s),
+                "history_start": None if s is None or s.empty else s.index[0].date().isoformat(),
+                "decimals": i.decimals,
             }
         )
     return {"schema_version": SCHEMA_VERSION, "run_time": run_time, "indicators": items}
@@ -190,8 +234,8 @@ def write_api(store: Store, reg: Registry, result: dict[str, Any]) -> dict[str, 
     rt = result["run_time"]
     root = store.public_root / "api"
     payloads = {
-        "hypotheses.json": hypotheses_payload(reg, result["states"], rt),
-        "indicators/latest.json": indicators_payload(reg, result["runs"], rt),
+        "hypotheses.json": hypotheses_payload(reg, result["states"], rt, result["series"]),
+        "indicators/latest.json": indicators_payload(reg, result["runs"], rt, result["series"]),
         "changes/today.json": changes_payload(
             reg, result["runs"], result["series"], result["transitions"], rt
         ),

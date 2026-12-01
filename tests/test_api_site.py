@@ -197,3 +197,36 @@ def test_site_static_assets_are_tracked_by_git():
     ).stdout.split()
     on_disk = sorted(p.relative_to(ROOT).as_posix() for p in (ROOT / "site/static").iterdir())
     assert sorted(tracked) == on_disk
+
+
+def test_post_hoc_badge_and_api_field(built):
+    reg, store, _, dist, _ = built
+    hs = {h["id"]: h for h in api(store, "hypotheses.json")["hypotheses"]}
+    assert all(hs[k]["pre_registered"] is False for k in ("S4-T1", "S4-T2", "S4-T3"))
+    index = (dist / "index.html").read_text()
+    assert index.count('class="badge posthoc"') == 3
+    assert "post-hoc trigger" in index
+    assert hs["S4-T1"]["claim"].startswith("Breakevens are not driving the 10y higher")
+
+
+def test_pre_registered_card_has_no_posthoc_badge():
+    from octopus.site import hypothesis_card
+
+    h = {
+        "id": "X",
+        "claim": "c",
+        "status": "intact",
+        "since": None,
+        "streak": 0,
+        "persistence_sessions": 5,
+        "last_evaluated": None,
+        "last_value": None,
+        "message": "",
+        "review_by": "2027-03-31",
+        "study_url": "u",
+        "frozen_commit": "abc1234",
+        "charts": [],
+        "pre_registered": True,
+    }
+    assert "posthoc" not in hypothesis_card(h)
+    assert "posthoc" in hypothesis_card({**h, "pre_registered": False})

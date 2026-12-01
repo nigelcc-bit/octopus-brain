@@ -36,6 +36,8 @@ h2.sec { font-size: 16px; margin: 22px 0 8px; }
 .badge { font-size: 12px; font-weight: 700; border-radius: 999px; padding: 2px 10px; color: #0f1117; background: var(--muted); white-space: nowrap; }
 .badge.s-intact { background: var(--ok); } .badge.s-weakening { background: var(--warn); }
 .badge.s-killed { background: var(--bad); } .badge.s-error { background: var(--err); }
+.badges { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+.badge.posthoc { background: transparent; color: var(--warn); border: 1px solid var(--warn); }
 .stale { background: var(--err); color: #0f1117; font-size: 11px; font-weight: 700; border-radius: 4px; padding: 1px 6px; margin-left: 4px; }
 figure { margin: 16px 0; }
 figcaption { color: var(--muted); font-size: 13px; margin-top: 6px; }

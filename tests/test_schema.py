@@ -113,3 +113,17 @@ def test_observation_is_always_vault():
         Observation.model_validate(
             dict(id="x", source="s", as_of="2026-11-27", title="t", visibility="public")
         )
+
+
+def test_pre_registered_defaults_true_and_seeds_are_post_hoc():
+    from pathlib import Path
+
+    from octopus.config import load_config
+
+    assert Hypothesis.model_validate(HYP).pre_registered is True
+    reg = load_config(Path(__file__).resolve().parents[1] / "config")
+    for hid in ("S4-T1", "S4-T2", "S4-T3"):
+        h = reg.hypotheses[hid]
+        assert h.pre_registered is False
+        assert "not pre-registered" in h.notes
+        assert "policy-path and real-rate repricing" in h.notes

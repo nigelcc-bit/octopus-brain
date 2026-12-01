@@ -91,13 +91,20 @@ def hypothesis_card(h: dict[str, Any], depth: int = 0) -> str:
         if h.get("frozen_status")
         else ""
     )
+    posthoc = (
+        '<span class="badge posthoc" title="Monitoring trigger written after the study results; '
+        'not pre-registered">post-hoc trigger</span>'
+        if h.get("pre_registered") is False
+        else ""
+    )
     starts = (
         f'<div class="kv"><span>evaluated from</span><b>{e(h["evaluate_from"])}</b></div>'
         if h.get("evaluate_from") and h["status"] == "pending"
         else ""
     )
     return f"""<article class="card st-{e(h["status"])}" id="{e(h["id"])}">
-<div class="card-head"><h2>{e(h["id"])}</h2>{_badge(h["status"])}</div>
+<div class="card-head"><h2>{e(h["id"])}</h2><span class="badges">{posthoc}\
+{_badge(h["status"])}</span></div>
 <p class="claim">{e(h["claim"])}</p>
 <div class="kv"><span>last change</span><b>{e(h["since"] or "none yet")}</b></div>
 <div class="kv"><span>last look</span><b>{e(h["last_evaluated"] or "none yet")}</b></div>

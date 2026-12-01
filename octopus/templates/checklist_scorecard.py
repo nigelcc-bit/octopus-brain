@@ -46,7 +46,10 @@ def signal_series(ctx: RenderContext, spec: dict[str, Any]) -> pd.Series:
 def grid(ctx: RenderContext) -> pd.DataFrame:
     p = ctx.chart.params
     sigs = {spec["label"]: signal_series(ctx, spec) for spec in p["signals"]}
-    last = max(s.index[-1] for s in sigs.values())
+    nonempty = [s.index[-1] for s in sigs.values() if len(s)]
+    if not nonempty:
+        raise ValueError("no signal has any data")
+    last = max(nonempty)
     dates = pd.date_range(end=last, periods=int(p.get("rows", 12)), freq=p.get("row_freq", "W-FRI"))
     rows = {}
     for d in dates:

@@ -1,0 +1,14 @@
+id: spx-2018-analogue
+title: "S&P 500: 2026 vs 2018 analogue"
+template: analogue_overlay
+indicators: [spx]
+params:
+  current_start: 2025-12-31
+  analogue_start: 2017-12-31
+  analogue_end: 2019-11-29
+  analogue_peak_before: 2018-12-31
+  align: [calendar, peak]
+  highlight_since: 2026-11-20
+notes: "n = 1, analogue chosen after the fact. Illustration, not a forecast."
+hypotheses: []
+visibility: vault

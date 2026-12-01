@@ -131,6 +131,18 @@ def check_references(
                 and reg.hypotheses[hid].visibility != Visibility.public
             ):
                 problems.append(f"chart {c.id}: public but references vault hypothesis {hid}")
+        if c.template.value == "checklist_scorecard":
+            from octopus.signals import SIGNALS
+
+            for spec in c.params.get("signals", []):
+                if spec.get("fn") not in SIGNALS:
+                    problems.append(f"chart {c.id}: unknown signal fn {spec.get('fn')!r}")
+                src = str(spec.get("indicator", ""))
+                if src.startswith("hyp:"):
+                    if src[4:] not in c.hypotheses:
+                        problems.append(f"chart {c.id}: signal uses {src} not in hypotheses")
+                elif src not in c.indicators:
+                    problems.append(f"chart {c.id}: signal indicator {src!r} not in indicators")
     return problems
 
 

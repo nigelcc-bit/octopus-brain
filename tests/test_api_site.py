@@ -186,3 +186,14 @@ def test_observation_problems(tmp_path):
     assert [o.obs.id for o in obs] == ["other"]  # old one outside 30 days
     assert any("does not match folder" in p for p in problems)
     assert any("bad/meta.yaml" in p for p in problems)
+
+
+def test_site_static_assets_are_tracked_by_git():
+    """Regression: the Python .gitignore template ignored /site, so CI had no assets."""
+    import subprocess
+
+    tracked = subprocess.run(
+        ["git", "ls-files", "site/static"], cwd=ROOT, capture_output=True, text=True, check=True
+    ).stdout.split()
+    on_disk = sorted(p.relative_to(ROOT).as_posix() for p in (ROOT / "site/static").iterdir())
+    assert sorted(tracked) == on_disk

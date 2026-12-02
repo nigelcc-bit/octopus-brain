@@ -3,18 +3,18 @@
   "status": "intact",
   "streak": 0,
   "since": "2026-11-23",
-  "last_evaluated": "2026-11-27",
+  "last_evaluated": "2026-11-30",
   "last_value": 2.15,
   "frozen_status": null,
   "last_good_status": null,
   "message": ""
  },
  "S4-T2": {
-  "status": "pending",
+  "status": "intact",
   "streak": 0,
-  "since": null,
-  "last_evaluated": null,
-  "last_value": null,
+  "since": "2026-11-23",
+  "last_evaluated": "2026-11-27",
+  "last_value": -0.6167,
   "frozen_status": null,
   "last_good_status": null,
   "message": ""

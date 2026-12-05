@@ -1,26 +1,26 @@
 {
  "schema_version": 1,
- "run_time": "2026-12-04T11:14:01+00:00",
+ "run_time": "2026-12-05T03:47:37+00:00",
  "changes": [
-  {
-   "type": "new_extreme",
-   "id": "btc_fee_p50",
-   "kind": "new_high",
-   "window": "52w",
-   "date": "2026-12-03",
-   "value": 5.5,
-   "previous_extreme": 3.5,
-   "history_start": "2026-03-26"
-  },
   {
    "type": "new_extreme",
    "id": "btc_usd",
    "kind": "new_low",
    "window": "52w",
-   "date": "2026-12-03",
-   "value": 53642.0,
-   "previous_extreme": 58525.0,
-   "history_start": "2026-03-26"
+   "date": "2026-12-04",
+   "value": 45983.0,
+   "previous_extreme": 53642.0,
+   "history_start": "2026-03-27"
+  },
+  {
+   "type": "new_extreme",
+   "id": "t10yie",
+   "kind": "new_low",
+   "window": "52w",
+   "date": "2026-12-04",
+   "value": 2.11,
+   "previous_extreme": 2.12,
+   "history_start": "2025-12-02"
   }
  ]
 }

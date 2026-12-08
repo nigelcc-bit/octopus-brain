@@ -49,7 +49,11 @@ def test_explicit_minimal_permissions(p):
 
 def test_daily_schedule_concurrency_and_dispatch():
     d = load(WF / "daily.yml")
-    assert d["on"]["schedule"] == [{"cron": "30 22 * * 1-5"}]
+    assert d["on"]["schedule"] == [
+        {"cron": "30 22 * * 1-5"},
+        {"cron": "30 2 * * 2-6"},
+        {"cron": "30 6 * * 2-6"},
+    ]
     assert "workflow_dispatch" in d["on"]
     assert d["concurrency"] == {"group": "daily", "cancel-in-progress": False}
     assert d["jobs"]["deploy"]["permissions"] == {"pages": "write", "id-token": "write"}
@@ -89,3 +93,29 @@ def test_research_checkouts_read_only_and_non_fatal():
             assert s["continue-on-error"] is True
             assert s["with"]["persist-credentials"] is False
             assert s["with"]["sparse-checkout"] == "exports"
+
+
+PINNED = {
+    "actions/checkout": "v7",
+    "actions/setup-python": "v7",
+    "actions/upload-pages-artifact": "v5",
+    "actions/deploy-pages": "v5",
+}
+
+
+@pytest.mark.parametrize("p", FILES, ids=lambda p: p.name)
+def test_actions_on_current_majors(p):
+    """Majors checked against each action's releases page on 2026-12-08 (DECISIONS #52)."""
+    for u in re.findall(r"uses:\s*([^\s#]+)", p.read_text()):
+        name, ver = u.split("@")
+        assert PINNED.get(name) == ver, u
+
+
+def test_pages_artifact_keeps_dotfiles():
+    d = load(WF / "daily.yml")
+    step = next(
+        s
+        for s in d["jobs"]["run"]["steps"]
+        if s.get("uses", "").startswith("actions/upload-pages-artifact@")
+    )
+    assert step["with"]["include-hidden-files"] is True

@@ -18,8 +18,14 @@ MAX_LEN = 1900  # Discord content limit is 2000 characters
 
 
 def summary_text(meta: dict[str, Any], changes: dict[str, Any], site: str) -> str | None:
-    items = changes.get("changes", [])
-    if not items and not meta.get("failed_sources") and not meta.get("stale_sources"):
+    # Only changes first reported by this run: a backup run in the same session
+    # must not re-post what the primary run already posted.
+    items = [
+        c
+        for c in changes.get("changes", [])
+        if c.get("first_seen_run", meta.get("run_time")) == meta.get("run_time")
+    ]
+    if not items:
         return None
     lines = [f"**Octopus Brain** run {meta.get('run_time', '')}"]
     for c in items:

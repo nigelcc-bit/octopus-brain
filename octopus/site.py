@@ -180,7 +180,7 @@ def _read_series(public_root: Path, iid: str) -> pd.Series | None:
     p = public_root / "series" / f"{iid}.csv"
     if not p.exists():
         return None
-    df = pd.read_csv(p, parse_dates=["date"])
+    df = pd.read_csv(p, parse_dates=["date"], float_precision="round_trip")
     return pd.Series(df["value"].astype(float).to_numpy(), index=pd.DatetimeIndex(df["date"]))
 
 

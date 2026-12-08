@@ -8,16 +8,15 @@ import sys
 from pathlib import Path
 
 from octopus.config import ConfigError, load_config
+from octopus.session import session_date
 
 
 def _export_roots(specs: list[str] | None) -> dict[str, Path]:
     roots = {}
     for spec in specs or []:
         name, _, path = spec.partition("=")
-        if Path(path).is_dir():
-            roots[name] = Path(path)
-        else:
-            logging.getLogger(__name__).warning("export checkout %s missing; skipped", name)
+        # Missing checkouts are passed through: load_config records a warning.
+        roots[name] = Path(path)
     return roots
 
 
@@ -46,7 +45,7 @@ def cmd_fetch(args: argparse.Namespace) -> int:
 
     reg = load_config(args.config)
     store = Store(args.public_root, args.vault_root)
-    today = dt.date.fromisoformat(args.today) if args.today else dt.datetime.now(dt.UTC).date()
+    today = dt.date.fromisoformat(args.today) if args.today else session_date()
     only = set(args.only.split(",")) if args.only else None
     _, runs = run_fetch(reg, store, today, only=only)
     run_time = dt.datetime.now(dt.UTC).isoformat(timespec="seconds")
@@ -69,7 +68,7 @@ def cmd_run(args: argparse.Namespace) -> int:
 
     reg = load_config(args.config)
     store = Store(args.public_root, args.vault_root)
-    today = dt.date.fromisoformat(args.today) if args.today else dt.datetime.now(dt.UTC).date()
+    today = dt.date.fromisoformat(args.today) if args.today else session_date()
     if args.export:
         reg = load_config(args.config, _export_roots(args.export))
     summary = run_all(
@@ -112,7 +111,9 @@ def cmd_notify(args: argparse.Namespace) -> int:
 def add_roots(p: argparse.ArgumentParser) -> None:
     p.add_argument("--public-root", default="out/public", type=Path)
     p.add_argument("--vault-root", default="out/vault", type=Path)
-    p.add_argument("--today", help="override run date (YYYY-MM-DD)")
+    p.add_argument(
+        "--today", help="override the session date (YYYY-MM-DD; default: UTC now minus 8h)"
+    )
 
 
 def build_parser() -> argparse.ArgumentParser:

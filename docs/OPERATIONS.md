@@ -18,7 +18,7 @@
 
 ## The daily job (`.github/workflows/daily.yml`)
 
-The job runs on weekdays at 22:30 UTC and can also be started with `workflow_dispatch`. Runs never overlap (`concurrency: daily`).
+The job runs at 22:30 UTC Mon-Fri, with backups at 02:30 and 06:30 UTC Tue-Sat, because GitHub's scheduler has started runs 5 to 23 hours late. It can also be started with `workflow_dispatch`. Runs never overlap (`concurrency: daily`). All three scheduled runs belong to the same US session (UTC minus 8 h) and are idempotent: a backup that finds no new data changes nothing except `run_time`, and posts nothing to Discord.
 
 1. Check out `main` (code), the `data` branch into `out/public`, `octopus-vault` into `vault/`, and the research repos' `exports/` folders (read-only; failures are non-fatal).
 2. `octopus run`: fetch, validate, derive, evaluate at each hypothesis's cadence, render, write the API, write the vault report.
@@ -114,6 +114,24 @@ Observations from the last 30 days appear in `octopus-vault/reports/latest.md` a
    - **The NY Fed ACM file moved:** find the new link in the Downloads menu at https://www.newyorkfed.org/research/data_indicators/term-premia-tabs.
    - **ICE BofA or S&P history shrank on FRED:** expected. The vault keeps everything already fetched.
    - **Stale but not failed:** the provider has not published. If the lag is structural, raise `max_age_days`.
+
+## Research exports not loading
+
+`api/meta.json` shows what was loaded from each research repo:
+
+```json
+"exports": {"useless-data": {"checked_out": true, "indicators": 0, "hypotheses": 3}}
+```
+
+`checked_out: false` (plus a config warning) means the read-only checkout failed. The usual cause is a missing or expired `RESEARCH_READ_TOKEN`; the run log shows `Input required and not supplied: token`. The checkout steps use `continue-on-error`, so the job stays green. Check `meta.json`, not the job colour.
+
+To retire a seed in `config/hypotheses/` once its research repo exports it:
+
+1. Confirm a run shows `checked_out: true` and the expected hypothesis count for that repo, plus one "export wins" config warning per seeded id.
+2. Delete the seed files.
+3. The next run should show `config_warnings: 0` with the same hypothesis ids.
+
+Don't delete a seed while its export isn't loading: charts that reference the hypothesis make config validation fail.
 
 ## Licensing guard
 

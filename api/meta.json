@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "run_time": "2026-12-08T04:09:58+00:00",
+ "run_time": "2026-12-08T05:19:35+00:00",
  "site": "https://nigelcc-bit.github.io/octopus-brain/",
  "failed_sources": [],
  "stale_sources": [],
@@ -10,22 +10,26 @@
   "hypotheses": 3,
   "charts": 5
  },
- "config_warnings": 3,
+ "config_warnings": 0,
  "exports": {
   "useless-data": {
    "checked_out": true,
    "indicators": 0,
-   "hypotheses": 3
+   "hypotheses": 3,
+   "errors": 0
   },
   "fed-watchers": {
    "checked_out": true,
    "indicators": 0,
-   "hypotheses": 0
+   "hypotheses": 0,
+   "errors": 0
   },
   "cipher-lab": {
    "checked_out": true,
    "indicators": 0,
-   "hypotheses": 0
+   "hypotheses": 0,
+   "errors": 0
   }
- }
+ },
+ "config_errors": []
 }

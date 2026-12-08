@@ -1,5 +1,5 @@
 {
- "run_time": "2026-12-05T03:47:37+00:00",
+ "run_time": "2026-12-08T04:09:58+00:00",
  "failed": [],
  "stale": [],
  "indicators": [
@@ -11,11 +11,10 @@
    "status": "ok",
    "error": null,
    "first_date": "1961-06-14",
-   "last_date": "2026-12-03",
-   "last_value": 0.6506545357357076,
-   "n": 16332,
-   "new_obs": 1,
-   "age_days": 2,
+   "last_date": "2026-12-04",
+   "last_value": 0.6294803494092518,
+   "n": 16333,
+   "age_days": 3,
    "ok_frequency": true,
    "median_gap_days": 1.0,
    "jumps": []
@@ -28,10 +27,9 @@
    "status": "ok",
    "error": null,
    "first_date": "2023-12-01",
-   "last_date": "2026-12-04",
-   "last_value": 4.0,
-   "n": 1100,
-   "new_obs": 1,
+   "last_date": "2026-12-06",
+   "last_value": 2.0,
+   "n": 1102,
    "age_days": 1,
    "ok_frequency": true,
    "median_gap_days": 1.0,
@@ -45,10 +43,9 @@
    "status": "ok",
    "error": null,
    "first_date": "2010-07-19",
-   "last_date": "2026-12-04",
-   "last_value": 45983.0,
-   "n": 2351,
-   "new_obs": 1,
+   "last_date": "2026-12-06",
+   "last_value": 45777.0,
+   "n": 2353,
    "age_days": 1,
    "ok_frequency": true,
    "median_gap_days": 1.0,
@@ -62,11 +59,10 @@
    "status": "ok",
    "error": null,
    "first_date": "1962-01-02",
-   "last_date": "2026-12-03",
-   "last_value": 5.08,
-   "n": 16215,
-   "new_obs": 1,
-   "age_days": 2,
+   "last_date": "2026-12-04",
+   "last_value": 5.01,
+   "n": 16216,
+   "age_days": 3,
    "ok_frequency": true,
    "median_gap_days": 1.0,
    "jumps": []
@@ -79,11 +75,10 @@
    "status": "ok",
    "error": null,
    "first_date": "1976-06-01",
-   "last_date": "2026-12-03",
-   "last_value": 4.86,
-   "n": 12623,
-   "new_obs": 1,
-   "age_days": 2,
+   "last_date": "2026-12-04",
+   "last_value": 4.79,
+   "n": 12624,
+   "age_days": 3,
    "ok_frequency": true,
    "median_gap_days": 1.0,
    "jumps": []
@@ -99,8 +94,7 @@
    "last_date": "2026-11-27",
    "last_value": 0.8733,
    "n": 9212,
-   "new_obs": 0,
-   "age_days": 8,
+   "age_days": 10,
    "ok_frequency": true,
    "median_gap_days": 1.0,
    "jumps": []
@@ -116,8 +110,7 @@
    "last_date": "2026-11-27",
    "last_value": -0.407,
    "n": 2917,
-   "new_obs": 0,
-   "age_days": 8,
+   "age_days": 10,
    "ok_frequency": true,
    "median_gap_days": 7.0,
    "jumps": []
@@ -130,11 +123,10 @@
    "status": "ok",
    "error": null,
    "first_date": "2003-01-02",
-   "last_date": "2026-12-04",
-   "last_value": 2.11,
-   "n": 5985,
-   "new_obs": 1,
-   "age_days": 1,
+   "last_date": "2026-12-07",
+   "last_value": 2.12,
+   "n": 5986,
+   "age_days": 0,
    "ok_frequency": true,
    "median_gap_days": 1.0,
    "jumps": []
@@ -147,51 +139,13 @@
    "status": "ok",
    "error": null,
    "first_date": "1976-06-01",
-   "last_date": "2026-12-03",
+   "last_date": "2026-12-04",
    "last_value": 0.21999999999999975,
-   "n": 12623,
-   "new_obs": 1,
-   "age_days": 2,
+   "n": 12624,
+   "age_days": 3,
    "ok_frequency": true,
    "median_gap_days": 1.0,
-   "jumps": [
-    {
-     "date": "1978-11-01",
-     "value": -0.7799999999999994,
-     "change": -0.25,
-     "sigmas": 7.08
-    },
-    {
-     "date": "1979-10-09",
-     "value": -1.1899999999999995,
-     "change": -0.3999999999999986,
-     "sigmas": 8.74
-    },
-    {
-     "date": "1998-10-08",
-     "value": 0.45999999999999996,
-     "change": 0.2400000000000002,
-     "sigmas": 8.11
-    },
-    {
-     "date": "2001-09-13",
-     "value": 1.6499999999999995,
-     "change": 0.3399999999999994,
-     "sigmas": 10.81
-    },
-    {
-     "date": "2016-11-09",
-     "value": 1.17,
-     "change": 0.16000000000000014,
-     "sigmas": 7.03
-    },
-    {
-     "date": "2023-03-13",
-     "value": -0.4800000000000004,
-     "change": 0.41999999999999904,
-     "sigmas": 8.13
-    }
-   ]
+   "jumps": []
   }
  ]
 }

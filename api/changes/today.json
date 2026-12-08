@@ -1,26 +1,18 @@
 {
- "schema_version": 1,
- "run_time": "2026-12-05T03:47:37+00:00",
+ "schema_version": 2,
+ "session": "2026-12-07",
+ "run_time": "2026-12-08T04:09:58+00:00",
  "changes": [
   {
    "type": "new_extreme",
    "id": "btc_usd",
    "kind": "new_low",
    "window": "52w",
-   "date": "2026-12-04",
-   "value": 45983.0,
-   "previous_extreme": 53642.0,
-   "history_start": "2026-03-27"
-  },
-  {
-   "type": "new_extreme",
-   "id": "t10yie",
-   "kind": "new_low",
-   "window": "52w",
-   "date": "2026-12-04",
-   "value": 2.11,
-   "previous_extreme": 2.12,
-   "history_start": "2025-12-02"
+   "date": "2026-12-05",
+   "value": 42854.0,
+   "previous_extreme": 45975.0,
+   "history_start": "2026-03-28",
+   "first_seen_run": "2026-12-08T04:09:58+00:00"
   }
  ]
 }

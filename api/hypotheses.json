@@ -1,16 +1,16 @@
 {
  "schema_version": 1,
- "run_time": "2026-12-05T03:47:37+00:00",
+ "run_time": "2026-12-08T04:09:58+00:00",
  "hypotheses": [
   {
    "id": "S4-T1",
-   "claim": "Breakevens are not driving the 10y higher: T10YIE stays below 2.49% while DGS10 rises",
+   "claim": "Breakevens take over. T10YIE closes at or above 2.49%, 25bp above its 13 Nov level of 2.24%, while DGS10 is rising.",
    "status": "intact",
    "since": "2026-11-23",
    "streak": 0,
    "persistence_sessions": 5,
-   "last_evaluated": "2026-12-03",
-   "last_value": 2.13,
+   "last_evaluated": "2026-12-04",
+   "last_value": 2.11,
    "frozen_status": null,
    "last_good_status": null,
    "message": "",
@@ -25,8 +25,8 @@
     "t10yie",
     "dgs10"
    ],
-   "frozen_commit": "596af1d",
-   "frozen_date": "2026-11-20",
+   "frozen_commit": "42bb9e6",
+   "frozen_date": "2026-11-19",
    "evaluate_from": null,
    "pre_registered": false,
    "review_by": "2027-03-31",
@@ -37,7 +37,7 @@
     "s4-t1-breakeven"
    ],
    "distance": {
-    "as_of": "2026-12-04",
+    "as_of": "2026-12-07",
     "trigger_requires": "all",
     "inverted": false,
     "terms": [
@@ -45,12 +45,12 @@
       "label": "T10YIE",
       "indicator": "t10yie",
       "units": "percent",
-      "value": 2.11,
-      "as_of": "2026-12-04",
+      "value": 2.12,
+      "as_of": "2026-12-07",
       "threshold": 2.49,
       "trigger_if": ">=",
-      "gap": -0.38000000000000034,
-      "gap_bp": -38.000000000000036,
+      "gap": -0.3700000000000001,
+      "gap_bp": -37.000000000000014,
       "triggered": false,
       "gauge_span": 1.0,
       "note": ""
@@ -59,12 +59,12 @@
       "label": "DGS10 vs 5 sessions earlier",
       "indicator": "dgs10",
       "units": "percent",
-      "value": 5.08,
-      "as_of": "2026-12-03",
-      "threshold": 4.85,
+      "value": 5.01,
+      "as_of": "2026-12-04",
+      "threshold": 4.94,
       "trigger_if": ">",
-      "gap": 0.23000000000000043,
-      "gap_bp": 23.000000000000043,
+      "gap": 0.0699999999999994,
+      "gap_bp": 6.99999999999994,
       "triggered": true,
       "gauge_span": 0.25,
       "note": "rising = above its level 5 sessions earlier"
@@ -74,7 +74,7 @@
   },
   {
    "id": "S4-T2",
-   "claim": "No term-premium blowout: ACM TP10 stays below 1.22% or KW TP10 stays below 1.49%",
+   "claim": "The term premium starts to move. ACM TP10 rises 50bp or more from its 13 Nov level of 0.72%, to 1.22% or higher, with Kim-Wright TP10 confirming (+50bp from 0.99%, to 1.49% or higher), by 31 Mar 2027.",
    "status": "intact",
    "since": "2026-11-23",
    "streak": 0,
@@ -97,8 +97,8 @@
     "acm_tp10",
     "kw_tp10"
    ],
-   "frozen_commit": "596af1d",
-   "frozen_date": "2026-11-20",
+   "frozen_commit": "c117d73",
+   "frozen_date": "2026-11-19",
    "evaluate_from": null,
    "pre_registered": false,
    "review_by": "2027-03-31",
@@ -109,7 +109,7 @@
     "s4-t2-term-premium"
    ],
    "distance": {
-    "as_of": "2026-12-03",
+    "as_of": "2026-12-04",
     "trigger_requires": "all",
     "inverted": false,
     "terms": [
@@ -117,12 +117,12 @@
       "label": "ACM TP10",
       "indicator": "acm_tp10",
       "units": "percent",
-      "value": 0.6506545357357076,
-      "as_of": "2026-12-03",
+      "value": 0.6294803494092518,
+      "as_of": "2026-12-04",
       "threshold": 1.22,
       "trigger_if": ">=",
-      "gap": -0.5693454642642923,
-      "gap_bp": -56.934546426429236,
+      "gap": -0.5905196505907482,
+      "gap_bp": -59.05196505907482,
       "triggered": false,
       "gauge_span": 1.0,
       "note": ""
@@ -146,7 +146,7 @@
   },
   {
    "id": "S4-T3",
-   "claim": "The long end stays coupled to the 2y: 2027 YTD R^2 of dDGS10 on dDGS2 stays at or above 0.43",
+   "claim": "The long end decouples. The R\u00b2 of daily DGS10 changes on DGS2 changes, measured from 1 Jan 2027, falls below 0.43, the 1990-2025 10th percentile.",
    "status": "pending",
    "since": null,
    "streak": 0,
@@ -168,8 +168,8 @@
     "dgs10",
     "dgs2"
    ],
-   "frozen_commit": "596af1d",
-   "frozen_date": "2026-11-20",
+   "frozen_commit": "42bb9e6",
+   "frozen_date": "2026-11-19",
    "evaluate_from": "2027-01-01",
    "pre_registered": false,
    "review_by": "2027-03-31",

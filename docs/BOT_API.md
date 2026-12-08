@@ -25,12 +25,17 @@ Dates are `YYYY-MM-DD`. `run_time` is an ISO 8601 UTC timestamp.
   "stale_sources": [],
   "failed_charts": [],
   "counts": {"indicators": 9, "hypotheses": 3, "charts": 5},
-  "config_warnings": 0
+  "config_warnings": 0,
+  "exports": {"useless-data": {"checked_out": true, "indicators": 0, "hypotheses": 3}}
 }
 ```
 
 - `failed_sources`: the fetch failed this run. The last good data is kept and the indicator is marked stale.
 - `stale_sources`: the fetch worked, but the last observation is older than the indicator's `max_age_days`.
+- `config_warnings`: the number of config warnings, such as an export overriding a seed, or a research-repo checkout that failed.
+- `exports`: what was loaded from each research repo's `exports/` folder. `checked_out: false` means the read-only checkout failed.
+
+**Schedule.** Runs start at 22:30 UTC Mon-Fri, with backups at 02:30 and 06:30 UTC Tue-Sat, because GitHub's scheduler can start runs hours late. All three belong to the same US **session** (UTC minus 8 h). A backup run that finds no new data changes nothing except `run_time`.
 
 ## `api/hypotheses.json`
 
@@ -144,11 +149,12 @@ Dates are `YYYY-MM-DD`. `run_time` is an ISO 8601 UTC timestamp.
 
 ## `api/changes/today.json`
 
-This file lists what changed in this run, compared with the previous run. It is empty on a quiet day.
+Schema **v2**. This file lists every change reported during the current **session** (UTC minus 8 h; see the schedule note above), by any run of that session. It starts empty for each new session. Later runs of the same session add only changes not already listed. Each item carries `first_seen_run`, the run that first reported it, and the top-level `run_time` is the last run that added an item. A rerun that finds nothing new leaves the file byte-identical. To post each change once, act on items whose `first_seen_run` you have not seen before.
 
 ```json
 {
-  "schema_version": 1,
+  "schema_version": 2,
+  "session": "2026-12-03",
   "run_time": "...",
   "changes": [
     {"type": "status_transition", "id": "S4-T1", "from": "intact", "to": "weakening",
@@ -161,6 +167,8 @@ This file lists what changed in this run, compared with the previous run. It is 
   ]
 }
 ```
+
+Each item above also carries `"first_seen_run": "<run_time of the run that first reported it>"`.
 
 | type | when |
 |---|---|
@@ -177,7 +185,10 @@ import requests
 
 BASE = "https://nigelcc-bit.github.io/octopus-brain/api/"
 changes = requests.get(BASE + "changes/today.json", timeout=10).json()["changes"]
+seen_runs = set()  # persist this between polls
 for c in changes:
+    if c["first_seen_run"] in seen_runs:
+        continue
     if c["type"] == "status_transition":
         print(f"{c['id']}: {c['from']} -> {c['to']} ({c['on']})")
 ```

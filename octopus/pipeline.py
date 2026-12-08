@@ -29,6 +29,10 @@ from octopus.validate import check_series
 log = logging.getLogger(__name__)
 
 OVERLAP_DAYS = 14
+# Jumps reported in run metadata: those dated within this many calendar days of
+# the series' last observation. Depends only on the data, not on the fetch window,
+# so a rerun with no new data reports the same jumps.
+JUMP_REPORT_DAYS = 30
 
 FetchFn = Callable[..., pd.Series]
 
@@ -50,13 +54,21 @@ class IndicatorRun:
     ok_frequency: bool = True
     median_gap_days: float | None = None
     jumps: list[dict[str, Any]] = field(default_factory=list)
+    new_since: str | None = None  # first date of observations added in this run
 
     @property
     def usable(self) -> bool:
         return self.status == "ok"
 
+    # Per-run counters, kept in memory but not serialized: written metadata must be
+    # identical when a rerun brings no new data.
+    RUN_ONLY = ("new_obs", "new_since")
+
     def to_dict(self) -> dict[str, Any]:
-        return asdict(self)
+        d = asdict(self)
+        for k in self.RUN_ONLY:
+            d.pop(k, None)
+        return d
 
 
 def _order(reg: Registry) -> list[Indicator]:
@@ -102,7 +114,6 @@ def run_fetch(
             continue
         run = IndicatorRun(ind.id, ind.visibility.value, ind.source.value, ind.tier)
         prev = store.read_series(ind)
-        new_since = None
         try:
             if ind.source == Source.derived:
                 missing = [d for d in ind.derived_from if d not in series]
@@ -127,7 +138,8 @@ def run_fetch(
                 merged = _merge(prev, new)
                 last_prev = prev.index[-1] if prev is not None and len(prev) else None
                 run.new_obs = int((merged.index > last_prev).sum()) if last_prev else len(merged)
-                new_since = new.index[0]
+                if run.new_obs:
+                    run.new_since = merged.index[-run.new_obs].date().isoformat()
         except (FetchError, KeyError, ValueError) as e:
             run.status = "failed"
             run.error = str(e)
@@ -139,8 +151,9 @@ def run_fetch(
             log.exception("indicator %s crashed", ind.id)
             merged = prev if prev is not None else pd.Series(dtype=float)
 
+        jump_since = merged.index[-1] - pd.Timedelta(days=JUMP_REPORT_DAYS) if len(merged) else None
         chk = check_series(
-            merged, ind.frequency, ind.stale_after_days, today, ind.jump_sigmas, new_since
+            merged, ind.frequency, ind.stale_after_days, today, ind.jump_sigmas, jump_since
         )
         run.n = chk.n
         run.ok_frequency = chk.ok_frequency

@@ -39,6 +39,8 @@ class Registry:
     charts: dict[str, Chart] = field(default_factory=dict)
     origins: dict[tuple[str, str], str] = field(default_factory=dict)
     warnings: list[str] = field(default_factory=list)
+    # Per research repo: {"checked_out": bool, "indicators": n, "hypotheses": n}
+    exports: dict[str, dict[str, int | bool]] = field(default_factory=dict)
 
     def table(self, kind: str) -> dict:
         return getattr(self, kind)
@@ -163,9 +165,28 @@ def load_config(
     for kind in KIND_MODELS:
         _load_kind(reg, kind, config_dir / kind, "config", override=False, problems=problems)
     for repo, root in (export_roots or {}).items():
+        if not Path(root).is_dir():
+            # The workflow's read-only checkout failed (e.g. RESEARCH_READ_TOKEN unset).
+            # Not fatal, but never silent: it counts as a config warning in meta.json.
+            msg = f"export checkout for {repo} is missing (checkout failed?); exports not loaded"
+            log.warning(msg)
+            reg.warnings.append(msg)
+            reg.exports[repo] = {"checked_out": False, "indicators": 0, "hypotheses": 0}
+            continue
         for kind in EXPORT_KINDS:
             d = Path(root) / "exports" / kind
             _load_kind(reg, kind, d, f"export:{repo}", override=True, problems=problems)
+        reg.exports[repo] = {
+            "checked_out": True,
+            **{
+                kind: sum(
+                    1
+                    for (k, _), o in reg.origins.items()
+                    if k == kind and o.startswith(f"export:{repo}:")
+                )
+                for kind in EXPORT_KINDS
+            },
+        }
     if known_tests is None or known_derive is None:
         # Late import to avoid a cycle; these registries import schema only.
         from octopus import derive, tests_registry

@@ -4,8 +4,14 @@ name: daily
 # -> publish (data branch, octopus-vault, GitHub Pages)
 
 on:
+  # GitHub's scheduler has started runs 5-23h late, so two backups follow the
+  # primary. All three map to the same US session (octopus/session.py: UTC - 8h)
+  # and reruns are idempotent (tests/test_idempotence.py): a backup that finds no
+  # new data changes nothing except run_time, and posts nothing to Discord.
   schedule:
-    - cron: "30 22 * * 1-5" # weekdays 22:30 UTC
+    - cron: "30 22 * * 1-5" # primary: Mon-Fri 22:30 UTC
+    - cron: "30 2 * * 2-6" # backup: Tue-Sat 02:30 UTC (same US session)
+    - cron: "30 6 * * 2-6" # backup: Tue-Sat 06:30 UTC (same US session)
   workflow_dispatch:
 
 # Never overlap: a second trigger waits for the running one.
@@ -23,7 +29,7 @@ jobs:
       contents: write # push the public `data` branch of this repo only
     steps:
       - name: Checkout code (main)
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           fetch-depth: 1
 
@@ -45,7 +51,7 @@ jobs:
           printf 'charts/\n' > out/public/.gitignore
 
       - name: Checkout octopus-vault (private) into vault/
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: nigelcc-bit/octopus-vault
           token: ${{ secrets.VAULT_TOKEN }}
@@ -55,7 +61,7 @@ jobs:
       # Read-only checkouts of the research repos' exports/ folders.
       # v1: the repos have no exports/ yet, and a missing token or folder is not fatal.
       - name: Checkout useless-data exports
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         continue-on-error: true
         with:
           repository: nigelcc-bit/useless-data
@@ -65,7 +71,7 @@ jobs:
           persist-credentials: false
           fetch-depth: 1
       - name: Checkout fed-watchers exports
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         continue-on-error: true
         with:
           repository: nigelcc-bit/fed-watchers
@@ -75,7 +81,7 @@ jobs:
           persist-credentials: false
           fetch-depth: 1
       - name: Checkout cipher-lab exports
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         continue-on-error: true
         with:
           repository: nigelcc-bit/cipher-lab
@@ -85,7 +91,7 @@ jobs:
           persist-credentials: false
           fetch-depth: 1
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
           cache: pip
@@ -139,9 +145,11 @@ jobs:
           fi
 
       - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           path: site/dist
+          # v4+ drops dotfiles by default; keep .nojekyll as v3 did.
+          include-hidden-files: true
 
       - name: Discord summary (skipped if DISCORD_WEBHOOK_URL is not set)
         if: always()
@@ -163,4 +171,4 @@ jobs:
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5

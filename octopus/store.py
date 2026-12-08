@@ -44,11 +44,13 @@ class Store:
         p = self.root(ind.visibility) / "series" / f"{ind.id}.csv"
         if not p.exists():
             return None
-        df = pd.read_csv(p, parse_dates=["date"])
+        df = pd.read_csv(p, parse_dates=["date"], float_precision="round_trip")
         return pd.Series(df["value"].astype(float).to_numpy(), index=pd.DatetimeIndex(df["date"]))
 
     def write_series(self, ind, s: pd.Series) -> Path:
         p = self.series_path(ind)
         df = pd.DataFrame({"date": s.index.strftime("%Y-%m-%d"), "value": s.to_numpy()})
-        df.to_csv(p, index=False, float_format="%.10g")
+        # No float_format: pandas writes the shortest repr that round-trips exactly,
+        # so a value read back equals the value computed from (idempotent reruns).
+        df.to_csv(p, index=False)
         return p

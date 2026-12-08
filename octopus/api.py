@@ -11,6 +11,7 @@ Documented in docs/BOT_API.md. Bump SCHEMA_VERSION on breaking changes.
 
 from __future__ import annotations
 
+import json
 from typing import Any
 
 import pandas as pd
@@ -19,6 +20,7 @@ from octopus.config import Registry
 from octopus.distance import compute_distance
 from octopus.publish import write_json
 from octopus.schema import Visibility
+from octopus.session import session_date
 from octopus.store import Store
 
 SCHEMA_VERSION = 1
@@ -200,12 +202,52 @@ def changes_payload(
         if iid in series and r.new_obs > 0 and r.status != "failed":
             for e in new_extremes(series[iid], r.new_obs):
                 items.append({"type": "new_extreme", "id": iid, **e})
-        if iid in series and r.new_obs > 0:
-            first_new = series[iid].index[-min(r.new_obs, len(series[iid]))].date().isoformat()
+        if r.new_since:
             for j in r.jumps:
-                if j["date"] >= first_new:
+                if j["date"] >= r.new_since:
                     items.append({"type": "jump_flagged", "id": iid, **j})
     return {"schema_version": SCHEMA_VERSION, "run_time": run_time, "changes": items}
+
+
+CHANGES_SCHEMA_VERSION = 2
+
+
+def _change_key(item: dict[str, Any]) -> str:
+    return json.dumps(
+        {k: v for k, v in item.items() if k != "first_seen_run"}, sort_keys=True, default=str
+    )
+
+
+def merge_changes(
+    previous: dict[str, Any] | None, new_items: list[dict[str, Any]], run_time: str
+) -> dict[str, Any]:
+    """Session-scoped change log for api/changes/today.json.
+
+    All runs of one session (see octopus.session) share one list. A change seen
+    again by a later run of the same session is not added twice, and each item
+    keeps the ``first_seen_run`` of the run that first reported it. ``run_time``
+    is the last run that added an item. So a rerun with nothing new leaves the
+    file byte-identical. A new session starts an empty list.
+    """
+    sess = session_date(run_time).isoformat()
+    if previous and previous.get("session") == sess:
+        items = [dict(i) for i in previous.get("changes", [])]
+        last = previous.get("run_time", run_time)
+    else:
+        items, last = [], run_time
+    seen = {_change_key(i) for i in items}
+    for it in new_items:
+        k = _change_key(it)
+        if k not in seen:
+            items.append({**it, "first_seen_run": run_time})
+            seen.add(k)
+            last = run_time
+    return {
+        "schema_version": CHANGES_SCHEMA_VERSION,
+        "session": sess,
+        "run_time": last,
+        "changes": items,
+    }
 
 
 def meta_payload(
@@ -227,7 +269,15 @@ def meta_payload(
             "charts": len(pub_c),
         },
         "config_warnings": len(warnings),
+        "exports": reg.exports,
     }
+
+
+def _read_json(p) -> dict[str, Any] | None:
+    try:
+        return json.loads(p.read_text())
+    except (FileNotFoundError, json.JSONDecodeError):
+        return None
 
 
 def write_api(store: Store, reg: Registry, result: dict[str, Any]) -> dict[str, Any]:
@@ -236,8 +286,12 @@ def write_api(store: Store, reg: Registry, result: dict[str, Any]) -> dict[str, 
     payloads = {
         "hypotheses.json": hypotheses_payload(reg, result["states"], rt, result["series"]),
         "indicators/latest.json": indicators_payload(reg, result["runs"], rt, result["series"]),
-        "changes/today.json": changes_payload(
-            reg, result["runs"], result["series"], result["transitions"], rt
+        "changes/today.json": merge_changes(
+            _read_json(root / "changes" / "today.json"),
+            changes_payload(reg, result["runs"], result["series"], result["transitions"], rt)[
+                "changes"
+            ],
+            rt,
         ),
         "meta.json": meta_payload(reg, result["runs"], result["charts"], rt, reg.warnings),
     }

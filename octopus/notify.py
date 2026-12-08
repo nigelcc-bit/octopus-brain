@@ -41,6 +41,8 @@ def summary_text(meta: dict[str, Any], changes: dict[str, Any], site: str) -> st
             lines.append(f"- source stale: {c['id']}")
         elif t == "jump_flagged":
             lines.append(f"- jump flagged: {c['id']} {c['date']} ({c['sigmas']} sd)")
+        elif t == "config_error":
+            lines.append(f"- config error (skipped): {c['repo']} {c['path']}: {c['error']}")
     lines.append(site)
     text = "\n".join(lines)
     if len(text) > MAX_LEN:

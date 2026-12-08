@@ -4,26 +4,39 @@ from __future__ import annotations
 
 import argparse
 import logging
+import os
 import sys
 from pathlib import Path
 
 from octopus.config import ConfigError, load_config
 from octopus.session import session_date
 
+EXPORTS_ENV = "OCTOPUS_EXPORTS"
+
 
 def _export_roots(specs: list[str] | None) -> dict[str, Path]:
+    """repo=path pairs from --export, else from $OCTOPUS_EXPORTS (comma-separated).
+
+    Hypotheses come from the research repos' exports, so every command that loads
+    config needs them. Missing checkouts are passed through: load_config records a
+    config warning.
+    """
+    if not specs:
+        specs = [x for x in os.environ.get(EXPORTS_ENV, "").split(",") if x.strip()]
     roots = {}
-    for spec in specs or []:
-        name, _, path = spec.partition("=")
-        # Missing checkouts are passed through: load_config records a warning.
+    for spec in specs:
+        name, _, path = spec.strip().partition("=")
         roots[name] = Path(path)
     return roots
 
 
+def _load(args: argparse.Namespace):
+    return load_config(args.config, _export_roots(getattr(args, "export", None)))
+
+
 def cmd_validate(args: argparse.Namespace) -> int:
-    roots = _export_roots(args.export)
     try:
-        reg = load_config(args.config, roots)
+        reg = _load(args)
     except ConfigError as e:
         print(f"config invalid ({len(e.problems)} problems):", file=sys.stderr)
         for p in e.problems:
@@ -31,8 +44,11 @@ def cmd_validate(args: argparse.Namespace) -> int:
         return 1
     print(
         f"config ok: {len(reg.indicators)} indicators, {len(reg.hypotheses)} hypotheses, "
-        f"{len(reg.charts)} charts, {len(reg.warnings)} warnings"
+        f"{len(reg.charts)} charts, {len(reg.warnings)} warnings, "
+        f"{len(reg.config_errors)} export errors"
     )
+    for e in reg.config_errors:
+        print(f"  export error (skipped): {e['repo']} {e['path']}: {e['error']}", file=sys.stderr)
     return 0
 
 
@@ -43,7 +59,7 @@ def cmd_fetch(args: argparse.Namespace) -> int:
     from octopus.publish import assert_public_tree_clean, write_fetch_meta
     from octopus.store import Store
 
-    reg = load_config(args.config)
+    reg = _load(args)
     store = Store(args.public_root, args.vault_root)
     today = dt.date.fromisoformat(args.today) if args.today else session_date()
     only = set(args.only.split(",")) if args.only else None
@@ -66,11 +82,9 @@ def cmd_run(args: argparse.Namespace) -> int:
     from octopus.runner import run_all
     from octopus.store import Store
 
-    reg = load_config(args.config)
+    reg = _load(args)
     store = Store(args.public_root, args.vault_root)
     today = dt.date.fromisoformat(args.today) if args.today else session_date()
-    if args.export:
-        reg = load_config(args.config, _export_roots(args.export))
     summary = run_all(
         reg, store, today, reports_dir=args.vault_reports, observations_dir=args.observations
     )
@@ -82,7 +96,7 @@ def cmd_run(args: argparse.Namespace) -> int:
 def cmd_site(args: argparse.Namespace) -> int:
     from octopus.site import build_site
 
-    reg = load_config(args.config)
+    reg = _load(args)
     counts = build_site(args.public_root, args.dist, reg)
     print(f"site built in {args.dist}: {counts}")
     return 0
@@ -91,7 +105,7 @@ def cmd_site(args: argparse.Namespace) -> int:
 def cmd_check_public(args: argparse.Namespace) -> int:
     from octopus.publish import find_public_leaks
 
-    reg = load_config(args.config)
+    reg = _load(args)
     problems = []
     for root in args.paths:
         problems += find_public_leaks(root, reg)
@@ -108,6 +122,14 @@ def cmd_notify(args: argparse.Namespace) -> int:
     return 0
 
 
+def add_export(p: argparse.ArgumentParser) -> None:
+    p.add_argument(
+        "--export",
+        action="append",
+        help=f"repo=path to a research repo checkout (repeatable; default ${EXPORTS_ENV})",
+    )
+
+
 def add_roots(p: argparse.ArgumentParser) -> None:
     p.add_argument("--public-root", default="out/public", type=Path)
     p.add_argument("--vault-root", default="out/vault", type=Path)
@@ -122,20 +144,22 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("-v", "--verbose", action="store_true")
     sub = p.add_subparsers(dest="cmd", required=True)
     v = sub.add_parser("validate", help="validate config and exports")
-    v.add_argument("--export", action="append", help="repo=path to a research repo checkout")
+    add_export(v)
     v.set_defaults(fn=cmd_validate)
     f = sub.add_parser("fetch", help="fetch, validate and derive all indicators")
     add_roots(f)
     f.add_argument("--only", help="comma-separated indicator ids")
+    add_export(f)
     f.set_defaults(fn=cmd_fetch)
     r = sub.add_parser("run", help="full daily run: fetch, evaluate, render, publish files")
     add_roots(r)
     r.add_argument("--vault-reports", type=Path, help="default: <vault-root>/../reports")
     r.add_argument("--observations", type=Path, help="default: <vault-root>/../observations")
-    r.add_argument("--export", action="append", help="repo=path to a research repo checkout")
+    add_export(r)
     r.set_defaults(fn=cmd_run)
     cp = sub.add_parser("check-public", help="fail if any vault content is in these trees")
     cp.add_argument("paths", nargs="+", type=Path)
+    add_export(cp)
     cp.set_defaults(fn=cmd_check_public)
     n = sub.add_parser("notify", help="post a Discord summary if DISCORD_WEBHOOK_URL is set")
     n.add_argument("--api-dir", default="out/public/api", type=Path)
@@ -143,6 +167,7 @@ def build_parser() -> argparse.ArgumentParser:
     s = sub.add_parser("site", help="build the static site from the public tree")
     s.add_argument("--public-root", default="out/public", type=Path)
     s.add_argument("--dist", default="site/dist", type=Path)
+    add_export(s)
     s.set_defaults(fn=cmd_site)
     return p
 

@@ -27,6 +27,7 @@ from octopus.config import Registry
 from octopus.fmt import format_change, format_gap, format_value
 from octopus.publish import assert_public_tree_clean
 from octopus.schema import Indicator, Visibility
+from octopus.store import read_series_csv
 from octopus.svg import gauge_svg, sparkline_svg
 
 STATIC = Path(__file__).resolve().parents[1] / "site" / "static"
@@ -180,8 +181,7 @@ def _read_series(public_root: Path, iid: str) -> pd.Series | None:
     p = public_root / "series" / f"{iid}.csv"
     if not p.exists():
         return None
-    df = pd.read_csv(p, parse_dates=["date"], float_precision="round_trip")
-    return pd.Series(df["value"].astype(float).to_numpy(), index=pd.DatetimeIndex(df["date"]))
+    return read_series_csv(p)
 
 
 def ordinal(n: int) -> str:

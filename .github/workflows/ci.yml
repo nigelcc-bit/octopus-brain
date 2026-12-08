@@ -29,6 +29,10 @@ jobs:
           ruff check .
           ruff format --check .
       - name: Validate config
+        # config/ has no hypotheses of its own: validate it together with a fixture
+        # copy of the useless-data exports (the daily job uses the real checkout).
+        env:
+          OCTOPUS_EXPORTS: useless-data=tests/fixtures/exports/useless-data
         run: python -m octopus.cli validate
       - name: Test
         run: pytest -q

@@ -8,11 +8,11 @@ from pathlib import Path
 import pytest
 
 from octopus.api import merge_changes
-from octopus.config import load_config
 from octopus.notify import summary_text
 from octopus.runner import run_all
 from octopus.session import session_date
 from octopus.store import Store
+from tests.conftest import repo_config
 from tests.fixture_sources import FIXTURE_FETCHERS
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -42,7 +42,7 @@ def test_session_date(run_time, session):
 
 
 def test_rerun_same_session_changes_only_run_time(tmp_path):
-    reg = load_config(ROOT / "config")
+    reg = repo_config()
     store = Store(tmp_path / "public", tmp_path / "vault" / "data")
     primary, backup = "2026-12-01T22:30:00+00:00", "2026-12-02T02:30:00+00:00"
     assert session_date(primary) == session_date(backup)
@@ -71,7 +71,7 @@ def test_rerun_same_session_changes_only_run_time(tmp_path):
 
 
 def test_backup_run_posts_nothing_already_posted(tmp_path):
-    reg = load_config(ROOT / "config")
+    reg = repo_config()
     store = Store(tmp_path / "public", tmp_path / "vault" / "data")
     primary, backup = "2026-12-01T22:30:00+00:00", "2026-12-02T06:30:00+00:00"
     run_all(reg, store, session_date(primary), fetchers=FIXTURE_FETCHERS, run_time=primary)

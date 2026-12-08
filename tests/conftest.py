@@ -28,3 +28,15 @@ def hyp():
         return Hypothesis.model_validate(base)
 
     return make
+
+
+ROOT = __import__("pathlib").Path(__file__).resolve().parents[1]
+EXPORTS = {"useless-data": ROOT / "tests" / "fixtures" / "exports" / "useless-data"}
+
+
+def repo_config():
+    """The repo's config plus the fixture copy of useless-data's exports, which is
+    where S4-T1..T3 come from now that config/hypotheses/ holds no seeds."""
+    from octopus.config import load_config
+
+    return load_config(ROOT / "config", EXPORTS)

@@ -7,7 +7,6 @@ import pandas as pd
 import pytest
 
 from octopus.api import new_extremes
-from octopus.config import load_config
 from octopus.fetchers import FetchError
 from octopus.publish import find_public_leaks
 from octopus.report import load_observations
@@ -15,6 +14,7 @@ from octopus.runner import run_all
 from octopus.schema import Source
 from octopus.site import build_site
 from octopus.store import Store
+from tests.conftest import repo_config
 from tests.fixture_sources import FIXTURE_FETCHERS
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -66,7 +66,7 @@ def test_new_52w_high_only():
 @pytest.fixture(scope="module")
 def built(tmp_path_factory):
     base = tmp_path_factory.mktemp("site")
-    reg = load_config(ROOT / "config")
+    reg = repo_config()
     store = Store(base / "public", base / "vault" / "data")
     obs = base / "vault/observations/2026/11/2026-11-27-pb-net-leverage"
     obs.mkdir(parents=True)

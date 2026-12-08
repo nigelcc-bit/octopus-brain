@@ -8,7 +8,6 @@ import pandas as pd
 import pytest
 from PIL import Image
 
-from octopus.config import load_config
 from octopus.evaluate import run_evaluate
 from octopus.pipeline import run_fetch
 from octopus.render import render_all
@@ -17,6 +16,7 @@ from octopus.templates.analogue_overlay import annotations, illustration_path, n
 from octopus.templates.checklist_scorecard import CAPTION
 from octopus.templates.level_percentile import percentile_of_last
 from octopus.templates.spread_threshold import breach_periods
+from tests.conftest import repo_config
 from tests.fixture_sources import FIXTURE_FETCHERS
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -117,7 +117,7 @@ def test_breach_periods():
 @pytest.fixture(scope="module")
 def rendered(tmp_path_factory):
     d = tmp_path_factory.mktemp("render")
-    reg = load_config(ROOT / "config")
+    reg = repo_config()
     store = Store(d / "public", d / "vault")
     series, runs = run_fetch(reg, store, TODAY, fetchers=FIXTURE_FETCHERS)
     usable = {k: r.usable for k, r in runs.items()}
@@ -187,7 +187,7 @@ def test_nfci_sign_note_on_chart(rendered):
 
 
 def test_render_failure_isolated(tmp_path):
-    reg = load_config(ROOT / "config")
+    reg = repo_config()
     store = Store(tmp_path / "p", tmp_path / "v")
     # No series at all: every chart errors, nothing raises.
     res = render_all(reg, store, {}, {}, {}, TODAY)

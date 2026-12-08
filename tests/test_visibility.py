@@ -6,7 +6,6 @@ from pathlib import Path
 
 import pytest
 
-from octopus.config import load_config
 from octopus.pipeline import run_fetch
 from octopus.publish import (
     PublicLeakError,
@@ -17,6 +16,7 @@ from octopus.publish import (
 )
 from octopus.schema import Visibility
 from octopus.store import Store
+from tests.conftest import repo_config
 from tests.fixture_sources import FIXTURE_FETCHERS
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -24,7 +24,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 @pytest.fixture
 def run(tmp_path):
-    reg = load_config(ROOT / "config")
+    reg = repo_config()
     store = Store(tmp_path / "public", tmp_path / "vault")
     _, runs = run_fetch(reg, store, dt.date(2026, 12, 1), fetchers=FIXTURE_FETCHERS)
     write_fetch_meta(store, reg, runs, "2026-12-01T22:30:00+00:00")
@@ -80,7 +80,7 @@ def test_store_refuses_same_root(tmp_path):
 
 
 def test_licensed_and_tier3_config_is_vault():
-    reg = load_config(ROOT / "config")
+    reg = repo_config()
     for i in reg.indicators.values():
         if i.source.value == "massive" or i.tier == 3:
             assert i.visibility == Visibility.vault, i.id

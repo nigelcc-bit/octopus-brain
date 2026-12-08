@@ -8,6 +8,7 @@ from octopus.evaluate import evaluations_for, load_history, run_evaluate
 from octopus.schema import Hypothesis, Indicator
 from octopus.status import HypState, Status
 from octopus.store import Store
+from tests.conftest import repo_config
 
 D = dt.date
 
@@ -134,13 +135,11 @@ def test_vault_hypothesis_state_goes_to_vault(tmp_path):
 @pytest.mark.parametrize("hid", ["S4-T1", "S4-T2", "S4-T3"])
 def test_s4_rules_on_recorded_fixtures(hid):
     """Hand-checked against the recorded FRED/ACM fixtures (2026-12-01)."""
-    from pathlib import Path
 
-    from octopus.config import load_config
     from octopus.evaluate import aligned_frame, run_test
     from tests.fixture_sources import FIXTURE_FETCHERS
 
-    reg = load_config(Path(__file__).resolve().parents[1] / "config")
+    reg = repo_config()
     h = reg.hypotheses[hid]
     ser = {i: FIXTURE_FETCHERS[reg.indicators[i].source](reg.indicators[i]) for i in h.indicators}
     out = run_test(h, aligned_frame(h, ser))

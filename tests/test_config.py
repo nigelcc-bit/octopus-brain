@@ -5,6 +5,7 @@ from pathlib import Path
 import pytest
 
 from octopus.config import ConfigError, load_config
+from tests.conftest import repo_config
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -44,7 +45,7 @@ visibility: public
 
 
 def test_repo_config_is_valid():
-    reg = load_config(ROOT / "config")
+    reg = repo_config()
     assert {"S4-T1", "S4-T2", "S4-T3"} <= set(reg.hypotheses)
     assert reg.hypotheses["S4-T3"].evaluate_from.isoformat() == "2027-01-01"
 

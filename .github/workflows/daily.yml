@@ -27,6 +27,10 @@ jobs:
     timeout-minutes: 30
     permissions:
       contents: write # push the public `data` branch of this repo only
+    env:
+      # Hypotheses come from the research repos' exports/ (no seeds in config/), so
+      # every octopus command that loads config (run, site, check-public) needs them.
+      OCTOPUS_EXPORTS: useless-data=research/useless-data,fed-watchers=research/fed-watchers,cipher-lab=research/cipher-lab
     steps:
       - name: Checkout code (main)
         uses: actions/checkout@v7
@@ -107,12 +111,7 @@ jobs:
           set -euo pipefail
           mkdir -p vault/data
           printf 'charts/\n' > vault/data/.gitignore
-          python -m octopus.cli run \
-            --public-root out/public \
-            --vault-root vault/data \
-            --export useless-data=research/useless-data \
-            --export fed-watchers=research/fed-watchers \
-            --export cipher-lab=research/cipher-lab
+          python -m octopus.cli run --public-root out/public --vault-root vault/data
 
       - name: Build site
         run: python -m octopus.cli site --public-root out/public --dist site/dist

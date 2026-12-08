@@ -4,11 +4,11 @@ from pathlib import Path
 import pandas as pd
 import pytest
 
-from octopus.config import load_config
 from octopus.fetchers import FetchError
 from octopus.pipeline import run_fetch
 from octopus.schema import Source
 from octopus.store import Store
+from tests.conftest import repo_config
 from tests.fixture_sources import FIXTURE_FETCHERS
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -17,7 +17,7 @@ TODAY = dt.date(2026, 12, 1)
 
 @pytest.fixture
 def reg():
-    return load_config(ROOT / "config")
+    return repo_config()
 
 
 @pytest.fixture
@@ -107,3 +107,37 @@ def test_future_dates_dropped(reg, store):
     }
     series, _ = run_fetch(reg, store, TODAY, fetchers=f, only={"acm_tp10"})
     assert series["acm_tp10"].index[-1] == pd.Timestamp("2026-11-30")
+
+
+def test_series_csv_round_trips_exactly(tmp_path):
+    """Values written then read back are bit-identical (no float_precision option)."""
+    import numpy as np
+
+    from octopus.schema import Indicator
+    from octopus.store import read_series_csv
+
+    ind = Indicator.model_validate(
+        dict(
+            id="x",
+            name="X",
+            source="fred",
+            source_id="X",
+            tier=1,
+            visibility="public",
+            frequency="daily",
+            units="x",
+        )
+    )
+    rng = np.random.default_rng(3)
+    vals = np.concatenate(
+        [
+            rng.normal(size=500) * 10.0 ** rng.integers(-8, 8, 500),
+            [100.70694924330125, 0.1 + 0.2, 4.94, -0.0, 1e-300, 5e-324],
+        ]
+    )
+    s = pd.Series(vals, index=pd.bdate_range("2020-01-01", periods=len(vals)))
+    store = Store(tmp_path / "p", tmp_path / "v")
+    store.write_series(ind, s)
+    back = read_series_csv(store.series_path(ind))
+    assert back.to_numpy().tobytes() == s.to_numpy().tobytes()
+    assert (back.index == s.index).all()

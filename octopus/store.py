@@ -19,6 +19,19 @@ import pandas as pd
 from octopus.schema import Visibility
 
 
+def read_series_csv(p: Path) -> pd.Series:
+    """Read a ``date,value`` CSV with exact float round-tripping.
+
+    Values are read as text and converted with Python's ``float()``, which parses
+    the shortest-repr strings written by ``write_series`` back to the identical
+    double. pandas' own CSV float parser is not guaranteed to round-trip, and its
+    ``float_precision`` option is deprecated in pandas 3.1.
+    """
+    df = pd.read_csv(p, dtype={"value": str}, keep_default_na=False)
+    values = [float(v) if v.strip() else float("nan") for v in df["value"]]
+    return pd.Series(values, index=pd.DatetimeIndex(pd.to_datetime(df["date"])), dtype=float)
+
+
 class Store:
     def __init__(
         self, public_root: Path | str = "out/public", vault_root: Path | str = "out/vault"
@@ -44,8 +57,7 @@ class Store:
         p = self.root(ind.visibility) / "series" / f"{ind.id}.csv"
         if not p.exists():
             return None
-        df = pd.read_csv(p, parse_dates=["date"], float_precision="round_trip")
-        return pd.Series(df["value"].astype(float).to_numpy(), index=pd.DatetimeIndex(df["date"]))
+        return read_series_csv(p)
 
     def write_series(self, ind, s: pd.Series) -> Path:
         p = self.series_path(ind)

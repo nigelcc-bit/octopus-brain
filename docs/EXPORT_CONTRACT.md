@@ -19,8 +19,9 @@ Each file must validate against the pydantic models in `octopus/schema.py` (`Ind
 1. Octopus Brain loads `config/indicators` and `config/hypotheses` from its own repo first.
 2. It then loads `exports/` from each research repo, from a read-only checkout made with `RESEARCH_READ_TOKEN`.
 3. If an id exists in both, **the export wins** and a warning is logged and shown in the run's `meta.json`.
-4. Two files with the same id inside one repo is an error.
-5. A repo without `exports/` is skipped. This is the state in v1, where the seeds live in `octopus-brain/config/hypotheses/`.
+4. Two files with the same id inside one repo is an error. The second file is skipped.
+5. **Exports are non-fatal.** A file that fails validation is skipped, and the rest of the repo's exports still load. The problem is listed in `api/meta.json` under `config_errors` (`repo`, `path`, `error`), in the Discord summary, and in the vault report. Fix the file in the research repo, and the next run picks it up. octopus-brain's own `config/` is still fatal.
+6. A repo without `exports/` is skipped. This is the state in v1, where the seeds live in `octopus-brain/config/hypotheses/`.
 
 ## Rules for hypotheses
 

@@ -2,6 +2,7 @@ import pytest
 from pydantic import ValidationError
 
 from octopus.schema import Chart, Hypothesis, Indicator, Observation
+from tests.conftest import repo_config
 
 IND = dict(
     id="x",
@@ -116,12 +117,9 @@ def test_observation_is_always_vault():
 
 
 def test_pre_registered_defaults_true_and_seeds_are_post_hoc():
-    from pathlib import Path
-
-    from octopus.config import load_config
 
     assert Hypothesis.model_validate(HYP).pre_registered is True
-    reg = load_config(Path(__file__).resolve().parents[1] / "config")
+    reg = repo_config()
     for hid in ("S4-T1", "S4-T2", "S4-T3"):
         h = reg.hypotheses[hid]
         assert h.pre_registered is False

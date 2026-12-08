@@ -45,6 +45,14 @@ pytest -q
 
 `out/` is gitignored. Use `--today YYYY-MM-DD` to replay a date.
 
+Hypotheses come from the research repos' exports, so point every command at them. Use a local checkout of each research repo, or the fixture copy:
+
+```bash
+export OCTOPUS_EXPORTS=useless-data=tests/fixtures/exports/useless-data
+```
+
+You can also pass `--export repo=path`, repeated, to any command. Without exports, `validate` fails, because charts reference S4-T1, S4-T2 and S4-T3.
+
 ## Add an indicator
 
 1. Read the provider's docs and record the endpoint, docs URL and licence in `sources/README.md`.
@@ -124,6 +132,8 @@ Observations from the last 30 days appear in `octopus-vault/reports/latest.md` a
 ```
 
 `checked_out: false` (plus a config warning) means the read-only checkout failed. The usual cause is a missing or expired `RESEARCH_READ_TOKEN`; the run log shows `Input required and not supplied: token`. The checkout steps use `continue-on-error`, so the job stays green. Check `meta.json`, not the job colour.
+
+**An export file fails validation.** It is skipped and the run continues. Each skipped file appears in `api/meta.json` under `config_errors` (repo, path, error), in the Discord summary (once per session), and in the vault report. Charts or other config objects that depended on it are skipped too, listed with `repo: octopus-brain`. Fix the file in the research repo.
 
 To retire a seed in `config/hypotheses/` once its research repo exports it:
 

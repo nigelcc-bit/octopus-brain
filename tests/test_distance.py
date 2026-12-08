@@ -5,13 +5,13 @@ from pathlib import Path
 import pandas as pd
 import pytest
 
-from octopus.config import load_config
 from octopus.distance import DISTANCES, compute_distance
 from octopus.svg import gauge_svg, gauge_x, sparkline_points, sparkline_svg
 from octopus.tests_registry import TESTS
+from tests.conftest import repo_config
 
 ROOT = Path(__file__).resolve().parents[1]
-REG = load_config(ROOT / "config")
+REG = repo_config()
 
 
 def S(vals, start="2026-11-02"):

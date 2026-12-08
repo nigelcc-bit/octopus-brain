@@ -173,12 +173,22 @@ def new_extremes(s: pd.Series, new_obs: int) -> list[dict[str, Any]]:
     return out
 
 
+def public_config_errors(reg: Registry) -> list[dict[str, Any]]:
+    """Export problems safe to publish: entries about vault objects are withheld
+    (they appear only in the private vault report)."""
+    return [
+        {"repo": e["repo"], "path": e["path"], "error": e["error"]}
+        for e in reg.config_errors
+        if not e.get("vault")
+    ]
+
+
 def changes_payload(
     reg: Registry, runs: dict, series: dict, transitions: list, run_time: str
 ) -> dict[str, Any]:
     pub_ind = {i.id for i in _pub(reg.indicators)}
     pub_h = {h.id for h in _pub(reg.hypotheses)}
-    items: list[dict[str, Any]] = []
+    items: list[dict[str, Any]] = [{"type": "config_error", **e} for e in public_config_errors(reg)]
     for t in transitions:
         if t.hypothesis_id in pub_h:
             items.append(
@@ -270,6 +280,7 @@ def meta_payload(
         },
         "config_warnings": len(warnings),
         "exports": reg.exports,
+        "config_errors": public_config_errors(reg),
     }
 
 

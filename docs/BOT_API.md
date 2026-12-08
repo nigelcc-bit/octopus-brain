@@ -26,14 +26,16 @@ Dates are `YYYY-MM-DD`. `run_time` is an ISO 8601 UTC timestamp.
   "failed_charts": [],
   "counts": {"indicators": 9, "hypotheses": 3, "charts": 5},
   "config_warnings": 0,
-  "exports": {"useless-data": {"checked_out": true, "indicators": 0, "hypotheses": 3}}
+  "exports": {"useless-data": {"checked_out": true, "indicators": 0, "hypotheses": 3, "errors": 0}},
+  "config_errors": []
 }
 ```
 
 - `failed_sources`: the fetch failed this run. The last good data is kept and the indicator is marked stale.
 - `stale_sources`: the fetch worked, but the last observation is older than the indicator's `max_age_days`.
 - `config_warnings`: the number of config warnings, such as an export overriding a seed, or a research-repo checkout that failed.
-- `exports`: what was loaded from each research repo's `exports/` folder. `checked_out: false` means the read-only checkout failed.
+- `exports`: what was loaded from each research repo's `exports/` folder. `checked_out: false` means the read-only checkout failed. `errors` counts that repo's skipped files.
+- `config_errors`: research-repo export files that were skipped this run, as `{"repo", "path", "error"}`. Example: `{"repo": "useless-data", "path": "exports/hypotheses/S4-T9.yaml", "error": "persistence_sessions: Field required"}`. Config objects that could not be built because an export failed are listed with `"repo": "octopus-brain"` and an error starting `skipped:`. Entries about vault objects are never listed here.
 
 **Schedule.** Runs start at 22:30 UTC Mon-Fri, with backups at 02:30 and 06:30 UTC Tue-Sat, because GitHub's scheduler can start runs hours late. All three belong to the same US **session** (UTC minus 8 h). A backup run that finds no new data changes nothing except `run_time`.
 
@@ -177,6 +179,7 @@ Each item above also carries `"first_seen_run": "<run_time of the run that first
 | `source_failed` | The fetch failed. Old data is kept. |
 | `source_stale` | The fetch worked, but the data is older than `max_age_days`. |
 | `jump_flagged` | An observation added in this run moved more than `jump_sigmas` rolling standard deviations. It is flagged, not dropped. |
+| `config_error` | A research-repo export file (or a config object that depends on one) was skipped. Fields: `repo`, `path`, `error`. Same content as `meta.config_errors`. |
 
 ## Example: a Discord bot summary
 

@@ -121,6 +121,14 @@ def write_vault_report(
         lines.append("")
 
     obs, problems = load_observations(obs_dir, today)
+    lines += ["## Config errors (research-repo exports, non-fatal)", ""]
+    if not reg.config_errors:
+        lines.append("None.")
+    for ce in reg.config_errors:
+        tag = " (vault, not published)" if ce.get("vault") else ""
+        lines.append(f"- `{ce['repo']}` `{ce['path']}`{tag}: {ce['error']}")
+    lines.append("")
+
     lines += ["## Observations (last 30 days)", ""]
     if not obs:
         lines.append("None.")

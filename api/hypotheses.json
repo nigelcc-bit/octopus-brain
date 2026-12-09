@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "run_time": "2026-12-08T18:55:00+00:00",
+ "run_time": "2026-12-09T07:03:03+00:00",
  "hypotheses": [
   {
    "id": "S4-T1",
@@ -9,8 +9,8 @@
    "since": "2026-11-23",
    "streak": 0,
    "persistence_sessions": 5,
-   "last_evaluated": "2026-12-04",
-   "last_value": 2.11,
+   "last_evaluated": "2026-12-07",
+   "last_value": 2.12,
    "frozen_status": null,
    "last_good_status": null,
    "message": "",
@@ -37,7 +37,7 @@
     "s4-t1-breakeven"
    ],
    "distance": {
-    "as_of": "2026-12-07",
+    "as_of": "2026-12-08",
     "trigger_requires": "all",
     "inverted": false,
     "terms": [
@@ -45,12 +45,12 @@
       "label": "T10YIE",
       "indicator": "t10yie",
       "units": "percent",
-      "value": 2.12,
-      "as_of": "2026-12-07",
+      "value": 2.13,
+      "as_of": "2026-12-08",
       "threshold": 2.49,
       "trigger_if": ">=",
-      "gap": -0.3700000000000001,
-      "gap_bp": -37.000000000000014,
+      "gap": -0.3600000000000003,
+      "gap_bp": -36.00000000000003,
       "triggered": false,
       "gauge_span": 1.0,
       "note": ""
@@ -60,11 +60,11 @@
       "indicator": "dgs10",
       "units": "percent",
       "value": 5.01,
-      "as_of": "2026-12-04",
-      "threshold": 4.94,
+      "as_of": "2026-12-07",
+      "threshold": 4.93,
       "trigger_if": ">",
-      "gap": 0.0699999999999994,
-      "gap_bp": 6.99999999999994,
+      "gap": 0.08000000000000007,
+      "gap_bp": 8.000000000000007,
       "triggered": true,
       "gauge_span": 0.25,
       "note": "rising = above its level 5 sessions earlier"

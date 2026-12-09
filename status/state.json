@@ -3,8 +3,8 @@
   "status": "intact",
   "streak": 0,
   "since": "2026-11-23",
-  "last_evaluated": "2026-12-07",
-  "last_value": 2.12,
+  "last_evaluated": "2026-12-08",
+  "last_value": 2.13,
   "frozen_status": null,
   "last_good_status": null,
   "message": ""
@@ -13,8 +13,8 @@
   "status": "intact",
   "streak": 0,
   "since": "2026-11-23",
-  "last_evaluated": "2026-11-27",
-  "last_value": -0.6167,
+  "last_evaluated": "2026-12-04",
+  "last_value": -0.5905196505907482,
   "frozen_status": null,
   "last_good_status": null,
   "message": ""

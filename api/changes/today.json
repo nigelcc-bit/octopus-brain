@@ -1,6 +1,18 @@
 {
  "schema_version": 2,
  "session": "2026-12-10",
- "run_time": "2026-12-10T10:43:55+00:00",
- "changes": []
+ "run_time": "2026-12-10T23:17:59+00:00",
+ "changes": [
+  {
+   "type": "new_extreme",
+   "id": "ust_10s2s",
+   "kind": "new_low",
+   "window": "52w",
+   "date": "2026-12-09",
+   "value": 0.13999999999999968,
+   "previous_extreme": 0.17999999999999972,
+   "history_start": "2025-12-05",
+   "first_seen_run": "2026-12-10T23:17:59+00:00"
+  }
+ ]
 }

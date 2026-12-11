@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "run_time": "2026-12-10T23:17:59+00:00",
+ "run_time": "2026-12-11T11:45:20+00:00",
  "site": "https://nigelcc-bit.github.io/octopus-brain/",
  "failed_sources": [],
  "stale_sources": [],
@@ -22,7 +22,7 @@
    "checked_out": true,
    "indicators": 0,
    "hypotheses": 0,
-   "errors": 0
+   "errors": 10
   },
   "cipher-lab": {
    "checked_out": true,
@@ -31,5 +31,56 @@
    "errors": 0
   }
  },
- "config_errors": []
+ "config_errors": [
+  {
+   "repo": "fed-watchers",
+   "path": "exports/indicators/CPIAUCSL.yaml",
+   "error": "transforms_available: Extra inputs are not permitted"
+  },
+  {
+   "repo": "fed-watchers",
+   "path": "exports/indicators/CPILFESL.yaml",
+   "error": "transforms_available: Extra inputs are not permitted"
+  },
+  {
+   "repo": "fed-watchers",
+   "path": "exports/indicators/ICSA.yaml",
+   "error": "transforms_available: Extra inputs are not permitted"
+  },
+  {
+   "repo": "fed-watchers",
+   "path": "exports/indicators/ISM_MFG.yaml",
+   "error": "source: Input should be 'fred', 'nyfed_acm', 'massive', 'crypto_public', 'derived' or 'manual'; transforms_available: Extra inputs are not permitted; note: Extra inputs are not permitted"
+  },
+  {
+   "repo": "fed-watchers",
+   "path": "exports/indicators/ISM_SVC.yaml",
+   "error": "source: Input should be 'fred', 'nyfed_acm', 'massive', 'crypto_public', 'derived' or 'manual'; transforms_available: Extra inputs are not permitted; note: Extra inputs are not permitted"
+  },
+  {
+   "repo": "fed-watchers",
+   "path": "exports/indicators/JTSJOL.yaml",
+   "error": "transforms_available: Extra inputs are not permitted"
+  },
+  {
+   "repo": "fed-watchers",
+   "path": "exports/indicators/PAYEMS.yaml",
+   "error": "transforms_available: Extra inputs are not permitted"
+  },
+  {
+   "repo": "fed-watchers",
+   "path": "exports/indicators/PCEPILFE.yaml",
+   "error": "transforms_available: Extra inputs are not permitted"
+  },
+  {
+   "repo": "fed-watchers",
+   "path": "exports/indicators/RSAFS.yaml",
+   "error": "transforms_available: Extra inputs are not permitted"
+  },
+  {
+   "repo": "fed-watchers",
+   "path": "exports/indicators/UNRATE.yaml",
+   "error": "transforms_available: Extra inputs are not permitted"
+  }
+ ]
 }

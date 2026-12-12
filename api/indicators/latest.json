@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "run_time": "2026-12-12T10:18:22+00:00",
+ "run_time": "2026-12-12T11:57:46+00:00",
  "indicators": [
   {
    "id": "acm_tp10",
@@ -38,7 +38,7 @@
    "stale": false,
    "age_days": 1,
    "error": null,
-   "change_1w": -2.0,
+   "change_1w": -1.0,
    "change_1w_from": "2026-12-04",
    "change_1m": 1.0,
    "change_1m_from": "2026-11-11",

@@ -110,7 +110,46 @@ relates_to: [S4-T1]
 note: "Near the 2022 and 2025 lows."
 ```
 
-Observations from the last 30 days appear in `octopus-vault/reports/latest.md` after the next run. Validation problems are listed at the bottom of the report. Observations never go to `octopus-brain`.
+Observations from the last 30 days appear in `octopus-vault/monitor/latest.md` after the next run. Validation problems are listed at the bottom of the report. Observations never go to `octopus-brain`.
+
+## The private vault layout
+
+| path in octopus-vault | owner | the job |
+|---|---|---|
+| `data/` | octopus-brain | writes: series, status, meta, chart data |
+| `monitor/latest.md`, `monitor/charts/` | octopus-brain | rewrites on every run |
+| `observations/` | you | reads |
+| `reports/` | you | **reads only**: never writes, moves or deletes anything under it |
+
+The daily job stages `git add -A data monitor` and nothing else. Before 2026-12-12 the job wrote `reports/latest.md` and `reports/charts/`. Those files are now stale, and the job will not delete them because `reports/` is human-owned. Delete them by hand once `monitor/` is populated.
+
+## Research calls (octopus-vault/reports/)
+
+The monitor's "Research calls" section reads every `reports/<slug>/report.yaml`; the schema is in `octopus-vault/reports/README.md`. For each call it shows:
+- id and claim
+- status
+- `resolve_by`, marked "(inferred)" when `resolve_by_source: inferred`
+- evidence level
+- days to `resolve_by`
+
+It then lists the catalysts dated from today through today + 14 days, with the calls each one tests.
+
+**Resolving a call.** Add `reports/<slug>/resolutions/<call-id>.yaml`:
+
+```yaml
+date: 2027-02-03
+outcome: resolved_right      # holding | broken | resolved_right | resolved_wrong
+source: "Company 10-K, p. 41"
+note: "Guide came in below the break level."
+```
+
+- **Status shown:** the resolution's `outcome` if a resolution file exists, otherwise `status` from report.yaml.
+- **Overdue:** a call is shown as **overdue** once `resolve_by` has passed, it has no resolution file, and its report.yaml status is not already final (`broken`, `resolved_right`, `resolved_wrong` or `unresolvable`).
+- **Holding:** a `holding` resolution stops a call from being overdue. Update the file when the call is finally scored.
+- **Invalid files:** a report or resolution that fails validation is skipped and listed under "Report file problems" in the monitor. The run continues.
+- **Extra fields:** top-level report.yaml fields that are not in the README schema are kept and listed.
+
+**Privacy.** None of this is published. Report ids and call ids are added to `check-public`. Any public file (JSON, CSV, HTML, Markdown and other text) that contains one fails the job.
 
 ## When a source breaks
 

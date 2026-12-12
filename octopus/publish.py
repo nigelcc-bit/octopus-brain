@@ -20,6 +20,8 @@ from octopus.schema import LICENSED_SOURCES, Visibility
 from octopus.store import Store
 
 TEXT_SUFFIXES = {".json", ".csv"}
+# Files scanned for research report/call ids as plain substrings.
+SCAN_SUFFIXES = {".json", ".csv", ".html", ".md", ".txt", ".js", ".svg", ".xml", ".webmanifest"}
 
 
 class PublicLeakError(Exception):
@@ -50,8 +52,13 @@ def _walk_json(obj: Any, bad: set[str], path: str, out: list[str]) -> None:
         out.append(f"{path}: value {obj!r} is a vault id")
 
 
-def find_public_leaks(public_root: Path, reg: Registry) -> list[str]:
-    bad = vault_ids(reg)
+def find_public_leaks(
+    public_root: Path, reg: Registry, research: set[str] | frozenset[str] = frozenset()
+) -> list[str]:
+    """``research``: private report ids and call ids (octopus.research.research_ids).
+    They are distinctive strings (e.g. "XX-C1"), so besides exact matches they are
+    searched as substrings in every text file, HTML included."""
+    bad = vault_ids(reg) | set(research)
     problems: list[str] = []
     root = Path(public_root)
     if not root.exists():
@@ -69,11 +76,18 @@ def find_public_leaks(public_root: Path, reg: Registry) -> list[str]:
             cols = set(pd.read_csv(f, nrows=0).columns)
             if cols & bad:
                 problems.append(f"{rel}: CSV columns {sorted(cols & bad)} are vault ids")
+        if research and f.suffix in SCAN_SUFFIXES:
+            text = f.read_text(errors="replace")
+            hits = sorted(i for i in research if i in text)
+            if hits:
+                problems.append(f"{rel}: contains private research id(s) {hits}")
     return problems
 
 
-def assert_public_tree_clean(public_root: Path, reg: Registry) -> None:
-    problems = find_public_leaks(public_root, reg)
+def assert_public_tree_clean(
+    public_root: Path, reg: Registry, research: set[str] | frozenset[str] = frozenset()
+) -> None:
+    problems = find_public_leaks(public_root, reg, research)
     if problems:
         raise PublicLeakError("vault content in public tree:\n" + "\n".join(problems))
 

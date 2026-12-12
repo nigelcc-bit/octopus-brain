@@ -22,11 +22,12 @@ def run_all(
     today: dt.date,
     fetchers: dict[Any, Callable] | None = None,
     run_time: str | None = None,
-    reports_dir: Path | None = None,
+    monitor_dir: Path | None = None,
     observations_dir: Path | None = None,
+    research_dir: Path | None = None,
 ) -> dict[str, Any]:
-    """reports_dir / observations_dir default to siblings of the vault root
-    (octopus-vault/{data,reports,observations})."""
+    """monitor_dir / observations_dir / research_dir default to siblings of the vault
+    root: octopus-vault/{data, monitor, observations, reports}. reports/ is read-only."""
     run_time = run_time or dt.datetime.now(dt.UTC).isoformat(timespec="seconds")
     series, runs = run_fetch(reg, store, today, fetchers=fetchers)
     usable = {k: r.usable for k, r in runs.items()}
@@ -43,17 +44,20 @@ def run_all(
     }
     result["api"] = write_api(store, reg, result)
     from octopus.report import write_vault_report
+    from octopus.research import research_ids_from_dir
 
     vparent = store.vault_root.parent
+    research_dir = research_dir or vparent / "reports"
     result["report"] = write_vault_report(
         store,
-        reports_dir or vparent / "reports",
+        monitor_dir or vparent / "monitor",
         observations_dir or vparent / "observations",
         reg,
         result,
         today,
+        research_dir=research_dir,
     )
-    assert_public_tree_clean(store.public_root, reg)
+    assert_public_tree_clean(store.public_root, reg, research_ids_from_dir(research_dir))
     lines = [
         f"indicator {r.id:14s} {r.status:7s} last={r.last_date} {r.error or ''}"
         for r in runs.values()

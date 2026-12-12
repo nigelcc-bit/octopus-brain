@@ -86,7 +86,12 @@ def cmd_run(args: argparse.Namespace) -> int:
     store = Store(args.public_root, args.vault_root)
     today = dt.date.fromisoformat(args.today) if args.today else session_date()
     summary = run_all(
-        reg, store, today, reports_dir=args.vault_reports, observations_dir=args.observations
+        reg,
+        store,
+        today,
+        monitor_dir=args.vault_monitor,
+        observations_dir=args.observations,
+        research_dir=args.research_reports,
     )
     for line in summary["lines"]:
         print(line)
@@ -104,14 +109,19 @@ def cmd_site(args: argparse.Namespace) -> int:
 
 def cmd_check_public(args: argparse.Namespace) -> int:
     from octopus.publish import find_public_leaks
+    from octopus.research import research_ids_from_dir
 
     reg = _load(args)
+    research = research_ids_from_dir(args.research_reports)
     problems = []
     for root in args.paths:
-        problems += find_public_leaks(root, reg)
+        problems += find_public_leaks(root, reg, research)
     for p in problems:
         print(f"LEAK: {p}", file=sys.stderr)
-    print(f"checked {len(args.paths)} tree(s): {len(problems)} problems")
+    print(
+        f"checked {len(args.paths)} tree(s) against {len(research)} research ids: "
+        f"{len(problems)} problems"
+    )
     return 1 if problems else 0
 
 
@@ -153,12 +163,20 @@ def build_parser() -> argparse.ArgumentParser:
     f.set_defaults(fn=cmd_fetch)
     r = sub.add_parser("run", help="full daily run: fetch, evaluate, render, publish files")
     add_roots(r)
-    r.add_argument("--vault-reports", type=Path, help="default: <vault-root>/../reports")
+    r.add_argument("--vault-monitor", type=Path, help="default: <vault-root>/../monitor")
+    r.add_argument(
+        "--research-reports",
+        type=Path,
+        help="read-only research reports (default: <vault-root>/../reports)",
+    )
     r.add_argument("--observations", type=Path, help="default: <vault-root>/../observations")
     add_export(r)
     r.set_defaults(fn=cmd_run)
     cp = sub.add_parser("check-public", help="fail if any vault content is in these trees")
     cp.add_argument("paths", nargs="+", type=Path)
+    cp.add_argument(
+        "--research-reports", type=Path, help="octopus-vault/reports: also forbid report/call ids"
+    )
     add_export(cp)
     cp.set_defaults(fn=cmd_check_public)
     n = sub.add_parser("notify", help="post a Discord summary if DISCORD_WEBHOOK_URL is set")

@@ -61,7 +61,7 @@ def test_rerun_same_session_changes_only_run_time(tmp_path):
         "public/api/meta.json",
         "public/meta/fetch.json",
         "vault/data/meta/fetch.json",
-        "vault/reports/latest.md",
+        "vault/monitor/latest.md",
     ]
     for k in changed:
         assert RT_RE.sub(b"RT", a[k]) == RT_RE.sub(b"RT", b[k]), f"{k} differs beyond run_time"

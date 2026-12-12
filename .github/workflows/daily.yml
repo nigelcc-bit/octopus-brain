@@ -117,7 +117,9 @@ jobs:
         run: python -m octopus.cli site --public-root out/public --dist site/dist
 
       - name: Guard - no vault content in public outputs
-        run: python -m octopus.cli check-public out/public site/dist
+        # --research-reports: report ids and call ids from octopus-vault/reports/
+        # (read-only) must never appear in public output either.
+        run: python -m octopus.cli check-public out/public site/dist --research-reports vault/reports
 
       - name: Push public data branch
         run: |
@@ -135,7 +137,9 @@ jobs:
         run: |
           set -euo pipefail
           cd vault
-          git add -A data reports
+          # monitor/ is the job's private output. reports/ is human-owned research:
+          # the job reads it (research calls) and never stages, writes or deletes it.
+          git add -A data monitor
           if git diff --cached --quiet; then
             echo "no vault changes"
           else

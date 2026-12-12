@@ -38,7 +38,7 @@ Each run does the following:
 3. **Derive:** builds tier 2 series from tier 1 inputs.
 4. **Evaluate:** tests each hypothesis, but only on new sessions after its freeze date and only at its own cadence.
 5. **Render:** draws the charts.
-6. **Publish:** writes the public site and API, and the private vault report.
+6. **Publish:** writes the public site and API, and the private vault monitor (`octopus-vault/monitor/latest.md`). The monitor includes the open research calls read from `octopus-vault/reports/`.
 
 Rules that don't bend:
 
@@ -46,6 +46,7 @@ Rules that don't bend:
 - **Frozen claims stay frozen.** Status history is append-only, so later data revisions never rewrite a past verdict.
 - **Public means public data.** Licensed and manual data only ever goes to the private vault. A `check-public` guard fails the job if any vault content reaches the public tree.
 - **Bots only read.** They fetch the published JSON, hold no credentials, and cannot write anywhere.
+- **Research reports are human-owned.** The job reads `octopus-vault/reports/` and never writes, moves or deletes anything under it. Its own private output goes to `octopus-vault/monitor/`. Report ids and call ids are private, and `check-public` fails the job if one reaches the public tree.
 
 ---
 
@@ -113,7 +114,8 @@ octopus/              Python package
   render.py           renders every chart; one failure never stops the rest
   site.py, api.py     static site and bot JSON
   publish.py          public-tree guard
-  report.py           private vault report
+  report.py           private vault monitor (octopus-vault/monitor/latest.md)
+  research.py         reads research calls, resolutions and catalysts from octopus-vault/reports/
   session.py          maps a run to its US session (UTC minus 8h)
   notify.py           optional Discord summary
   runner.py           the daily sequence
@@ -184,6 +186,7 @@ To replay a date, use `--today YYYY-MM-DD`. The `out/` folder is gitignored.
 - **Add a hypothesis:** add it to a research repo's `exports/hypotheses/`, following [`docs/EXPORT_CONTRACT.md`](docs/EXPORT_CONTRACT.md). Never edit a frozen hypothesis. To change a claim, add a new id.
 - **Add an indicator, chart or test function:** see [`docs/OPERATIONS.md`](docs/OPERATIONS.md). Read the provider's docs first and record the source in `sources/README.md`. New test functions need a hand-checked test.
 - **Add a manual observation:** put a screenshot plus `meta.yaml` in `octopus-vault/observations/YYYY/MM/<id>/`. Observations never appear on the public site.
+- **Resolve a research call:** add `octopus-vault/reports/<slug>/resolutions/<call-id>.yaml` with `date`, `outcome` (`holding`, `broken`, `resolved_right` or `resolved_wrong`), `source` and `note`. The job reads it on the next run. Calls past `resolve_by` with no resolution show as **overdue** in the monitor. See [`docs/OPERATIONS.md`](docs/OPERATIONS.md).
 
 ---
 
@@ -192,6 +195,6 @@ To replay a date, use `--today YYYY-MM-DD`. The `out/` folder is gitignored.
 - **Small samples.** Most triggers resolve on a handful of sessions. A `killed` status says the condition held, not that the original study was wrong in general.
 - **Publication lags.** KW publishes about 11 days late, ACM about 6 and NFCI about 11. Hypotheses that join lagged series wait for every input before evaluating, and never forward-fill.
 - **Scheduler timing.** Runs can start hours late. The backup crons cover missed runs, not exact timing.
-- **No gated web view of the vault yet.** Private panels are read on GitHub through `octopus-vault/reports/latest.md`.
+- **No gated web view of the vault yet.** Private panels are read on GitHub through `octopus-vault/monitor/latest.md`.
 
 Data: FRED (Federal Reserve Bank of St. Louis), Federal Reserve Bank of New York (ACM term premium), Federal Reserve Board (Kim-Wright), Federal Reserve Bank of Chicago (NFCI), mempool.space. Each series' licence terms are listed in `sources/README.md`.

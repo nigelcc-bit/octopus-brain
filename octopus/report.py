@@ -1,9 +1,12 @@
-"""Private vault report: octopus-vault/reports/latest.md.
+"""Private vault monitor: octopus-vault/monitor/latest.md (+ monitor/charts/).
 
 Lists every indicator (public and vault), vault hypotheses, vault charts (copied
-into reports/charts/<id>/), and manual tier 3 observations from the last N days
+into monitor/charts/<id>/), the research calls read from octopus-vault/reports/
+(see octopus.research), and manual tier 3 observations from the last N days
 (octopus-vault/observations/YYYY/MM/<id>/{image.png, meta.yaml}).
-Never written to the public tree.
+
+octopus-vault/reports/ is human-owned research: the job reads it and never
+writes, moves or deletes anything under it. Never written to the public tree.
 """
 
 from __future__ import annotations
@@ -60,15 +63,19 @@ def _rel(target: Path, start: Path) -> str:
 
 def write_vault_report(
     store: Store,
-    reports_dir: Path,
+    monitor_dir: Path,
     obs_dir: Path,
     reg: Registry,
     result: dict[str, Any],
     today: dt.date,
+    research_dir: Path | None = None,
 ) -> Path:
-    reports_dir.mkdir(parents=True, exist_ok=True)
+    from octopus.research import assert_outside_reports, load_research, render_section
+
+    assert_outside_reports(monitor_dir, research_dir)
+    monitor_dir.mkdir(parents=True, exist_ok=True)
     rt = result["run_time"]
-    lines = ["# Octopus Brain vault report", "", f"Run: {rt}", ""]
+    lines = ["# Octopus Brain vault monitor", "", f"Run: {rt}", ""]
 
     lines += [
         "## Indicators",
@@ -98,7 +105,7 @@ def write_vault_report(
     lines.append("")
 
     lines += ["## Vault charts", ""]
-    charts_out = reports_dir / "charts"
+    charts_out = monitor_dir / "charts"
     for c in sorted(
         (c for c in reg.charts.values() if c.visibility == Visibility.vault), key=lambda c: c.id
     ):
@@ -129,6 +136,8 @@ def write_vault_report(
         lines.append(f"- `{ce['repo']}` `{ce['path']}`{tag}: {ce['error']}")
     lines.append("")
 
+    lines += render_section(load_research(research_dir), today)
+
     lines += ["## Observations (last 30 days)", ""]
     if not obs:
         lines.append("None.")
@@ -142,11 +151,11 @@ def write_vault_report(
         if o.note:
             lines.append(f"Note: {o.note}")
         if lo.image:
-            lines += ["", f"![{o.id}]({_rel(lo.image, reports_dir)})"]
+            lines += ["", f"![{o.id}]({_rel(lo.image, monitor_dir)})"]
         lines.append("")
     if problems:
         lines += ["### Observation problems", ""] + [f"- {p}" for p in problems] + [""]
 
-    path = reports_dir / "latest.md"
+    path = monitor_dir / "latest.md"
     path.write_text("\n".join(lines) + "\n")
     return path

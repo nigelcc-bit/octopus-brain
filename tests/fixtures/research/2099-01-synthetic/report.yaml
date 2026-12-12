@@ -1,0 +1,66 @@
+id: R-TEST-synthetic
+prefix: ZZ
+title: "Synthetic report for tests"
+issued: 2026-12-01
+current_version: v1
+pages: 3
+thesis: >
+  Invented thesis, used only to exercise the loader.
+evidence_labels:
+  none: "verified"
+  star: "relayed"
+calls:
+  - id: ZZ-C1
+    claim: "Report-dated call, open, due soon"
+    breaks_if: "metric above 10"
+    resolve_by: 2026-12-20
+    resolve_by_source: report
+    evidence: filed
+    status: open
+    resolution: null
+  - id: ZZ-C2
+    claim: "Inferred date, already past, no resolution file"
+    breaks_if: "metric below 1"
+    resolve_by: 2026-12-05
+    resolve_by_source: inferred
+    evidence: partial_starred
+    status: open
+    resolution: null
+  - id: ZZ-C3
+    claim: "Past due but resolved by a resolution file"
+    breaks_if:
+      bull: "upside condition"
+      bear: "downside condition"
+    resolve_by: 2026-12-01
+    resolve_by_source: inferred
+    evidence: heavy_starred
+    status: open
+    resolution: null
+  - id: ZZ-C4
+    claim: "Observational, no break condition"
+    breaks_if: null
+    resolve_by: null
+    resolve_by_source: null
+    evidence: filed
+    status: unresolvable
+    resolution: "Free-text note, not a structured resolution"
+  - id: ZZ-C5
+    claim: "Past due, report.yaml already says resolved_right"
+    breaks_if: "x"
+    resolve_by: 2026-12-02
+    resolve_by_source: report
+    evidence: filed
+    status: resolved_right
+    resolution: null
+dashboard:
+  - {id: dash1, indicator: "A metric", source: "Somewhere", cadence: event, latest: null,
+     latest_as_of: 2026-12-01, changes_call_when: "If it moves", calls: [ZZ-C1]}
+catalysts:
+  - {date: 2026-12-11, event: "Yesterday's event", why: "outside window", calls: [ZZ-C1]}
+  - {date: 2026-12-12, event: "Today's event", why: "window start", calls: [ZZ-C1, ZZ-C2]}
+  - {date: 2026-12-26, event: "Day 14 event", why: "window end", calls: [ZZ-C3]}
+  - {date: 2026-12-27, event: "Day 15 event", why: "outside window", calls: [ZZ-C1]}
+invalidation:
+  - {observed: "Something", means: "Something else"}
+open_work:
+  - "More work"

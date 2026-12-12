@@ -162,7 +162,7 @@ def test_pwa_assets(built):
 def test_vault_report(built):
     _, store, res, _, _ = built
     md = res["report"].read_text()
-    assert res["report"] == store.vault_root.parent / "reports" / "latest.md"
+    assert res["report"] == store.vault_root.parent / "monitor" / "latest.md"
     assert "![spx-2018-analogue](charts/spx-2018-analogue/chart.png)" in md
     assert (res["report"].parent / "charts/hy-oas-percentile/chart.png").exists()
     assert (

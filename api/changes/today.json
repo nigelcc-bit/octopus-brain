@@ -1,88 +1,77 @@
 {
  "schema_version": 2,
- "session": "2026-12-11",
- "run_time": "2026-12-11T23:48:49+00:00",
+ "session": "2026-12-12",
+ "run_time": "2026-12-12T10:18:22+00:00",
  "changes": [
   {
    "type": "config_error",
    "repo": "fed-watchers",
    "path": "exports/indicators/CPIAUCSL.yaml",
    "error": "transforms_available: Extra inputs are not permitted",
-   "first_seen_run": "2026-12-11T11:45:20+00:00"
+   "first_seen_run": "2026-12-12T10:18:22+00:00"
   },
   {
    "type": "config_error",
    "repo": "fed-watchers",
    "path": "exports/indicators/CPILFESL.yaml",
    "error": "transforms_available: Extra inputs are not permitted",
-   "first_seen_run": "2026-12-11T11:45:20+00:00"
+   "first_seen_run": "2026-12-12T10:18:22+00:00"
   },
   {
    "type": "config_error",
    "repo": "fed-watchers",
    "path": "exports/indicators/ICSA.yaml",
    "error": "transforms_available: Extra inputs are not permitted",
-   "first_seen_run": "2026-12-11T11:45:20+00:00"
+   "first_seen_run": "2026-12-12T10:18:22+00:00"
   },
   {
    "type": "config_error",
    "repo": "fed-watchers",
    "path": "exports/indicators/ISM_MFG.yaml",
    "error": "source: Input should be 'fred', 'nyfed_acm', 'massive', 'crypto_public', 'derived' or 'manual'; transforms_available: Extra inputs are not permitted; note: Extra inputs are not permitted",
-   "first_seen_run": "2026-12-11T11:45:20+00:00"
+   "first_seen_run": "2026-12-12T10:18:22+00:00"
   },
   {
    "type": "config_error",
    "repo": "fed-watchers",
    "path": "exports/indicators/ISM_SVC.yaml",
    "error": "source: Input should be 'fred', 'nyfed_acm', 'massive', 'crypto_public', 'derived' or 'manual'; transforms_available: Extra inputs are not permitted; note: Extra inputs are not permitted",
-   "first_seen_run": "2026-12-11T11:45:20+00:00"
+   "first_seen_run": "2026-12-12T10:18:22+00:00"
   },
   {
    "type": "config_error",
    "repo": "fed-watchers",
    "path": "exports/indicators/JTSJOL.yaml",
    "error": "transforms_available: Extra inputs are not permitted",
-   "first_seen_run": "2026-12-11T11:45:20+00:00"
+   "first_seen_run": "2026-12-12T10:18:22+00:00"
   },
   {
    "type": "config_error",
    "repo": "fed-watchers",
    "path": "exports/indicators/PAYEMS.yaml",
    "error": "transforms_available: Extra inputs are not permitted",
-   "first_seen_run": "2026-12-11T11:45:20+00:00"
+   "first_seen_run": "2026-12-12T10:18:22+00:00"
   },
   {
    "type": "config_error",
    "repo": "fed-watchers",
    "path": "exports/indicators/PCEPILFE.yaml",
    "error": "transforms_available: Extra inputs are not permitted",
-   "first_seen_run": "2026-12-11T11:45:20+00:00"
+   "first_seen_run": "2026-12-12T10:18:22+00:00"
   },
   {
    "type": "config_error",
    "repo": "fed-watchers",
    "path": "exports/indicators/RSAFS.yaml",
    "error": "transforms_available: Extra inputs are not permitted",
-   "first_seen_run": "2026-12-11T11:45:20+00:00"
+   "first_seen_run": "2026-12-12T10:18:22+00:00"
   },
   {
    "type": "config_error",
    "repo": "fed-watchers",
    "path": "exports/indicators/UNRATE.yaml",
    "error": "transforms_available: Extra inputs are not permitted",
-   "first_seen_run": "2026-12-11T11:45:20+00:00"
-  },
-  {
-   "type": "new_extreme",
-   "id": "t10yie",
-   "kind": "new_low",
-   "window": "52w",
-   "date": "2026-12-11",
-   "value": 2.09,
-   "previous_extreme": 2.11,
-   "history_start": "2025-12-09",
-   "first_seen_run": "2026-12-11T23:48:49+00:00"
+   "first_seen_run": "2026-12-12T10:18:22+00:00"
   }
  ]
 }

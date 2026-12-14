@@ -1,6 +1,13 @@
 """Research reports in octopus-vault/reports/ (human-owned, READ-ONLY for the job).
 
-Schema: octopus-vault/reports/README.md. The job reads
+Schema: octopus-vault/reports/FILING_GUIDE.md. Two kinds of filing:
+
+    reports/YYYY-MM-<slug>/        full report: report.yaml required
+    reports/YYYY-MM-DD-ql-<slug>/  quick lookup: report.yaml only if it makes a call
+                                   (minimal: id, title, issued, current_version, calls)
+
+A folder without report.yaml is ignored, except that a full-report folder
+without one is listed as a problem. The job reads
 
     reports/<slug>/report.yaml                   calls, dashboard, catalysts, ...
     reports/<slug>/resolutions/<call-id>.yaml    date, outcome, source, note
@@ -17,6 +24,7 @@ validate is skipped and listed in the section.
 from __future__ import annotations
 
 import datetime as dt
+import re
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Literal
@@ -30,9 +38,21 @@ CallStatus = Literal[
 Outcome = Literal["holding", "broken", "resolved_right", "resolved_wrong"]
 FINAL = {"broken", "resolved_right", "resolved_wrong", "unresolvable"}
 CATALYST_WINDOW_DAYS = 14
+QUICK_LOOKUP_RE = re.compile(r"^\d{4}-\d{2}-\d{2}-ql-[A-Za-z0-9][A-Za-z0-9-]*$")
+FULL_REPORT_RE = re.compile(r"^\d{4}-\d{2}-[A-Za-z][A-Za-z0-9-]*$")
 
-# Top-level report.yaml fields documented in reports/README.md. Any other field is
-# accepted (reports are free to carry more) and listed as "not in the README schema".
+
+def filing_kind(slug: str) -> str | None:
+    """'quick lookup', 'full report', or None for a folder that is neither."""
+    if QUICK_LOOKUP_RE.match(slug):
+        return "quick lookup"
+    if FULL_REPORT_RE.match(slug):
+        return "full report"
+    return None
+
+
+# Top-level report.yaml fields documented in reports/FILING_GUIDE.md. Any other field
+# is accepted (reports are free to carry more) and listed as "not in the schema".
 DOCUMENTED_REPORT_FIELDS = {
     "id",
     "title",
@@ -51,7 +71,7 @@ class _Strict(BaseModel):
 
 
 class ResearchCall(_Strict):
-    """One falsifiable call in a report (README: calls[])."""
+    """One falsifiable call in a report (FILING_GUIDE: calls[])."""
 
     id: str
     claim: str
@@ -125,6 +145,10 @@ class LoadedReport:
     report: ResearchReport
     resolutions: dict[str, Resolution] = field(default_factory=dict)
 
+    @property
+    def kind(self) -> str:
+        return filing_kind(self.slug) or "report"
+
 
 @dataclass
 class ResearchLoad:
@@ -145,6 +169,9 @@ def load_research(reports_dir: Path | None) -> ResearchLoad:
     out = ResearchLoad()
     if reports_dir is None or not Path(reports_dir).is_dir():
         return out
+    for d in sorted(p for p in Path(reports_dir).iterdir() if p.is_dir()):
+        if filing_kind(d.name) == "full report" and not (d / "report.yaml").exists():
+            out.problems.append(f"{d.name}/: full report without report.yaml (FILING_GUIDE)")
     for rp in sorted(Path(reports_dir).glob("*/report.yaml")):
         slug = rp.parent.name
         try:
@@ -250,7 +277,8 @@ def render_section(load: ResearchLoad, today: dt.date) -> list[str]:
         lines += [
             f"### {_md(r.title)}",
             "",
-            f"`{r.id}` · issued {r.issued} · {r.current_version} · folder `reports/{lr.slug}/`",
+            f"`{r.id}` · {lr.kind} · issued {r.issued} · {r.current_version}"
+            f" · folder `reports/{lr.slug}/`",
             "",
         ]
         lines += [
@@ -297,7 +325,7 @@ def render_section(load: ResearchLoad, today: dt.date) -> list[str]:
         (lr.report.id, lr.report.extra_fields) for lr in load.reports if lr.report.extra_fields
     ]
     if extras:
-        lines += ["### Fields not in the reports/README.md schema (kept, not used)", ""]
+        lines += ["### Fields not in the FILING_GUIDE.md schema (kept, not used)", ""]
         lines += [f"- `{rid}`: {', '.join(f)}" for rid, f in extras]
         lines.append("")
     return lines

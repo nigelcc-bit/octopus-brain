@@ -125,7 +125,11 @@ The daily job stages `git add -A data monitor` and nothing else. Before 2026-12-
 
 ## Research calls (octopus-vault/reports/)
 
-The monitor's "Research calls" section reads every `reports/<slug>/report.yaml`; the schema is in `octopus-vault/reports/README.md`. For each call it shows:
+The monitor's "Research calls" section reads every `reports/<slug>/report.yaml`; the schema and filing rules are in `octopus-vault/reports/FILING_GUIDE.md`. There are two kinds of filing:
+- **Full report**, `YYYY-MM-<slug>/`: `report.yaml` is required. A full-report folder without one is listed under "Report file problems".
+- **Quick lookup**, `YYYY-MM-DD-ql-<slug>/`: `report.yaml` is only present if the note makes a call. It may be minimal (`id`, `title`, `issued`, `current_version`, `calls`). A quick lookup without `report.yaml` is ignored.
+
+Each report is labelled "full report" or "quick lookup" in the monitor.
 - id and claim
 - status
 - `resolve_by`, marked "(inferred)" when `resolve_by_source: inferred`
@@ -147,7 +151,7 @@ note: "Guide came in below the break level."
 - **Overdue:** a call is shown as **overdue** once `resolve_by` has passed, it has no resolution file, and its report.yaml status is not already final (`broken`, `resolved_right`, `resolved_wrong` or `unresolvable`).
 - **Holding:** a `holding` resolution stops a call from being overdue. Update the file when the call is finally scored.
 - **Invalid files:** a report or resolution that fails validation is skipped and listed under "Report file problems" in the monitor. The run continues.
-- **Extra fields:** top-level report.yaml fields that are not in the README schema are kept and listed.
+- **Extra fields:** top-level report.yaml fields that are not in the FILING_GUIDE.md schema are kept and listed.
 
 **Privacy.** None of this is published. Report ids and call ids are added to `check-public`. Any public file (JSON, CSV, HTML, Markdown and other text) that contains one fails the job.
 

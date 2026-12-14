@@ -266,3 +266,71 @@ def test_check_public_cli_uses_research_reports(tmp_path, capsys):
     finally:
         del os.environ["OCTOPUS_EXPORTS"]
     assert "against 6 research ids: 1 problems" in capsys.readouterr().out
+
+
+# ---------- FILING_GUIDE.md: full reports and quick lookups ----------
+
+
+def _quick_lookup(root: Path, slug: str, with_yaml: bool) -> Path:
+    d = root / slug
+    (d / "charts").mkdir(parents=True)
+    (d / "NOTE.md").write_text("# Synthetic quick lookup\n")
+    (d / "charts" / "x.csv").write_text("a,b\n1,2\n")
+    if with_yaml:
+        # The minimal form the guide allows: no dashboard, catalysts, etc.
+        (d / "report.yaml").write_text(
+            "id: QL-TEST-0115\ntitle: Synthetic quick lookup\nissued: 2026-12-14\n"
+            "current_version: v1\ncalls:\n"
+            "  - id: QL0115-C1\n    claim: Invented claim\n    breaks_if: metric above 1\n"
+            "    resolve_by: 2027-01-15\n    resolve_by_source: report\n"
+            "    evidence: filed\n    status: open\n    resolution: null\n"
+        )
+    return d
+
+
+@pytest.mark.parametrize(
+    "slug, kind",
+    [
+        ("2026-12-three-x", "full report"),
+        ("2026-12-14-ql-gpu-rental", "quick lookup"),
+        ("2026-12-14-ql-a", "quick lookup"),
+        ("charts", None),
+        ("monitor", None),
+        ("2026-12", None),
+    ],
+)
+def test_filing_kind(slug, kind):
+    from octopus.research import filing_kind
+
+    assert filing_kind(slug) == kind
+
+
+def test_minimal_quick_lookup_report_loads(research_copy):
+    _quick_lookup(research_copy, "2026-12-14-ql-synthetic", with_yaml=True)
+    load = load_research(research_copy)
+    assert load.problems == []
+    ql = next(lr for lr in load.reports if lr.slug == "2026-12-14-ql-synthetic")
+    assert ql.kind == "quick lookup"
+    assert (ql.report.dashboard, ql.report.catalysts, ql.report.extra_fields) == ([], [], [])
+    text = "\n".join(render_section(load, TODAY))
+    assert "`QL-TEST-0115` · quick lookup · issued 2026-12-14 · v1" in text
+    assert "`R-TEST-synthetic` · full report · issued 2026-12-01 · v1" in text
+    assert "| QL0115-C1 | Invented claim | open | 2027-01-15 | filed | 34 |" in text  # 19 + 15
+    # Quick-lookup call ids are private too.
+    assert {"QL-TEST-0115", "QL0115-C1"} <= research_ids_from_dir(research_copy)
+
+
+def test_quick_lookup_without_report_yaml_is_ignored(research_copy):
+    _quick_lookup(research_copy, "2026-12-14-ql-reference-only", with_yaml=False)
+    load = load_research(research_copy)
+    assert [lr.slug for lr in load.reports] == ["2099-01-synthetic"]
+    assert load.problems == []
+
+
+def test_full_report_without_report_yaml_is_listed(research_copy):
+    (research_copy / "2027-01-missing-yaml" / "v1").mkdir(parents=True)
+    load = load_research(research_copy)
+    assert load.problems == [
+        "2027-01-missing-yaml/: full report without report.yaml (FILING_GUIDE)"
+    ]
+    assert "full report without report.yaml" in "\n".join(render_section(load, TODAY))

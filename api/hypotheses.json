@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "run_time": "2026-12-12T22:34:33+00:00",
+ "run_time": "2026-12-15T16:12:20+00:00",
  "hypotheses": [
   {
    "id": "S4-T1",
@@ -9,8 +9,8 @@
    "since": "2026-11-23",
    "streak": 0,
    "persistence_sessions": 5,
-   "last_evaluated": "2026-12-10",
-   "last_value": 2.13,
+   "last_evaluated": "2026-12-11",
+   "last_value": 2.09,
    "frozen_status": null,
    "last_good_status": null,
    "message": "",
@@ -37,7 +37,7 @@
     "s4-t1-breakeven"
    ],
    "distance": {
-    "as_of": "2026-12-11",
+    "as_of": "2026-12-14",
     "trigger_requires": "all",
     "inverted": false,
     "terms": [
@@ -45,12 +45,12 @@
       "label": "T10YIE",
       "indicator": "t10yie",
       "units": "percent",
-      "value": 2.09,
-      "as_of": "2026-12-11",
+      "value": 2.08,
+      "as_of": "2026-12-14",
       "threshold": 2.49,
       "trigger_if": ">=",
-      "gap": -0.40000000000000036,
-      "gap_bp": -40.000000000000036,
+      "gap": -0.41000000000000014,
+      "gap_bp": -41.000000000000014,
       "triggered": false,
       "gauge_span": 1.0,
       "note": ""
@@ -59,12 +59,12 @@
       "label": "DGS10 vs 5 sessions earlier",
       "indicator": "dgs10",
       "units": "percent",
-      "value": 4.93,
-      "as_of": "2026-12-10",
-      "threshold": 5.08,
+      "value": 4.88,
+      "as_of": "2026-12-11",
+      "threshold": 5.01,
       "trigger_if": ">",
-      "gap": -0.15000000000000036,
-      "gap_bp": -15.000000000000036,
+      "gap": -0.1299999999999999,
+      "gap_bp": -12.99999999999999,
       "triggered": false,
       "gauge_span": 0.25,
       "note": "rising = above its level 5 sessions earlier"
@@ -109,7 +109,7 @@
     "s4-t2-term-premium"
    ],
    "distance": {
-    "as_of": "2026-12-10",
+    "as_of": "2026-12-11",
     "trigger_requires": "all",
     "inverted": false,
     "terms": [
@@ -117,12 +117,12 @@
       "label": "ACM TP10",
       "indicator": "acm_tp10",
       "units": "percent",
-      "value": 0.5961860097972327,
-      "as_of": "2026-12-10",
+      "value": 0.5580745003198482,
+      "as_of": "2026-12-11",
       "threshold": 1.22,
       "trigger_if": ">=",
-      "gap": -0.6238139902027673,
-      "gap_bp": -62.38139902027673,
+      "gap": -0.6619254996801518,
+      "gap_bp": -66.19254996801519,
       "triggered": false,
       "gauge_span": 1.0,
       "note": ""

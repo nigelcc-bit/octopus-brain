@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "run_time": "2026-12-16T09:57:08+00:00",
+ "run_time": "2026-12-16T13:37:34+00:00",
  "indicators": [
   {
    "id": "acm_tp10",
@@ -42,7 +42,7 @@
    "change_1w_from": "2026-12-08",
    "change_1m": 0.5,
    "change_1m_from": "2026-11-15",
-   "percentile_full": 20.342034203420344,
+   "percentile_full": 20.432043204320433,
    "history_start": "2023-12-01",
    "decimals": 1
   },
@@ -137,8 +137,8 @@
   {
    "id": "nfci",
    "name": "Chicago Fed National Financial Conditions Index",
-   "value": -0.422,
-   "date": "2026-12-04",
+   "value": -0.433,
+   "date": "2026-12-11",
    "units": "index (standard deviations)",
    "frequency": "weekly",
    "source": "fred",
@@ -146,13 +146,13 @@
    "tier": 1,
    "status": "ok",
    "stale": false,
-   "age_days": 12,
+   "age_days": 5,
    "error": null,
-   "change_1w": 0.0010000000000000009,
-   "change_1w_from": "2026-11-27",
-   "change_1m": 0.038000000000000034,
-   "change_1m_from": "2026-10-30",
-   "percentile_full": 47.05277587388622,
+   "change_1w": -0.0040000000000000036,
+   "change_1w_from": "2026-12-04",
+   "change_1m": 0.013000000000000012,
+   "change_1m_from": "2026-11-06",
+   "percentile_full": 45.9746488523467,
    "history_start": "1971-01-08",
    "decimals": 2
   },

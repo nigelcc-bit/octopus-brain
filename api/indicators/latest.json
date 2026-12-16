@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "run_time": "2026-12-15T21:55:23+00:00",
+ "run_time": "2026-12-16T02:31:37+00:00",
  "indicators": [
   {
    "id": "acm_tp10",
@@ -42,7 +42,7 @@
    "change_1w_from": "2026-12-07",
    "change_1m": -0.5,
    "change_1m_from": "2026-11-14",
-   "percentile_full": 20.27027027027027,
+   "percentile_full": 20.36036036036036,
    "history_start": "2023-12-01",
    "decimals": 1
   },
@@ -60,7 +60,7 @@
    "stale": false,
    "age_days": 1,
    "error": null,
-   "change_1w": -2407.0,
+   "change_1w": -2383.0,
    "change_1w_from": "2026-12-07",
    "change_1m": -18201.0,
    "change_1m_from": "2026-11-14",
@@ -159,8 +159,8 @@
   {
    "id": "t10yie",
    "name": "10-Year Breakeven Inflation Rate",
-   "value": 2.08,
-   "date": "2026-12-14",
+   "value": 2.07,
+   "date": "2026-12-15",
    "units": "percent",
    "frequency": "daily",
    "source": "fred",
@@ -168,13 +168,13 @@
    "tier": 1,
    "status": "ok",
    "stale": false,
-   "age_days": 1,
+   "age_days": 0,
    "error": null,
-   "change_1w": -0.040000000000000036,
-   "change_1w_from": "2026-12-07",
-   "change_1m": -0.16000000000000014,
+   "change_1w": -0.06000000000000005,
+   "change_1w_from": "2026-12-08",
+   "change_1m": -0.17000000000000037,
    "change_1m_from": "2026-11-13",
-   "percentile_full": 35.853780671006504,
+   "percentile_full": 35.19692923898531,
    "history_start": "2003-01-02",
    "decimals": 2
   },

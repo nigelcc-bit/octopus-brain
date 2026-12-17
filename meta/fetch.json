@@ -1,5 +1,5 @@
 {
- "run_time": "2026-12-17T02:44:58+00:00",
+ "run_time": "2026-12-17T08:40:07+00:00",
  "failed": [],
  "stale": [],
  "indicators": [
@@ -14,7 +14,7 @@
    "last_date": "2026-12-15",
    "last_value": 0.5449270932753878,
    "n": 16340,
-   "age_days": 1,
+   "age_days": 2,
    "ok_frequency": true,
    "median_gap_days": 1.0,
    "jumps": []
@@ -27,9 +27,9 @@
    "status": "ok",
    "error": null,
    "first_date": "2023-12-01",
-   "last_date": "2026-12-15",
+   "last_date": "2026-12-16",
    "last_value": 1.0,
-   "n": 1111,
+   "n": 1112,
    "age_days": 1,
    "ok_frequency": true,
    "median_gap_days": 1.0,
@@ -43,9 +43,9 @@
    "status": "ok",
    "error": null,
    "first_date": "2010-07-19",
-   "last_date": "2026-12-15",
-   "last_value": 45020.0,
-   "n": 2362,
+   "last_date": "2026-12-16",
+   "last_value": 43863.0,
+   "n": 2363,
    "age_days": 1,
    "ok_frequency": true,
    "median_gap_days": 1.0,
@@ -62,7 +62,7 @@
    "last_date": "2026-12-15",
    "last_value": 4.84,
    "n": 16223,
-   "age_days": 1,
+   "age_days": 2,
    "ok_frequency": true,
    "median_gap_days": 1.0,
    "jumps": []
@@ -78,7 +78,7 @@
    "last_date": "2026-12-15",
    "last_value": 4.67,
    "n": 12631,
-   "age_days": 1,
+   "age_days": 2,
    "ok_frequency": true,
    "median_gap_days": 1.0,
    "jumps": []
@@ -94,7 +94,7 @@
    "last_date": "2026-12-11",
    "last_value": 0.8474,
    "n": 9222,
-   "age_days": 5,
+   "age_days": 6,
    "ok_frequency": true,
    "median_gap_days": 1.0,
    "jumps": []
@@ -110,7 +110,7 @@
    "last_date": "2026-12-11",
    "last_value": -0.433,
    "n": 2919,
-   "age_days": 5,
+   "age_days": 6,
    "ok_frequency": true,
    "median_gap_days": 7.0,
    "jumps": []
@@ -126,7 +126,7 @@
    "last_date": "2026-12-16",
    "last_value": 2.09,
    "n": 5993,
-   "age_days": 0,
+   "age_days": 1,
    "ok_frequency": true,
    "median_gap_days": 1.0,
    "jumps": []
@@ -142,7 +142,7 @@
    "last_date": "2026-12-15",
    "last_value": 0.16999999999999993,
    "n": 12631,
-   "age_days": 1,
+   "age_days": 2,
    "ok_frequency": true,
    "median_gap_days": 1.0,
    "jumps": []

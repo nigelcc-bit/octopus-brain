@@ -1,5 +1,7 @@
 # octopus-brain
 
+> **Part of Nigel's research stack.** Map of every repo: [ATLAS.md](ATLAS.md). AI agents: read [AGENTS.md](AGENTS.md) first.
+
 **A daily, out-of-sample monitor for research claims.** Studies are run and frozen in separate research repos. Octopus Brain pulls fresh market and macro data every weekday, re-tests each frozen claim against its kill condition, and publishes the results as a website, charts and JSON.
 
 - **Live site:** https://nigelcc-bit.github.io/octopus-brain/

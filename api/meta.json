@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "run_time": "2026-12-18T13:10:02+00:00",
+ "run_time": "2026-12-19T01:34:54+00:00",
  "site": "https://nigelcc-bit.github.io/octopus-brain/",
  "failed_sources": [],
  "stale_sources": [],
@@ -22,7 +22,7 @@
    "checked_out": true,
    "indicators": 0,
    "hypotheses": 0,
-   "errors": 10
+   "errors": 11
   },
   "cipher-lab": {
    "checked_out": true,
@@ -70,6 +70,11 @@
   {
    "repo": "fed-watchers",
    "path": "exports/indicators/PCEPILFE.yaml",
+   "error": "transforms_available: Extra inputs are not permitted"
+  },
+  {
+   "repo": "fed-watchers",
+   "path": "exports/indicators/PPIFIS.yaml",
    "error": "transforms_available: Extra inputs are not permitted"
   },
   {

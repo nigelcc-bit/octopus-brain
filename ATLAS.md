@@ -16,7 +16,7 @@ Last updated: 2026-12-19. Nothing here is a trading recommendation.
 | octopus-vault | **private** | Nigel's research reports (issued `vN/` versions), monitor data, permanent archives | not accessible |
 | octopus-fd-cache | **private** | Temporary raw Financial Datasets cache (licensed, personal use, deleted after 15 Jan 2027) | not accessible |
 | weird-discord-bots | **private** | Project Laplace: Discord character and coaching bots that read the public findings | not accessible |
-| octopus-evolve | **private** | Shared agent-evolution and gating toolkit (Python package `octopus_evolves`): code only, no data; used by weird-discord-bots and octopus-trades | not accessible |
+| octopus-evolve | **private** | Shared agent-evolution and gating toolkit (Python package `octopus_evolve`): code only, no data; used by weird-discord-bots and octopus-trades | not accessible |
 
 Private repos are listed so their names make sense when other repos mention them. Their contents are never copied into public repos.
 

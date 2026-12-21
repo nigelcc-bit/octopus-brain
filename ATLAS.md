@@ -42,7 +42,7 @@ octopus-fd-cache (private, licensed raw data) ──> derived results only ─�
 | Findings | One machine-readable `FINDINGS.md` per research repo, same YAML schema; ids prefixed `ud-` (useless-data), `fw-` (fed-watchers), `cl-` (cipher-lab); validated by `scripts/check_findings.py` |
 | Verdicts | HOLDS / supported, WEAK, KILLED, INCONCLUSIVE, prior-only. Killed results are reported as prominently as survivors |
 | Pre-registration | Hypothesis, kill rule and tests written and committed before outcomes; useless-data hash-locks them with `scripts/prereg.py` |
-| Study folders | **New work: `YYYY-MM-<slug>`** (fed-watchers already does this). Quick lookups: `YYYY-MM-DD-<slug>`. Older useless-data studies use `MM-YYYY-<slug>`; they keep their names so links and pre-registration hashes stay valid |
+| Names and dates | **Final rule, all repos:** studies and reports `YYYY-MM-<slug>`; quick lookups and dated notes `YYYY-MM-DD-<slug>`; dates inside files and machine fields `YYYY-MM-DD`. Five older useless-data studies keep `MM-YYYY-<slug>` (`11-2026-...`) because frozen records cite their paths; never create new ones. Version folders are `vN` (reports) and `versions/vN/` (studies) |
 | Workflow | Branch, PR, merge with a merge commit. Never push to `main` |
 | Owners | Bot ids (`fx-115`, `fx-117`), never personal names |
 | Style | Verdict first, numbers sourced, no em dashes, no emojis |

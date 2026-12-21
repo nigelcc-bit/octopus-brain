@@ -2,7 +2,7 @@
 
 One map of every repo in `github.com/nigelcc-bit`, how they connect, and where to start reading. **AI agents (Claude, Grok, Claude Code): read this first, then the target repo's `AGENTS.md`.**
 
-Last updated: 2026-12-19. Nothing here is a trading recommendation.
+Last updated: 2026-12-21. Nothing here is a trading recommendation.
 
 ## The repos
 
@@ -16,7 +16,9 @@ Last updated: 2026-12-19. Nothing here is a trading recommendation.
 | octopus-vault | **private** | Nigel's research reports (issued `vN/` versions), monitor data, permanent archives | not accessible |
 | octopus-fd-cache | **private** | Temporary raw Financial Datasets cache (licensed, personal use, deleted after 15 Jan 2027) | not accessible |
 | weird-discord-bots | **private** | Project Laplace: Discord character and coaching bots that read the public findings | not accessible |
-| octopus-evolve | **private** | Shared agent-evolution and gating toolkit (Python package `octopus_evolve`): code only, no data; used by weird-discord-bots and octopus-trades | not accessible |
+| octopus-trades | **private** | Advisory-only agents for Nigel's IBKR catalyst swing trades. Agents write tickets; only Nigel decides | not accessible |
+| octopus-evolve | **private** | Shared agent-evolution and gating toolkit (Python package `octopus_evolve`): code only, no data; used by weird-discord-bots and octopus-trades. Also holds the Grok bot roster in `bots/` | not accessible |
+| Grok bots | not a repo | A separate bot team in the Grok app (Iris, the Fed watcher, plus a drafted roster). Reads the public findings and the Octopus Brain API; writes nothing | roster in `octopus-evolve/bots/README.md` |
 
 Private repos are listed so their names make sense when other repos mention them. Their contents are never copied into public repos.
 
@@ -28,12 +30,15 @@ llm-skills (methods) ──> useless-data / fed-watchers / cipher-lab (studies, 
                                         ├──> octopus-brain (daily re-test, public site + api/*.json)
                                         │            └──> octopus-vault (private: monitor data, reports)
                                         └──> weird-discord-bots (bots read FINDINGS.md and the Octopus Brain API, never write)
+                                        └──> Grok bots (read the same FINDINGS.md and API, never write)
+octopus-vault (private reports) ──> octopus-trades (archive lookups, read only; advisory agents)
+octopus-evolve (gates) ··> weird-discord-bots, octopus-trades, Grok bot personas (edits kept only if they pass)
 octopus-fd-cache (private, licensed raw data) ──> derived results only ──> octopus-vault
 ```
 
 - **Research repos are the source of truth for claims.** Studies are frozen once run; re-runs replace a study's `FINDINGS.md` section.
 - **Octopus Brain only reads** research repos (via `exports/` and `FINDINGS.md`) and never edits them. Contract: `octopus-brain/docs/EXPORT_CONTRACT.md`.
-- **Bots only read.** They never write to any repo.
+- **Bots only read.** Discord bots and Grok bots never write to any repo.
 
 ## Shared conventions
 

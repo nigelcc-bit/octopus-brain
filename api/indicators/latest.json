@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "run_time": "2026-12-22T09:17:04+00:00",
+ "run_time": "2026-12-22T14:28:11+00:00",
  "indicators": [
   {
    "id": "acm_tp10",
@@ -42,7 +42,7 @@
    "change_1w_from": "2026-12-14",
    "change_1m": 0.0,
    "change_1m_from": "2026-11-21",
-   "percentile_full": 20.411817367949865,
+   "percentile_full": 20.590868397493285,
    "history_start": "2023-12-01",
    "decimals": 1
   },

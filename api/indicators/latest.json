@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "run_time": "2026-12-24T09:03:20+00:00",
+ "run_time": "2026-12-24T14:13:17+00:00",
  "indicators": [
   {
    "id": "acm_tp10",
@@ -42,7 +42,7 @@
    "change_1w_from": "2026-12-16",
    "change_1m": 0.5,
    "change_1m_from": "2026-11-23",
-   "percentile_full": 36.46112600536193,
+   "percentile_full": 36.371760500446825,
    "history_start": "2023-12-01",
    "decimals": 1
   },
@@ -60,7 +60,7 @@
    "stale": false,
    "age_days": 1,
    "error": null,
-   "change_1w": 3148.0,
+   "change_1w": 3150.0,
    "change_1w_from": "2026-12-16",
    "change_1m": -14165.0,
    "change_1m_from": "2026-11-23",

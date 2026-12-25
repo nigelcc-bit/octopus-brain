@@ -50,6 +50,8 @@ flowchart LR
 
 Solid arrows are data flowing one way. Dotted arrows are checks. Grok bots are a separate bot team in the Grok app; their roster is drafted in `octopus-evolve/bots/` and they only read.
 
+No outside tool is saved for this repo. The tools archived for the other repos, with their codenames, are in the [ATLAS toolbox](ATLAS.md#toolbox).
+
 ### Who uses this repo
 
 | Who | How |
@@ -167,6 +169,8 @@ octopus/              Python package
   templates/          analogue_overlay, spread_threshold, level_percentile, checklist_scorecard
   render.py           renders every chart; one failure never stops the rest
   site.py, api.py     static site and bot JSON
+  fmt.py, svg.py      number formatting and small inline charts for the site
+  signals.py          signal rules for checklist_scorecard
   publish.py          public-tree guard
   report.py           private vault monitor (octopus-vault/monitor/latest.md)
   research.py         reads research calls, resolutions and catalysts from octopus-vault/reports/

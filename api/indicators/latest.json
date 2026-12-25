@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "run_time": "2026-12-25T09:15:55+00:00",
+ "run_time": "2026-12-25T14:09:44+00:00",
  "indicators": [
   {
    "id": "acm_tp10",
@@ -27,7 +27,7 @@
   {
    "id": "btc_fee_p50",
    "name": "Bitcoin block median feerate (daily median of block averages)",
-   "value": 2.0,
+   "value": 1.0,
    "date": "2026-12-24",
    "units": "sat/vB",
    "frequency": "daily",
@@ -38,18 +38,18 @@
    "stale": false,
    "age_days": 1,
    "error": null,
-   "change_1w": 0.0,
+   "change_1w": -1.0,
    "change_1w_from": "2026-12-17",
-   "change_1m": 1.0,
+   "change_1m": 0.0,
    "change_1m_from": "2026-11-24",
-   "percentile_full": 45.89285714285714,
+   "percentile_full": 20.714285714285715,
    "history_start": "2023-12-01",
    "decimals": 1
   },
   {
    "id": "btc_usd",
    "name": "Bitcoin price (USD, daily close)",
-   "value": 49031.0,
+   "value": 49024.0,
    "date": "2026-12-24",
    "units": "USD",
    "frequency": "daily",
@@ -60,9 +60,9 @@
    "stale": false,
    "age_days": 1,
    "error": null,
-   "change_1w": 3356.0,
+   "change_1w": 3349.0,
    "change_1w_from": "2026-12-17",
-   "change_1m": -10862.0,
+   "change_1m": -10869.0,
    "change_1m_from": "2026-11-24",
    "percentile_full": 55.714888232813166,
    "history_start": "2010-07-19",

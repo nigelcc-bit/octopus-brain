@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "run_time": "2026-12-24T14:13:17+00:00",
+ "run_time": "2026-12-25T02:45:22+00:00",
  "hypotheses": [
   {
    "id": "S4-T1",
@@ -37,7 +37,7 @@
     "s4-t1-breakeven"
    ],
    "distance": {
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-24",
     "trigger_requires": "all",
     "inverted": false,
     "terms": [
@@ -46,7 +46,7 @@
       "indicator": "t10yie",
       "units": "percent",
       "value": 2.17,
-      "as_of": "2026-12-23",
+      "as_of": "2026-12-24",
       "threshold": 2.49,
       "trigger_if": ">=",
       "gap": -0.3200000000000003,
@@ -109,7 +109,7 @@
     "s4-t2-term-premium"
    ],
    "distance": {
-    "as_of": "2026-12-22",
+    "as_of": "2026-12-23",
     "trigger_requires": "all",
     "inverted": false,
     "terms": [
@@ -117,12 +117,12 @@
       "label": "ACM TP10",
       "indicator": "acm_tp10",
       "units": "percent",
-      "value": 0.6608632433225541,
-      "as_of": "2026-12-22",
+      "value": 0.661926162239733,
+      "as_of": "2026-12-23",
       "threshold": 1.22,
       "trigger_if": ">=",
-      "gap": -0.5591367566774459,
-      "gap_bp": -55.91367566774459,
+      "gap": -0.558073837760267,
+      "gap_bp": -55.8073837760267,
       "triggered": false,
       "gauge_span": 1.0,
       "note": ""

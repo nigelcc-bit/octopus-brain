@@ -2,7 +2,7 @@
 
 One map of every repo in `github.com/nigelcc-bit`, how they connect, and where to start reading. **AI agents (Claude, Grok, Claude Code): read this first, then the target repo's `AGENTS.md`.**
 
-Last updated: 2026-12-25. Nothing here is a trading recommendation.
+Last updated: 2026-12-26. Nothing here is a trading recommendation.
 
 ## The repos
 
@@ -23,6 +23,26 @@ Last updated: 2026-12-25. Nothing here is a trading recommendation.
 | Grok bots | not a repo | A separate bot team in the Grok app (Iris, the Fed watcher, plus a drafted roster). Reads the public findings and the Octopus Brain API; writes nothing | roster in `octopus-evolve/bots/README.md` |
 
 Private repos are listed so their names make sense when other repos mention them. Their contents are never copied into public repos.
+
+## Departments
+
+Nigel runs the work as departments, each a separate Claude project. This table says who owns what; it is not a list of repo permissions. Approved by Nigel on 2026-12-26.
+
+| Department | Owns | Main repos |
+|---|---|---|
+| Octopus Brain | Routing: picks one owner per question, weekly status | octopus-brain |
+| Fedwatchers | The Fed, inflation, jobs, yields | fed-watchers |
+| Stocks Society | Stock research, risk limits, market monitoring | reads only |
+| Octopus Banker | Deals, how companies are funded and controlled, training | none |
+| Cipher Labs | Cryptography labs and tools (inferred from the repo) | cipher-lab |
+| Superquant | Verdicts on new studies | useless-data, fed-watchers |
+| Research Report Labs | Reports, the research rulebook, rechecks of older findings | octopus-vault, plus rechecks in useless-data and fed-watchers |
+| Octopus Labs | Skills, prompts and agents, including the Discord bots, octopus-trades code and bot-digests | llm-skills, octopus-evolve, octopus-village |
+| Octopus Defence League | Security of accounts, keys and private data | reviews all, owns none |
+
+- **One owner per question.** Another department joins only to bring different data or an independent check.
+- **Whoever proposes an idea does not grade it.** If Superquant proposes a signal, Research Report Labs grades it.
+- **Only Nigel merges and trades.** Agents write pull requests and advice.
 
 ## How they connect
 

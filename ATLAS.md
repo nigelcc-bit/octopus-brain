@@ -30,7 +30,7 @@ Nigel runs the work as departments, each a separate Claude project. This table s
 
 | Department | Owns | Main repos |
 |---|---|---|
-| Octopus Brain | Routing: picks one owner per question, weekly status | octopus-brain |
+| Octopus Brain | Runs big projects across departments, weekly status | octopus-brain |
 | Fedwatchers | The Fed, inflation, jobs, yields | fed-watchers |
 | Stocks Society | Stock research, risk limits, market monitoring | reads only |
 | Octopus Banker | Deals, how companies are funded and controlled, training | none |
@@ -40,7 +40,8 @@ Nigel runs the work as departments, each a separate Claude project. This table s
 | Octopus Labs | Skills, prompts and agents, including the Discord bots, octopus-trades code and bot-digests | llm-skills, octopus-evolve, octopus-village |
 | Octopus Defence League | Security of accounts, keys and private data | reviews all, owns none |
 
-- **One owner per question.** Another department joins only to bring different data or an independent check.
+- **Single questions go straight to the department that owns the topic.**
+- **Big projects start in Octopus Brain.** It writes one brief, gives each useful department one part, and joins the results into one answer.
 - **Whoever proposes an idea does not grade it.** If Superquant proposes a signal, Research Report Labs grades it.
 - **Only Nigel merges and trades.** Agents write pull requests and advice.
 

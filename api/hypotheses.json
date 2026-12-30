@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "run_time": "2026-12-29T15:19:00+00:00",
+ "run_time": "2026-12-30T02:57:31+00:00",
  "hypotheses": [
   {
    "id": "S4-T1",
@@ -9,7 +9,7 @@
    "since": "2026-11-23",
    "streak": 0,
    "persistence_sessions": 5,
-   "last_evaluated": "2026-12-24",
+   "last_evaluated": "2026-12-28",
    "last_value": 2.17,
    "frozen_status": null,
    "last_good_status": null,
@@ -37,7 +37,7 @@
     "s4-t1-breakeven"
    ],
    "distance": {
-    "as_of": "2026-12-28",
+    "as_of": "2026-12-29",
     "trigger_requires": "all",
     "inverted": false,
     "terms": [
@@ -45,12 +45,12 @@
       "label": "T10YIE",
       "indicator": "t10yie",
       "units": "percent",
-      "value": 2.17,
-      "as_of": "2026-12-28",
+      "value": 2.18,
+      "as_of": "2026-12-29",
       "threshold": 2.49,
       "trigger_if": ">=",
-      "gap": -0.3200000000000003,
-      "gap_bp": -32.00000000000003,
+      "gap": -0.31000000000000005,
+      "gap_bp": -31.000000000000007,
       "triggered": false,
       "gauge_span": 1.0,
       "note": ""
@@ -60,11 +60,11 @@
       "indicator": "dgs10",
       "units": "percent",
       "value": 5.04,
-      "as_of": "2026-12-24",
-      "threshold": 4.99,
+      "as_of": "2026-12-28",
+      "threshold": 4.98,
       "trigger_if": ">",
-      "gap": 0.04999999999999982,
-      "gap_bp": 4.999999999999982,
+      "gap": 0.05999999999999961,
+      "gap_bp": 5.999999999999961,
       "triggered": true,
       "gauge_span": 0.25,
       "note": "rising = above its level 5 sessions earlier"
@@ -79,8 +79,8 @@
    "since": "2026-11-23",
    "streak": 0,
    "persistence_sessions": 5,
-   "last_evaluated": "2026-12-18",
-   "last_value": -0.6121,
+   "last_evaluated": "2026-12-24",
+   "last_value": -0.5934,
    "frozen_status": null,
    "last_good_status": null,
    "message": "",
@@ -109,7 +109,7 @@
     "s4-t2-term-premium"
    ],
    "distance": {
-    "as_of": "2026-12-24",
+    "as_of": "2026-12-28",
     "trigger_requires": "all",
     "inverted": false,
     "terms": [
@@ -117,12 +117,12 @@
       "label": "ACM TP10",
       "indicator": "acm_tp10",
       "units": "percent",
-      "value": 0.6635783570125096,
-      "as_of": "2026-12-24",
+      "value": 0.6728701739098746,
+      "as_of": "2026-12-28",
       "threshold": 1.22,
       "trigger_if": ">=",
-      "gap": -0.5564216429874904,
-      "gap_bp": -55.642164298749044,
+      "gap": -0.5471298260901254,
+      "gap_bp": -54.71298260901254,
       "triggered": false,
       "gauge_span": 1.0,
       "note": ""
@@ -131,12 +131,12 @@
       "label": "KW TP10",
       "indicator": "kw_tp10",
       "units": "percent",
-      "value": 0.8779,
-      "as_of": "2026-12-18",
+      "value": 0.8966,
+      "as_of": "2026-12-24",
       "threshold": 1.49,
       "trigger_if": ">=",
-      "gap": -0.6121,
-      "gap_bp": -61.21,
+      "gap": -0.5934,
+      "gap_bp": -59.34,
       "triggered": false,
       "gauge_span": 1.0,
       "note": ""

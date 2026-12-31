@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "run_time": "2026-12-31T09:39:34+00:00",
+ "run_time": "2026-12-31T14:48:04+00:00",
  "indicators": [
   {
    "id": "acm_tp10",
@@ -49,7 +49,7 @@
   {
    "id": "btc_usd",
    "name": "Bitcoin price (USD, daily close)",
-   "value": 49606.0,
+   "value": 49594.0,
    "date": "2026-12-30",
    "units": "USD",
    "frequency": "daily",
@@ -60,9 +60,9 @@
    "stale": false,
    "age_days": 1,
    "error": null,
-   "change_1w": 2595.0,
+   "change_1w": 2583.0,
    "change_1w_from": "2026-12-23",
-   "change_1m": -9652.0,
+   "change_1m": -9664.0,
    "change_1m_from": "2026-11-30",
    "percentile_full": 55.86874211190577,
    "history_start": "2010-07-19",

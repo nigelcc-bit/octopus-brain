@@ -1,5 +1,5 @@
 {
- "run_time": "2027-01-01T15:14:33+00:00",
+ "run_time": "2027-01-02T02:52:36+00:00",
  "failed": [],
  "stale": [],
  "indicators": [
@@ -11,10 +11,10 @@
    "status": "ok",
    "error": null,
    "first_date": "1961-06-14",
-   "last_date": "2026-12-30",
-   "last_value": 0.7124183371329584,
-   "n": 16350,
-   "age_days": 2,
+   "last_date": "2026-12-31",
+   "last_value": 0.7939454285583771,
+   "n": 16351,
+   "age_days": 1,
    "ok_frequency": true,
    "median_gap_days": 1.0,
    "jumps": []
@@ -44,7 +44,7 @@
    "error": null,
    "first_date": "2010-07-19",
    "last_date": "2026-12-31",
-   "last_value": 49523.0,
+   "last_value": 49537.0,
    "n": 2378,
    "age_days": 1,
    "ok_frequency": true,

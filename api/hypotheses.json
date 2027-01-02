@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "run_time": "2027-01-01T15:14:33+00:00",
+ "run_time": "2027-01-02T02:52:36+00:00",
  "hypotheses": [
   {
    "id": "S4-T1",
@@ -109,7 +109,7 @@
     "s4-t2-term-premium"
    ],
    "distance": {
-    "as_of": "2026-12-30",
+    "as_of": "2026-12-31",
     "trigger_requires": "all",
     "inverted": false,
     "terms": [
@@ -117,12 +117,12 @@
       "label": "ACM TP10",
       "indicator": "acm_tp10",
       "units": "percent",
-      "value": 0.7124183371329584,
-      "as_of": "2026-12-30",
+      "value": 0.7939454285583771,
+      "as_of": "2026-12-31",
       "threshold": 1.22,
       "trigger_if": ">=",
-      "gap": -0.5075816628670415,
-      "gap_bp": -50.75816628670415,
+      "gap": -0.42605457144162284,
+      "gap_bp": -42.60545714416229,
       "triggered": false,
       "gauge_span": 1.0,
       "note": ""

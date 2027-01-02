@@ -1,5 +1,5 @@
 {
- "run_time": "2027-01-02T09:25:27+00:00",
+ "run_time": "2027-01-02T13:57:44+00:00",
  "failed": [],
  "stale": [],
  "indicators": [
@@ -44,7 +44,7 @@
    "error": null,
    "first_date": "2010-07-19",
    "last_date": "2027-01-01",
-   "last_value": 47518.0,
+   "last_value": 47504.0,
    "n": 2379,
    "age_days": 1,
    "ok_frequency": true,
